@@ -6,7 +6,7 @@ title: 离线部署
 
 > 一句话结论：以仓库 `skills/` 为分母共 **70** 个技能（63 个顶层 + 7 个 ui-ux 嵌套）。**48** 个在离线时仍会在底图或数据上断开，**22** 个无公网运行依赖。
 > 断点已经不在前端库和注记字体：L1 / L3 残留已切到 `/lib/maplibre`、`/lib/cesium`、`/lib/fonts`。真正要准备的是 **天地图底图** 和 **可预抓的专题数据**。
-> 数字来自 2026-11-25 对 `skills/` 的重扫，并计入 2026-11-26 的残留修复与专题预抓落地。逐技能矩阵见 OpenSpec change `offline-skill-network-deps-refresh`。
+> 数字来自 2026-11-25 对 `skills/` 的重扫，并计入 2026-11-26 的残留修复与专题预抓落地。逐技能矩阵见本章「逐技能统计」，事实源 `openspec/changes/offline-skill-network-deps-refresh/artifacts/SKILL-MATRIX.md`。
 > 专题数据（不含瓦片）已落到打包机 `/data/dataset/gisagent`（936 文件 / 133.1 MiB / 32 技能目录），**尚未打进交付 tar**。天地图 / Terrarium / GIBS / Overture / 路由按策略不爬。
 
 离线部署时最容易踩的坑是：只盯着“数据取不到”，却发现页面连地图都渲染不出来。原因分属不同环节——页面能不能起来取决于前端库，地图有没有背景取决于底图瓦片，标注有没有文字取决于字体服务，图上有没有内容才取决于数据接口。本章按这四个环节统计，并单独列出哪些数据可以提前爬取。
@@ -51,6 +51,84 @@ title: 离线部署
 - 约 **40** 个出图技能共用天地图 WMTS，不要按技能各爬一遍。
 - 18 个专题数据可以预抓，建议合成 6 份数据包。其中行政区、电厂、机场/地铁、全球专题、三城 Overpass、星历/GBIF/STAC 目录已在 `/data/dataset/gisagent`；Overture 演示包未做。
 - 13 个本质实时，只能交截止时刻快照（目录里已有 USGS / EONET / OpenSky / SWPC / 台风等）。
+- 2026-12-04 起预抓树**默认不进主包**。`./package.sh --with-mapviz` 或旁路 `scripts/package-mapviz-dataset.sh`（tar 根 `mapviz/`，解到 `datasets/mapviz`）后，deploy 才写 overlay 挂 `/opt/gisagent/skill-data`。`GISAGENT_OFFLINE_DATA` 默认 `0`（cache-first）；置 `1` 时解析器 fail-closed。出图顺序：seed → `--no-fetch` → restore。对外可离线出图目前 11 条强断言，见 `config/openspecs/changes/docker-offline-data/`。瓦片 / 路由仍不在本数据面。
+
+## 逐技能统计
+
+70 行全表（等级 + 预抓档 + 打包机落点）。扫描器原始计数不作对外数字。独立副本：OpenSpec `offline-skill-network-deps-refresh/artifacts/SKILL-MATRIX.md`。
+
+| 技能 | 等级 | 前端库 | 底图 | 字体 | 在线数据 | 要素预抓 | 打包机 `/data/dataset/gisagent` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `3d-building-map` | L2/L4 | 本地 | 天地图 | 无 | Overpass building | prefetch_dataset | 已落：京/沪/汉建筑 |
+| `3d-terrain-map` | L2 | 本地 | 天地图+Terrarium | 无 | 无 | prefetch_tiles | 未抓（瓦片） |
+| `agent-orchestration-improve-agent` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `arnis-earth` | L2/L4 | 本地 | 天地图+Overture | 无 | Overture PMTiles | prefetch_dataset | Overture 未抓 |
+| `atlas-earth` | L2/L4 | 本地 | 可选天地图；Overture | 无 | Overture PMTiles | prefetch_dataset | Overture 未抓 |
+| `biodiversity-map` | L2/L4 | 本地 | 天地图 | 无 | GBIF | prefetch_dataset | 已落：默认种 |
+| `cesium-common` | L6 | 不涉及 | 示例写天地图 | 无 | 无 | 改示例 | — |
+| `change-detection-map` | L2 | 本地 | 天地图/GIBS/Esri/OSM | 无 | 无 | prefetch_tiles | 未抓（瓦片） |
+| `china-airport-map` | L2/L4 | 本地 | 天地图 | 无 | Overpass+CAAC | prefetch_dataset | 已落：OSM 机场 311 |
+| `china-historical-map` | L2/L4 | 本地 | 天地图+复旦 | 无 | 复旦目录/瓦片 | prefetch_tiles | 已落：目录；瓦片未抓 |
+| `china-metro-map` | L2/L4 | 本地 | 天地图 | /lib/fonts | 高德地铁 JSON | prefetch_dataset | 已落：按城 JSON |
+| `chinese-painting-map` | L2 | 本地 | 天地图+Terrarium | gateway 可选 | 画卷随包 | bundled | 画卷随包；DEM 未抓 |
+| `city-isochrone-map` | L2/L4 | 本地 | 天地图 | /lib/fonts | Valhalla/OSRM | selfhost | 不爬，应自建 |
+| `classic-hiking-route-map` | L2/L4 | 本地 | 天地图 | 无 | Overpass+路由+Open-Meteo | prefetch_dataset+selfhost | 已落：黄山/西湖 OSM |
+| `cobalt-mine-map` | L2/L4 | 本地 | 天地图 | 无 | Overpass+各国目录 | prefetch_dataset | 已落：内置矿区；公告不爬 |
+| `coral-reef-map` | L2 | 本地 | 天地图 | 无 | 无（assets） | bundled | 已落：礁盘目录 |
+| `earthquake-realtime-map` | L2/L4 | 本地 | 天地图 | 无 | USGS GeoJSON | snapshot | 已落：多 feed |
+| `energy-facility-map` | L2/L4 | 本地 | 天地图 | 无 | WRI CSV | prefetch_dataset | 已落：全球 CSV |
+| `eonet-event-map` | L2/L4 | 本地 | 天地图 | 无 | NASA EONET | snapshot | 已落：open/30d |
+| `evolution` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `fishing-zone-map` | L2 | 本地 | 天地图 | 无 | 无（FAO 随包） | bundled | 已落：FAO 渔区 |
+| `flight-tracker-map` | L2/L4 | 本地 | 天地图 | /lib/fonts | OpenSky | snapshot | 已落：中国 bbox |
+| `gaussian-earth` | L2/L4 | 本地 | 同 Atlas | 无 | OSM building:part+Overture | prefetch_dataset | Overture 未抓 |
+| `map-poster-maker` | L6 | 本地 | gateway | gateway | 无 | — | — |
+| `mapgis-land-change-batch` | L6 | 本地预览 | 无 | /lib/fonts | 无 | — | — |
+| `mapgis10-java-skills` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `maplibre-common` | L6 | 不涉及 | 示例写天地图 | 无 | 无 | 改示例 | — |
+| `ndvi-vegetation-map` | L2 | 本地 | 天地图+GIBS | 无 | 无 | prefetch_tiles | 未抓（瓦片） |
+| `nightlight-map` | L2 | 本地 | 天地图+GIBS | 无 | 无 | prefetch_tiles | 未抓（瓦片） |
+| `nowcasting-map` | L2/L4 | 本地 | 天地图+RainViewer | 无 | RainViewer 帧列表 | snapshot | 已落：索引 |
+| `ocean-current-map` | L2/L4 | 本地 | 天地图 | 无 | Open-Meteo Marine | snapshot | 已落：样本 |
+| `openmeteo-contour-forecast-map` | L2/L4 | 本地 | 天地图 | /lib/fonts | Open-Meteo | snapshot | 已落：京沪样本 |
+| `osint-command-dashboard` | L2/L4 | 本地 | 天地图+GIBS+RainViewer | 无 | OpenSky/USGS/EONET/CelesTrak/GDELT/海缆 | snapshot | 核电/WRI 可共用；实时层快照 |
+| `personal-footprint-map` | L2/L4 | 本地 | 天地图 | 无 | DataV 行政区 | prefetch_dataset | 已落：行政区 |
+| `poi-heatmap-map` | L2/L4 | 本地 | 天地图 | /lib/fonts | Overpass POI | prefetch_dataset | 已落：京/沪/汉 |
+| `postgis-3dtiles` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `postgis-poi-address` | L2 | 本地 | 天地图预览 | 无 | 本地 PostGIS | 数据已本地 | 预览底图走共用瓦片 |
+| `protected-area-map` | L2/L4 | 本地 | 天地图 | 无 | Overpass protected_area | prefetch_dataset | 已落：京/沪/汉 |
+| `route-navigation` | L2/L4 | 本地 | 天地图 | 无 | OSRM+Nominatim | selfhost | 不爬，应自建 |
+| `satellite-tracker-map` | L2/L4 | 本地 | 天地图 | 无 | CelesTrak GP | prefetch_dataset | 已落：分组星历；active 403 |
+| `sea-level-rise-map` | L2/L4 | 本地 | 天地图 | 无 | Open-Topo-Data | selfhost/prefetch_tiles | 未抓（DEM） |
+| `self-driving-escape-map` | L2/L4 | 本地 | 天地图 | /lib/fonts | DataV+OSRM | prefetch_dataset+selfhost | 已落：行政区；路由自建 |
+| `self-improving-agent` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `shipping-ais-map` | L2 | 本地 | 天地图 | /lib/fonts | 无（样本航线） | bundled | 样本随包 |
+| `sld-municipal-facilities` | L6 | 本地 | gateway | gateway | 无 | — | — |
+| `sld-natural-resources` | L2 | 本地 | OSM 样例 raster | gateway | 无 | — | intl 样例仍算 L2 |
+| `sld-public-security` | L6 | 本地 | gateway | gateway | 无 | — | — |
+| `sld-realtime-alert` | L4 | 本地 | 无 | /lib/fonts | USGS feed | snapshot | 已落：USGS 快照 |
+| `sld-utility-pipeline` | L6 | 本地 | gateway | gateway | 无 | — | — |
+| `space-weather-aurora-map` | L2/L4 | 本地 | 天地图 | 无 | NOAA SWPC | snapshot | 已落：SWPC 产品 |
+| `spatial-analysis` | L6 | 本地 Turf | 无 | 无 | 无 | bundled | — |
+| `stac-browser-map` | L2/L4 | 本地 | 天地图 | 无 | Planetary Computer STAC | snapshot | 已落：138 collections；影像不抓 |
+| `statistical-thematic-map` | L2/L4 | 本地 | 天地图 | 无 | DataV 边界 | prefetch_dataset | 已落：行政区 |
+| `storymap-template` | L2/L4 | 本地 | 天地图 | /lib/fonts | 可选配图/地理编码 | prefetch_tiles | 章节内置 |
+| `stylized-3d-city-map` | L6 | 本地 | gateway 矢量 | gateway | 无（库内） | — | 库内需事先入库 |
+| `submarine-cable-map` | L2/L4 | 本地 | 天地图 | 无 | TeleGeography+IODA | prefetch_dataset | 已落：海缆+IODA 7d |
+| `tianditu-1m-atlas` | L6 | 本地 | gateway 1:100万 | gateway | 无 | — | — |
+| `tianditu-geocoder` | L4 | 不涉及 | 无 | 无 | 天地图 geocoder | selfhost | 改走 postgis-poi-address |
+| `tide-gauge-map` | L2/L4 | 本地 | 天地图 | 无 | NOAA CO-OPS | snapshot | 已落：站点 |
+| `tourism-heatmap` | L4 | 本地 | 无（行政区填色） | 无 | 文旅局游客数 | scrape 样例 | 已落：11 假期 169 城 |
+| `tourist-attraction-map` | L4 | 本地 | 无 | 无 | DataV 行政区 | prefetch_dataset | 已落：行政区 |
+| `typhoon-track-map` | L2/L4 | 本地 | 天地图 | 无 | 浙江水利厅台风 | snapshot | 已落：2024–2026 |
+| `ui-ux-pro-max-skill/banner-design` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `ui-ux-pro-max-skill/brand` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `ui-ux-pro-max-skill/design` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `ui-ux-pro-max-skill/design-system` | L6 | 系统/token 字体 | 无 | 无 | 无 | — | Google Fonts 已去掉 |
+| `ui-ux-pro-max-skill/slides` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `ui-ux-pro-max-skill/ui-styling` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `ui-ux-pro-max-skill/ui-ux-pro-max` | L6 | 不涉及 | 无 | 无 | 无 | — | — |
+| `weather-visualization-map` | L2/L4 | 本地 | 天地图 | 无 | 浙江水利厅雷达/云图 | snapshot | 已落：样本 |
 
 ## L1 / L3：前端库和字体（已基本本地化）
 
