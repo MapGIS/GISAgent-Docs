@@ -1,0 +1,39 @@
+---
+title: "stac-browser-map"
+sidebarTitle: "stac-browser-map"
+description: "STAC 影像目录浏览器：基于 STAC API（Planetary Computer、Earth Search、CMR-STAC，无 key）按时空范围搜索 Sentinel-2…"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用；浏览器断网：B 主体缺失
+</Danger>
+
+**stac-browser-map · STAC 影像目录浏览器**：STAC 影像目录浏览器：基于 STAC API（Planetary Computer、Earth Search、CMR-STAC，无 key）按时空范围搜索 Sentinel-2/Landsat 等影像，显示 footprint、云量过滤与 COG 链接
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | Planetary Computer 搜索未预抓，生成空壳页（0 条）；原因：数据未预抓（P1/P2）；报错：页面加载时不请求公网（底图除外） |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 0 Item，黑底，没有影像范围框（STAC 检索是在线 POST）。用例通过，1.2 min，预览 stac.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 Planetary Computer STAC；预抓 snapshot；打包机 已落：138 collections；影像不抓 |
+| 离线数据目录 | 1 个文件 | 类型 snapshot，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 36 | fetch 36 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![stac-browser-map 断网截图](/docs/skills/shots/stac-browser-map.png)
+
+## 待补
+
+- 数据未预抓（P1/P2）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

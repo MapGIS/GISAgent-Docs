@@ -1,0 +1,39 @@
+---
+title: "protected-area-map"
+sidebarTitle: "protected-area-map"
+description: "全球自然保护区/国家公园地图：基于 OSM Overpass API（无 key）抓取保护区多边形，按 IUCN 级别分色"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：离线可用；浏览器断网：B 主体缺失
+</Warning>
+
+**protected-area-map · 自然保护区与国家公园图**：全球自然保护区/国家公园地图：基于 OSM Overpass API（无 key）抓取保护区多边形，按 IUCN 级别分色
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 12-06 修复部署后复测：全国保护区 2258 处，与在线一致（net.mjs 原先错用上海快照） |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 列表 5349 条正常，可见地图区域看不到保护区面（可能被面板挡住或缩放太小，待核）。用例通过，1.7 min，预览 protected-area.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 Overpass protected_area；预抓 prefetch_dataset；打包机 已落：京/沪/汉 |
+| 离线数据目录 | 9 个文件 | 类型 prefetch_dataset，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 48 | fetch 48 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![protected-area-map 断网截图](/docs/skills/shots/protected-area-map.png)
+
+## 待补
+
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+- 浏览器实测：列表 5349 条正常，可见地图区域看不到保护区面（可能被面板挡住或缩放太小，待核）
+
+[返回技能离线总览](/docs/skills)

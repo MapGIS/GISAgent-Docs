@@ -1,0 +1,22 @@
+---
+title: "maplibre-common"
+sidebarTitle: "maplibre-common"
+description: "MapLibre GL JS 二维/2.5D 地图公共资源与约束（引用 /lib/maplibre/5.24.0/，天地图 tk 用占位符注入）"
+---
+
+<Info>
+**⚪ 公共库 / 未实测**　断网容器：不适用
+</Info>
+
+**maplibre-common · MapLibre 二维地图公共约束**：MapLibre GL JS 二维/2.5D 地图公共资源与约束（引用 /lib/maplibre/5.24.0/，天地图 tk 用占位符注入）
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 不适用 | 公共库（net.mjs / overpass / tianditu 等） |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L6 | 底图 示例写天地图；在线数据 无；预抓 改示例；打包机 — |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+[返回技能离线总览](/docs/skills)

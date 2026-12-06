@@ -163,6 +163,114 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "技能离线",
+        "groups": [
+          {
+            "group": "总览",
+            "pages": [
+              "docs/skills/index"
+            ]
+          },
+          {
+            "group": "🟢 离线可用",
+            "pages": [
+              "docs/skills/3dtiles-cli",
+              "docs/skills/biodiversity-map",
+              "docs/skills/china-airport-map",
+              "docs/skills/china-metro-map",
+              "docs/skills/coral-reef-map",
+              "docs/skills/earthquake-realtime-map",
+              "docs/skills/energy-facility-map",
+              "docs/skills/eonet-event-map",
+              "docs/skills/fishing-zone-map",
+              "docs/skills/flight-tracker-map",
+              "docs/skills/gaussian-earth",
+              "docs/skills/geomoder-cli",
+              "docs/skills/geoscan-cli",
+              "docs/skills/knowledge-cli",
+              "docs/skills/ocean-current-map",
+              "docs/skills/openmeteo-contour-forecast-map",
+              "docs/skills/personal-footprint-map",
+              "docs/skills/postgis-cli",
+              "docs/skills/postgis-service-cli",
+              "docs/skills/satellite-tracker-map",
+              "docs/skills/self-improving-agent",
+              "docs/skills/shipping-ais-map",
+              "docs/skills/sld-admin-boundary",
+              "docs/skills/sld-municipal-facilities",
+              "docs/skills/sld-natural-resources",
+              "docs/skills/sld-poi-icons",
+              "docs/skills/sld-public-security",
+              "docs/skills/sld-realtime-alert",
+              "docs/skills/sld-statistical-thematic",
+              "docs/skills/space-weather-aurora-map",
+              "docs/skills/spatial-analysis",
+              "docs/skills/statistical-thematic-map",
+              "docs/skills/storymap-template",
+              "docs/skills/submarine-cable-map",
+              "docs/skills/tide-gauge-map",
+              "docs/skills/tourism-heatmap",
+              "docs/skills/tourist-attraction-map",
+              "docs/skills/typhoon-track-map",
+              "docs/skills/ui-ux-pro-max-banner-design",
+              "docs/skills/ui-ux-pro-max-brand",
+              "docs/skills/ui-ux-pro-max-design",
+              "docs/skills/ui-ux-pro-max-design-system",
+              "docs/skills/ui-ux-pro-max-slides",
+              "docs/skills/ui-ux-pro-max-ui-styling",
+              "docs/skills/weather-visualization-map"
+            ]
+          },
+          {
+            "group": "🟡 部分可用",
+            "pages": [
+              "docs/skills/3d-building-map",
+              "docs/skills/chinese-painting-map",
+              "docs/skills/classic-hiking-route-map",
+              "docs/skills/cobalt-mine-map",
+              "docs/skills/map-poster-maker",
+              "docs/skills/osint-command-dashboard",
+              "docs/skills/poi-heatmap-map",
+              "docs/skills/protected-area-map",
+              "docs/skills/sea-level-rise-map",
+              "docs/skills/self-driving-escape-map",
+              "docs/skills/sld-utility-pipeline",
+              "docs/skills/tianditu-geocoder",
+              "docs/skills/ui-ux-pro-max-ui-ux-pro-max"
+            ]
+          },
+          {
+            "group": "🔴 离线不可用",
+            "pages": [
+              "docs/skills/3d-terrain-map",
+              "docs/skills/arnis-earth",
+              "docs/skills/atlas-earth",
+              "docs/skills/change-detection-map",
+              "docs/skills/china-historical-map",
+              "docs/skills/city-isochrone-map",
+              "docs/skills/diorama-city-map",
+              "docs/skills/ndvi-vegetation-map",
+              "docs/skills/nightlight-map",
+              "docs/skills/nowcasting-map",
+              "docs/skills/postgis-poi-address",
+              "docs/skills/route-navigation",
+              "docs/skills/sld-dem-terrain",
+              "docs/skills/stac-browser-map",
+              "docs/skills/stylized-3d-city-map",
+              "docs/skills/tianditu-1m-atlas"
+            ]
+          },
+          {
+            "group": "⚪ 公共库与未实测",
+            "pages": [
+              "docs/skills/cesium-common",
+              "docs/skills/mapgis-67",
+              "docs/skills/maplibre-common"
+            ]
+          }
+        ]
       }
     ]
   },

@@ -1,0 +1,32 @@
+---
+title: "tourism-heatmap"
+sidebarTitle: "tourism-heatmap"
+description: "旅游城市热度图"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：D 完整
+</Check>
+
+**tourism-heatmap · 旅游城市热度图**：旅游城市热度图
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 未发起专题网络请求（内置/本地数据）；报错：页面加载时不请求公网（底图除外） |
+| 浏览器断网 Playwright（12-06） | D 完整 | 五一游客数专题图完整，省界和城市标签都在。用例通过，1.2 min，预览 tourism-heatmap-2025wuyi.html |
+| 静态扫描（11-25） | L4 | 底图 无（行政区填色）；在线数据 文旅局游客数；预抓 scrape 样例；打包机 已落：11 假期 169 城 |
+| 离线数据目录 | 29 个文件 | 类型 bundled，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![tourism-heatmap 断网截图](/docs/skills/shots/tourism-heatmap.png)
+
+[返回技能离线总览](/docs/skills)

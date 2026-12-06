@@ -1,0 +1,38 @@
+---
+title: "storymap-template"
+sidebarTitle: "storymap-template"
+description: "故事化地图 / Scrollytelling：左侧章节叙事、右侧地图按章节飞行机位，标注点可弹出图文面板；用一个 chapters JSON 配置，地名自动用天地图编码；自带武汉长…"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：A 可用（只缺底图）
+</Check>
+
+**storymap-template · 故事化地图**：故事化地图 / Scrollytelling：左侧章节叙事、右侧地图按章节飞行机位，标注点可弹出图文面板；用一个 chapters JSON 配置，地名自动用天地图编码；自带武汉长江轴线 4 章示例（坐标、配图已核对）
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 未发起专题网络请求（内置/本地数据）；报错：页面加载时不请求公网（底图除外） |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 封面标题和“按 Space 开始”正常，地图黑底。用例通过，43 s，预览 wuhan-story.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 可选配图/地理编码；预抓 prefetch_tiles；打包机 章节内置 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 52 | fetch 52 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![storymap-template 断网截图](/docs/skills/shots/storymap-template.png)
+
+## 待补
+
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

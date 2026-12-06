@@ -1,0 +1,38 @@
+---
+title: "statistical-thematic-map"
+sidebarTitle: "statistical-thematic-map"
+description: "生成多行业统计专题地图，支持人口、GDP、工业、农业、教育等数据类型，以及直方图、饼图、折线图等图表类型"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：A 可用（只缺底图）
+</Check>
+
+**statistical-thematic-map · 统计专题图**：生成多行业统计专题地图，支持人口、GDP、工业、农业、教育等数据类型，以及直方图、饼图、折线图等图表类型
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 12-06 修复部署后复测：全国 + 34 省 + 363 个地级 datav 边界离线（武汉 13 区、深圳 9 区） |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 区县分级填色、3D 柱、柱状图完整。用例通过，1.8 min，预览 wuhan-gdp-thematic.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 DataV 边界；预抓 prefetch_dataset；打包机 已落：行政区 |
+| 离线数据目录 | 763 个文件 | 类型 bundled，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 31 | fetch 30，image 1 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![statistical-thematic-map 断网截图](/docs/skills/shots/statistical-thematic-map.png)
+
+## 待补
+
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

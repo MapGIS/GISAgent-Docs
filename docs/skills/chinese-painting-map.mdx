@@ -1,0 +1,26 @@
+---
+title: "chinese-painting-map"
+sidebarTitle: "chinese-painting-map"
+description: "国画长卷地图：把横版国画长卷按锚点贴到 MapLibre 地图并做 2.5D 分段导览；内置《清明上河图》示范与青绿示例长卷，换画需画卷、水域掩膜和 elements.json"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：部分离线
+</Warning>
+
+**chinese-painting-map · 国画长卷地图（通用）**：国画长卷地图：把横版国画长卷按锚点贴到 MapLibre 地图并做 2.5D 分段导览；内置《清明上河图》示范与青绿示例长卷，换画需画卷、水域掩膜和 elements.json
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 部分离线 | 画面能出，地形起伏取 AWS Terrarium 公网瓦片，断网是平的；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：s3.amazonaws.com(53) |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L2 | 底图 天地图+Terrarium；在线数据 画卷随包；预抓 bundled；打包机 画卷随包；DEM 未抓 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+
+[返回技能离线总览](/docs/skills)

@@ -1,0 +1,36 @@
+---
+title: "ui-ux-pro-max/design-system"
+sidebarTitle: "ui-ux-pro-max/design-system"
+description: "\"设计令牌架构、组件规范和幻灯片生成"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：未实测；浏览器断网：D 完整
+</Check>
+
+**Design System**："设计令牌架构、组件规范和幻灯片生成
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 未实测 | UI；全量 Playwright 曾超时。；原因：本轮没有可跑的命令 |
+| 浏览器断网 Playwright（12-06） | D 完整 | 设计系统色板页完整。用例通过，5.6 min，预览 index.html |
+| 静态扫描（11-25） | L6 | 底图 无；在线数据 无；预抓 —；打包机 Google Fonts 已去掉 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![ui-ux-pro-max/design-system 断网截图](/docs/skills/shots/ui-ux-pro-max-design-system.png)
+
+## 待补
+
+- 本轮没有可跑的命令
+
+[返回技能离线总览](/docs/skills)

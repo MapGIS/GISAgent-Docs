@@ -1,0 +1,40 @@
+---
+title: "3d-terrain-map"
+sidebarTitle: "3d-terrain-map"
+description: "全球 3D 地形图：基于 AWS Terrarium 公开 DEM 瓦片 + MapLibre terrain/hillshade，无 token 无后端，含海拔读取与名山峡谷预设"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用；浏览器断网：B 主体缺失
+</Danger>
+
+**3d-terrain-map · 全球 3D 地形图**：全球 3D 地形图：基于 AWS Terrarium 公开 DEM 瓦片 + MapLibre terrain/hillshade，无 token 无后端，含海拔读取与名山峡谷预设
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 主体地形取 AWS Terrarium 公网瓦片，断网无地形；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：s3.amazonaws.com(24) |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 黑底无地形，只有俯仰/拉伸滑块和区域按钮（AWS 高程瓦片被拦）。用例通过，47 s，预览 terrain.html |
+| 静态扫描（11-25） | L2 | 底图 天地图+Terrarium；在线数据 无；预抓 prefetch_tiles；打包机 未抓（瓦片） |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 26 | fetch 26 |
+| s3.amazonaws.com | AWS Terrarium 高程瓦片 | 10 | fetch 10 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![3d-terrain-map 断网截图](/docs/skills/shots/3d-terrain-map.png)
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

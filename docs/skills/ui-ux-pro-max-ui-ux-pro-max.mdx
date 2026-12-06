@@ -1,0 +1,36 @@
+---
+title: "ui-ux-pro-max/ui-ux-pro-max"
+sidebarTitle: "ui-ux-pro-max/ui-ux-pro-max"
+description: "\"Web 和移动端 UI/UX 设计智能助手"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：离线不可用；浏览器断网：D 完整
+</Warning>
+
+**UI/UX Pro Max - Design Intelligence**："Web 和移动端 UI/UX 设计智能助手
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 175 上该技能只有 SKILL.md，它调用的 scripts/search.py 没部署（与离线无关）；原因：部署或数据库缺件（与离线无关） |
+| 浏览器断网 Playwright（12-06） | D 完整 | GeoVista 设计方案页完整。用例通过，6.0 min，预览 gis-ui-ux-design.html |
+| 静态扫描（11-25） | L6 | 底图 无；在线数据 无；预抓 —；打包机 — |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![ui-ux-pro-max/ui-ux-pro-max 断网截图](/docs/skills/shots/ui-ux-pro-max-ui-ux-pro-max.png)
+
+## 待补
+
+- 部署或数据库缺件（与离线无关）
+
+[返回技能离线总览](/docs/skills)

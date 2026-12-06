@@ -1,0 +1,32 @@
+---
+title: "self-improving-agent"
+sidebarTitle: "self-improving-agent"
+description: "把会话中值得留存的教训写进工作空间 .learnings/ 下的 Markdown 日志（经验 / 错误 / 功能请求），反复出现的再提升到 CLAUDE.md、AGENTS.md…"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：不适用；浏览器断网：D 完整
+</Check>
+
+**self-improving-agent · 自我改进记录**：把会话中值得留存的教训写进工作空间 .learnings/ 下的 Markdown 日志（经验 / 错误 / 功能请求），反复出现的再提升到 CLAUDE.md、AGENTS.md 或抽成新技能
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 不适用 | agent 元技能，无联网 |
+| 浏览器断网 Playwright（12-06） | D 完整 | 自进化 Agent 演示页完整（非地图）。用例通过，2.1 min，预览 self-evolving-agent-demo.html |
+| 静态扫描（11-25） | L6 | 底图 无；在线数据 无；预抓 —；打包机 — |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![self-improving-agent 断网截图](/docs/skills/shots/self-improving-agent.png)
+
+[返回技能离线总览](/docs/skills)

@@ -1,0 +1,32 @@
+---
+title: "sld-utility-pipeline"
+sidebarTitle: "sld-utility-pipeline"
+description: "管线专题样式：按 GB 50289-2016 把 PostGIS/postgis_gateway 中燃气、给水、排水、电力、通信、热力管线生成 MapLibre Style JSO…"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：离线可用；浏览器断网：C 无页面
+</Warning>
+
+**sld-utility-pipeline · 管网专题样式（MapLibre Style）**：管线专题样式：按 GB 50289-2016 把 PostGIS/postgis_gateway 中燃气、给水、排水、电力、通信、热力管线生成 MapLibre Style JSON，校验发布并出带图例预览页
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 12-06 修复部署后复测：网关已通，样式 16 层、注记开启 |
+| 浏览器断网 Playwright（12-06） | C 无页面 | 文字说明六类管线配色，只给预览链接，没有生成页面。用例通过，1.5 min，预览 未出现 |
+| 静态扫描（11-25） | L6 | 底图 gateway；在线数据 无；预抓 —；打包机 — |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![sld-utility-pipeline 断网截图](/docs/skills/shots/sld-utility-pipeline.png)
+
+[返回技能离线总览](/docs/skills)

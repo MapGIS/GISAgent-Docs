@@ -1,0 +1,39 @@
+---
+title: "city-isochrone-map"
+sidebarTitle: "city-isochrone-map"
+description: "通勤圈可达性地图（等时圈分析）"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用；浏览器断网：B 主体缺失
+</Danger>
+
+**city-isochrone-map · 通勤圈可达性地图（等时圈分析）**：通勤圈可达性地图（等时圈分析）
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 页面只有面板；点地图算等时圈要调公网 Valhalla / OSRM；原因：算路要公网路由（P3）；报错：页面加载时不请求公网（底图除外） |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 只有面板和黑底，无等时圈（要点起点在线计算）。用例通过，43 s，预览 wuhan-isochrone.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 Valhalla/OSRM；预抓 selfhost；打包机 不爬，应自建 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 24 | fetch 24 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![city-isochrone-map 断网截图](/docs/skills/shots/city-isochrone-map.png)
+
+## 待补
+
+- 算路要公网路由（P3）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

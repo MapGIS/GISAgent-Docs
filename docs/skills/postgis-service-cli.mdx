@@ -1,0 +1,32 @@
+---
+title: "postgis-service-cli"
+sidebarTitle: "postgis-service-cli"
+description: "使用 postgis_gateway 和 postgis_service_cli 发布、刷新、查询 PostGIS 空间服务并生成前端调用地址；使用 postgis_service…"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：D 完整
+</Check>
+
+**PostGIS Service CLI**：使用 postgis_gateway 和 postgis_service_cli 发布、刷新、查询 PostGIS 空间服务并生成前端调用地址；使用 postgis_service_cli-cp 从已配置源批量导出 MBTiles；使用 mbtiles 查看、复制、校验、修元数据、生成/应用差分
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 12-06 修复部署后复测：网关改为 10.10.130.175:3333，容器内经 net.mjs 离线访问 200 |
+| 浏览器断网 Playwright（12-06） | D 完整 | 内网矢量瓦片画出香港要素和地名。用例通过，1.7 min，预览 vector-tile-service.html |
+| 静态扫描（11-25） | — | 不在 70 技能矩阵里 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![postgis-service-cli 断网截图](/docs/skills/shots/postgis-service-cli.png)
+
+[返回技能离线总览](/docs/skills)

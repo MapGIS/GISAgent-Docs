@@ -1,0 +1,38 @@
+---
+title: "3dtiles-cli"
+sidebarTitle: "3dtiles-cli"
+description: "使用 3dtiles_cli 生成、合并、检查 3D Tiles 数据"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：A 可用（只缺底图）
+</Check>
+
+**3D Tiles CLI**：使用 3dtiles_cli 生成、合并、检查 3D Tiles 数据
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | CLI 自检返回 ok: true |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 中环 1275 栋白模 3D 建筑完整，纯蓝背景。用例通过，4.5 min，预览 preview.html |
+| 静态扫描（11-25） | — | 不在 70 技能矩阵里 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 262 | xhr 262 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![3dtiles-cli 断网截图](/docs/skills/shots/3dtiles-cli.png)
+
+## 待补
+
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)
