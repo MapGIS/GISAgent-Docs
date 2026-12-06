@@ -11,8 +11,10 @@
 //        --pw-report   report.json            # 同一次运行的 Playwright JSON 报告
 //        --catalog  <数据树>/CATALOG.json
 //        --matrix   docs/offline-deploy.mdx   # 静态扫描 70 行矩阵
+//        [--pw-retest <dir>]                  # 可选：修复后单独复测的目录，含 classify.md、offline-blocked.jsonl、report.json；
+//                                             #   复测过的技能以复测结果为准，首轮结果留在页面上
 //   2) render：按快照写页面与 docs.json；--shots 给出断网截图目录时，复制到 docs/skills/shots/
-//      node scripts/gen-skill-offline-docs.mjs render [--shots <dir with <slug>.png>]
+//      node scripts/gen-skill-offline-docs.mjs render [--shots <dir with <slug>.png>] [--shots-retest <dir>]
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -52,22 +54,38 @@ function collect() {
     if (id && !desc.has(id)) desc.set(id, { h1: h1 || id, desc: d || '' });
   }
 
-  // 3. 浏览器断网 Playwright
-  const cls = new Map();
-  for (const l of read(args['pw-classify']).split(/\r?\n/)) {
-    const m = l.match(/^\| ([a-z0-9-]+) \| ([ABCD]) \| (.+?) \|\s*$/);
-    if (m) cls.set(m[1], { cat: m[2], desc: m[3] });
-  }
-  const blocked = new Map();
-  for (const l of read(args['pw-blocked']).split(/\r?\n/)) if (l.trim()) { const j = JSON.parse(l); blocked.set(j.test, j); }
-  const timing = new Map();
-  (function walk(s) {
-    for (const x of s.suites || []) walk(x);
-    for (const sp of s.specs || []) for (const t of sp.tests || []) {
-      const rs = t.results || [];
-      if (rs.length) timing.set(sp.title, { ok: rs.some((r) => r.status === 'passed'), sec: rs.reduce((a, r) => a + (r.duration || 0), 0) / 1000, tries: rs.length });
+  // 3. 浏览器断网 Playwright（首轮全量；可选的修复后复测）
+  const pwRun = (classifyFile, blockedFile, reportFile) => {
+    const cls = new Map();
+    for (const l of read(classifyFile).split(/\r?\n/)) {
+      const m = l.match(/^\| ([a-z0-9-]+) \| ([ABCD]) \| (.+?) \|\s*$/);
+      if (m) cls.set(m[1], { cat: m[2], desc: m[3] });
     }
-  })(JSON.parse(read(args['pw-report'])));
+    const blocked = new Map();
+    for (const l of read(blockedFile).split(/\r?\n/)) if (l.trim()) { const j = JSON.parse(l); blocked.set(j.test, j); }
+    const timing = new Map();
+    (function walk(s) {
+      for (const x of s.suites || []) walk(x);
+      for (const sp of s.specs || []) for (const t of sp.tests || []) {
+        const rs = t.results || [];
+        if (rs.length) timing.set(sp.title, { ok: rs.some((r) => r.status === 'passed'), sec: rs.reduce((a, r) => a + (r.duration || 0), 0) / 1000, tries: rs.length });
+      }
+    })(JSON.parse(read(reportFile)));
+    return (id, slug) => {
+      const c = cls.get(slug);
+      if (!c) return null;
+      const b = blocked.get(id);
+      const t = timing.get(id);
+      return {
+        cat: c.cat, desc: c.desc, ok: t ? t.ok : null, sec: t ? Math.round(t.sec) : null, tries: t ? t.tries : null,
+        preview: b ? (b.preview || null) : null,
+        blocked: Object.fromEntries(Object.entries(b?.blocked || {}).map(([h, v]) => [h, { n: v.n, types: v.types }])),
+      };
+    };
+  };
+  const pwFirst = pwRun(args['pw-classify'], args['pw-blocked'], args['pw-report']);
+  const R = args['pw-retest'];
+  const pwRetest = R ? pwRun(path.join(R, 'classify.md'), path.join(R, 'offline-blocked.jsonl'), path.join(R, 'report.json')) : () => null;
 
   // 4. 静态扫描矩阵
   const matrix = new Map();
@@ -88,14 +106,9 @@ function collect() {
   const skills = review.map((r) => {
     const slug = slugOf(r.id);
     const d = desc.get(r.id) || { h1: r.id, desc: '' };
-    const c = cls.get(slug);
-    const b = blocked.get(r.id);
-    const t = timing.get(r.id);
-    const pw = c ? {
-      cat: c.cat, desc: c.desc, ok: t ? t.ok : null, sec: t ? Math.round(t.sec) : null, tries: t ? t.tries : null,
-      preview: b ? (b.preview || null) : null,
-      blocked: Object.fromEntries(Object.entries(b?.blocked || {}).map(([h, v]) => [h, { n: v.n, types: v.types }])),
-    } : null;
+    const first = pwFirst(r.id, slug);
+    const again = pwRetest(r.id, slug);
+    const pw = again ? { ...again, retest: true, first: first ? { cat: first.cat, desc: first.desc } : null } : first;
 
     const verdicts = [];
     const rv = { 'offline-ok': 'ok', mixed: 'partial', 'offline-fail': 'fail' }[r.src];
@@ -119,13 +132,14 @@ function collect() {
   });
   const out = { generated_at: new Date().toISOString(), sources: {
     review: '175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测）',
-    pw: '175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）',
+    pw: '175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）'
+      + (R ? `；修复后单独复测的技能以复测为准（${args['retest-label'] || '修复后复测'}）` : ''),
     matrix: '静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」）',
-    data: '离线数据目录 CATALOG.json（docker-offline-data 9cda99e，与 175 部署一致）',
+    data: `离线数据目录 CATALOG.json（docker-offline-data ${args['data-rev'] || '9cda99e'}，与 175 部署一致）`,
   }, skills };
   fs.writeFileSync(STATUS, JSON.stringify(out, null, 2) + '\n');
   const n = {}; for (const s of skills) n[s.rollup] = (n[s.rollup] || 0) + 1;
-  console.log(`collect: ${skills.length} skills ->`, STATUS, JSON.stringify(n));
+  console.log(`collect: ${skills.length} skills ->`, STATUS, JSON.stringify(n), R ? `retest: ${skills.filter((x) => x.pw?.retest).map((x) => x.id).join(', ')}` : '');
 }
 
 // ---------- render ----------
@@ -180,7 +194,9 @@ function skillPage(s, shotsDir) {
   L.push(`| 断网容器跑 SKILL.md（12-06） | ${esc(rv.label)} | ${esc([rv.note, rv.reason && `原因：${rv.reason}`, rv.err && `报错：${rv.err}`].filter(Boolean).join('；')) || '—'} |`);
   if (s.pw) {
     const run = s.pw.ok == null ? '' : `${s.pw.ok ? '通过' : '失败'}，${fmtSec(s.pw.sec)}${s.pw.tries > 1 ? `（${s.pw.tries} 次）` : ''}`;
-    L.push(`| 浏览器断网 Playwright（12-06） | ${esc(PW_CAT[s.pw.cat])} | ${esc(s.pw.desc)}。用例${esc(run)}，预览 ${esc(s.pw.preview || '未出现')} |`);
+    const label = s.pw.retest ? '浏览器断网 Playwright（12-06 修复后复测）' : '浏览器断网 Playwright（12-06）';
+    L.push(`| ${label} | ${esc(PW_CAT[s.pw.cat])} | ${esc(s.pw.desc)}。用例${esc(run)}，预览 ${esc(s.pw.preview || '未出现')} |`);
+    if (s.pw.first) L.push(`| 浏览器断网 Playwright（12-06 首轮） | ${esc(PW_CAT[s.pw.first.cat])} | ${esc(s.pw.first.desc)} |`);
   } else {
     L.push('| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |');
   }
@@ -207,7 +223,7 @@ function skillPage(s, shotsDir) {
     L.push('');
     const shot = path.join(ROOT, 'docs', 'skills', 'shots', `${s.slug}.png`);
     if (fs.existsSync(shot)) {
-      L.push('## 断网截图', '', '左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。', '',
+      L.push('## 断网截图', '', `左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）${s.pw.retest ? '；这是修复后复测的截图' : ''}。`, '',
         `![${esc(s.id)} 断网截图](/docs/skills/shots/${s.slug}.png)`, '');
     }
   }
@@ -261,11 +277,11 @@ function indexPage(data) {
     L.push(`## ${ROLLUP[k].dot} ${ROLLUP[k].label}（${list.length}）`, '', '| 技能 | 断网容器 | 浏览器断网 | 说明 |', '| :--- | :--- | :--- | :--- |');
     for (const s of list) {
       const note = s.pw?.desc || s.review.reason || s.review.note || short(s.desc, 40);
-      L.push(`| [${esc(s.id)}](/docs/skills/${s.slug}) | ${esc(s.review.label)} | ${s.pw ? esc(PW_CAT[s.pw.cat]) : '—'} | ${esc(short(note, 70))} |`);
+      L.push(`| [${esc(s.id)}](/docs/skills/${s.slug}) | ${esc(s.review.label)} | ${s.pw ? esc(PW_CAT[s.pw.cat]) + (s.pw.retest ? '（复测）' : '') : '—'} | ${esc(short(note, 70))} |`);
     }
     L.push('');
   }
-  L.push('## 不在这里的用例', '', '- `upload-hong-kong-osm-pbf-map`（上传香港 OSM PBF 入库并出图）是上传用例，不是单个技能：断网实测地图全白，原因是生成页把 `text-halo-width` 写进了 `layout`，MapLibre 拒绝整张样式；内网矢量瓦片本身正常。', '');
+  L.push('## 不在这里的用例', '', '- `upload-hong-kong-osm-pbf-map`（上传香港 OSM PBF 入库并出图）是上传用例，不是单个技能：断网实测地图全白，原因是生成页把 `text-halo-width` 写进了 `layout`，MapLibre 拒绝整张样式；内网矢量瓦片本身正常。maplibre-common 加了样式检查后复测，这条报错没有了，但内联 style 缺 `sources`，地图仍空白（检查器正在补这一条）。', '');
   L.push(`快照数据：仓库 \`scripts/skill-offline-status.json\`，由 \`scripts/gen-skill-offline-docs.mjs\` 生成（${esc(data.generated_at.slice(0, 10))}）。`, '');
   return L.join('\n');
 }
@@ -282,6 +298,14 @@ function render() {
       if (fs.existsSync(src)) { fs.copyFileSync(src, path.join(shotsDir, `${s.slug}.png`)); n++; }
     }
     console.log(`render: copied ${n} screenshots`);
+  }
+  if (args['shots-retest']) {
+    let n = 0;
+    for (const s of data.skills.filter((x) => x.pw?.retest)) {
+      const src = path.join(args['shots-retest'], `${s.slug}.png`);
+      if (fs.existsSync(src)) { fs.copyFileSync(src, path.join(shotsDir, `${s.slug}.png`)); n++; }
+    }
+    console.log(`render: copied ${n} retest screenshots`);
   }
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.mdx')) fs.unlinkSync(path.join(dir, f));
   fs.writeFileSync(path.join(dir, 'index.mdx'), indexPage(data));

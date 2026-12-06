@@ -4,7 +4,7 @@ sidebarTitle: "总览"
 description: "175 断网环境逐个技能实测：能不能出图、缺什么、被拦了哪些公网请求"
 ---
 
-> 一句话结论：175 上的 **77** 个技能里，**43** 个离线可用，**15** 个部分可用，**16** 个离线不可用，**3** 个是公共库或未实测。
+> 一句话结论：175 上的 **77** 个技能里，**45** 个离线可用，**13** 个部分可用，**16** 个离线不可用，**3** 个是公共库或未实测。
 > 地图类页面离线**都没有底图**：天地图瓦片全部被拦，页面上只有技能自己的数据。要看到底图需要内网底图服务（见[离线部署](/docs/offline-deploy)的 P3）。
 
 ## 判定口径
@@ -12,9 +12,9 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | 来源 | 做法 |
 | :--- | :--- |
 | 断网容器 | 175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测） |
-| 浏览器断网 | 175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）；覆盖 51 个技能，每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
+| 浏览器断网 | 175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）；修复后单独复测的技能以复测为准（2026-12-06 晚，Open-Meteo 与样式检查修复部署后）；覆盖 51 个技能，每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
 | 静态扫描 | 静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」） |
-| 离线数据 | 离线数据目录 CATALOG.json（docker-offline-data 9cda99e，与 175 部署一致） |
+| 离线数据 | 离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致） |
 
 综合结论取两次实测里较差的一个：
 
@@ -27,14 +27,14 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 
 | 主机 | 用途 | 涉及技能 | 请求数 |
 | :--- | :--- | ---: | ---: |
-| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 35 | 1961 |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 35 | 2031 |
 | s3.amazonaws.com | AWS Terrarium 高程瓦片 | 3 | 112 |
 | gibs.earthdata.nasa.gov | NASA GIBS 影像（夜光 / NDVI） | 2 | 36 |
 | wayback.maptiles.arcgis.com | Esri Wayback 历史影像 | 1 | 32 |
 | tilecache.rainviewer.com | RainViewer 雷达图块 | 1 | 12 |
 | router.project-osrm.org | OSRM 在线路由 | 1 | 11 |
 
-## 🟢 离线可用（43）
+## 🟢 离线可用（45）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -53,12 +53,14 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [geoscan-cli](/docs/skills/geoscan-cli) | 离线可用 | — | /opt/conda/envs/postgiscli/bin/geoscan_cli |
 | [knowledge-cli](/docs/skills/knowledge-cli) | 离线可用 | C 无页面 | 文字回答（花岗岩成分、产状与用途），本就没有页面 |
 | [ocean-current-map](/docs/skills/ocean-current-map) | 离线可用 | A 可用（只缺底图） | 菲律宾海粒子流场已画出（偏暗），黑底 |
+| [openmeteo-contour-forecast-map](/docs/skills/openmeteo-contour-forecast-map) | 离线可用 | A 可用（只缺底图）（复测） | agent 用了 SKILL.md 示例的华东区域，离线命中补录的快照，风场流动粒子、等值线、324 点统计都出来了，只缺底图 |
 | [personal-footprint-map](/docs/skills/personal-footprint-map) | 离线可用 | — | 未发起专题网络请求（内置/本地数据） |
 | [postgis-cli](/docs/skills/postgis-cli) | 离线可用 | C 无页面 | 文字列出库中各 schema 空间图层与行数，本就没有页面 |
 | [postgis-service-cli](/docs/skills/postgis-service-cli) | 离线可用 | D 完整 | 内网矢量瓦片画出香港要素和地名 |
 | [satellite-tracker-map](/docs/skills/satellite-tracker-map) | 离线可用 | — | 12-06 修复部署后复测：8 组 TLE 走离线快照，0.5 s（历元 12-06，离得越久轨道越不准） |
 | [self-improving-agent](/docs/skills/self-improving-agent) | 不适用 | D 完整 | 自进化 Agent 演示页完整（非地图） |
 | [shipping-ais-map](/docs/skills/shipping-ais-map) | 离线可用 | A 可用（只缺底图） | 船舶箭头和船舶列表都在，黑底 |
+| [sld-admin-boundary](/docs/skills/sld-admin-boundary) | 不适用 | A 可用（只缺底图）（复测） | 省 / 市 / 县三级边界线与注记都画出来了，没有样式报错，只缺底图 |
 | [sld-municipal-facilities](/docs/skills/sld-municipal-facilities) | 离线可用 | — | 样式 JSON 生成（17 层，含注记），本地 GeoJSON |
 | [sld-natural-resources](/docs/skills/sld-natural-resources) | 离线可用 | — | 样式 JSON 生成（33 层，含注记） |
 | [sld-poi-icons](/docs/skills/sld-poi-icons) | 不适用 | A 可用（只缺底图） | 武汉 POI 热力和类别筛选完整，黑底 |
@@ -82,7 +84,7 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [ui-ux-pro-max/ui-styling](/docs/skills/ui-ux-pro-max-ui-styling) | 未实测 | D 完整 | UI 样式规范页完整 |
 | [weather-visualization-map](/docs/skills/weather-visualization-map) | 离线可用 | A 可用（只缺底图） | 地球上有雷达回波（仅部分象限） |
 
-## 🟡 部分可用（15）
+## 🟡 部分可用（13）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -91,13 +93,11 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [classic-hiking-route-map](/docs/skills/classic-hiking-route-map) | 部分离线 | A 可用（只缺底图） | 路线、途经点、海拔剖面完整，黑底无地形 |
 | [cobalt-mine-map](/docs/skills/cobalt-mine-map) | 部分离线 | — | 主体图层是公网瓦片（P3） |
 | [map-poster-maker](/docs/skills/map-poster-maker) | 部分离线 | D 完整 | 香港蓝晒风格海报完整（本地矢量瓦片） |
-| [openmeteo-contour-forecast-map](/docs/skills/openmeteo-contour-forecast-map) | 离线可用 | B 主体缺失 | 停在“加载 26×19=494 点”，统计为空：agent 用了 SKILL.md 示例的华东 bbox 与全国 budget 采样，不是已… |
 | [osint-command-dashboard](/docs/skills/osint-command-dashboard) | 部分离线 | — | 主体图层是公网瓦片（P3） |
 | [poi-heatmap-map](/docs/skills/poi-heatmap-map) | 部分离线 | A 可用（只缺底图） | 武汉 POI 热力和类别筛选完整，黑底 |
 | [protected-area-map](/docs/skills/protected-area-map) | 离线可用 | B 主体缺失 | 列表 5349 条正常，可见地图区域看不到保护区面（可能被面板挡住或缩放太小，待核） |
 | [sea-level-rise-map](/docs/skills/sea-level-rise-map) | 部分离线 | A 可用（只缺底图） | 40×40 淹没网格分色完整 |
 | [self-driving-escape-map](/docs/skills/self-driving-escape-map) | 部分离线 | A 可用（只缺底图） | 区县按车程分色填充带标注，榜单完整（页面内实时算路 OSRM 被拦） |
-| [sld-admin-boundary](/docs/skills/sld-admin-boundary) | 不适用 | B 主体缺失 | 页面样式错误（line-join），只有省名和淡填充，无边界线；与断网无关 |
 | [sld-utility-pipeline](/docs/skills/sld-utility-pipeline) | 离线可用 | C 无页面 | 文字说明六类管线配色，只给预览链接，没有生成页面 |
 | [tianditu-geocoder](/docs/skills/tianditu-geocoder) | 部分离线 | — | 离线地理编码只覆盖预录地名 |
 | [ui-ux-pro-max/ui-ux-pro-max](/docs/skills/ui-ux-pro-max-ui-ux-pro-max) | 离线不可用 | D 完整 | GeoVista 设计方案页完整 |
@@ -133,6 +133,6 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 
 ## 不在这里的用例
 
-- `upload-hong-kong-osm-pbf-map`（上传香港 OSM PBF 入库并出图）是上传用例，不是单个技能：断网实测地图全白，原因是生成页把 `text-halo-width` 写进了 `layout`，MapLibre 拒绝整张样式；内网矢量瓦片本身正常。
+- `upload-hong-kong-osm-pbf-map`（上传香港 OSM PBF 入库并出图）是上传用例，不是单个技能：断网实测地图全白，原因是生成页把 `text-halo-width` 写进了 `layout`，MapLibre 拒绝整张样式；内网矢量瓦片本身正常。maplibre-common 加了样式检查后复测，这条报错没有了，但内联 style 缺 `sources`，地图仍空白（检查器正在补这一条）。
 
 快照数据：仓库 `scripts/skill-offline-status.json`，由 `scripts/gen-skill-offline-docs.mjs` 生成（2026-12-06）。

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-06T14:30:03.634Z",
+  "generated_at": "2026-12-06T15:17:02.592Z",
   "sources": {
     "review": "175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测）",
-    "pw": "175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）",
+    "pw": "175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）；修复后单独复测的技能以复测为准（2026-12-06 晚，Open-Meteo 与样式检查修复部署后）",
     "matrix": "静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」）",
-    "data": "离线数据目录 CATALOG.json（docker-offline-data 9cda99e，与 175 部署一致）"
+    "data": "离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致）"
   },
   "skills": [
     {
@@ -2632,17 +2632,41 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "B",
-        "desc": "停在“加载 26×19=494 点”，统计为空：agent 用了 SKILL.md 示例的华东 bbox 与全国 budget 采样，不是已录的默认区域，离线未命中；页面没提示“无离线数据”",
+        "cat": "A",
+        "desc": "agent 用了 SKILL.md 示例的华东区域，离线命中补录的快照，风场流动粒子、等值线、324 点统计都出来了，只缺底图",
         "ok": true,
-        "sec": 123,
+        "sec": 49,
         "tries": 1,
         "preview": "wind.html",
         "blocked": {
-          "t2.tianditu.gov.cn": {
+          "t6.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t0.tianditu.gov.cn": {
             "n": 6,
             "types": {
               "fetch": 6
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
             }
           },
           "t1.tianditu.gov.cn": {
@@ -2657,18 +2681,17 @@
               "fetch": 4
             }
           },
-          "t0.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t4.tianditu.gov.cn": {
+          "t2.tianditu.gov.cn": {
             "n": 2,
             "types": {
               "fetch": 2
             }
           }
+        },
+        "retest": true,
+        "first": {
+          "cat": "B",
+          "desc": "停在“加载 26×19=494 点”，统计为空：agent 用了 SKILL.md 示例的华东 bbox 与全国 budget 采样，不是已录的默认区域，离线未命中；页面没提示“无离线数据”"
         }
       },
       "matrix": {
@@ -2682,10 +2705,10 @@
       },
       "data": {
         "kind": "snapshot",
-        "files": 23,
+        "files": 85,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "personal-footprint-map",
@@ -3327,54 +3350,71 @@
         "err": ""
       },
       "pw": {
-        "cat": "B",
-        "desc": "页面样式错误（line-join），只有省名和淡填充，无边界线；与断网无关",
+        "cat": "A",
+        "desc": "省 / 市 / 县三级边界线与注记都画出来了，没有样式报错，只缺底图",
         "ok": true,
-        "sec": 203,
+        "sec": 285,
         "tries": 1,
-        "preview": "admin_map.html",
+        "preview": "admin_boundary.html",
         "blocked": {
-          "t1.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
           "t2.tianditu.gov.cn": {
-            "n": 6,
+            "n": 14,
             "types": {
-              "fetch": 6
+              "fetch": 14
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "fetch": 14
             }
           },
           "t3.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t5.tianditu.gov.cn": {
             "n": 6,
             "types": {
               "fetch": 6
             }
           },
-          "t4.tianditu.gov.cn": {
+          "t7.tianditu.gov.cn": {
             "n": 4,
             "types": {
               "fetch": 4
             }
           },
-          "t7.tianditu.gov.cn": {
+          "t6.tianditu.gov.cn": {
             "n": 2,
             "types": {
               "fetch": 2
             }
           }
+        },
+        "retest": true,
+        "first": {
+          "cat": "B",
+          "desc": "页面样式错误（line-join），只有省名和淡填充，无边界线；与断网无关"
         }
       },
       "matrix": null,
       "data": null,
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "sld-dem-terrain",
