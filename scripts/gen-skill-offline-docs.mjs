@@ -281,7 +281,7 @@ function indexPage(data) {
     }
     L.push('');
   }
-  L.push('## 不在这里的用例', '', '- `upload-hong-kong-osm-pbf-map`（上传香港 OSM PBF 入库并出图）是上传用例，不是单个技能：断网实测地图全白，原因是生成页把 `text-halo-width` 写进了 `layout`，MapLibre 拒绝整张样式；内网矢量瓦片本身正常。maplibre-common 加了样式检查后复测，这条报错没有了，但内联 style 缺 `sources`，地图仍空白（检查器正在补这一条）。', '');
+  L.push('## 不在这里的用例', '', '- `upload-hong-kong-osm-pbf-map`（上传香港 OSM PBF 入库并出图）是上传用例，不是单个技能：断网实测地图全白，原因是生成页把 `text-halo-width` 写进了 `layout`，MapLibre 拒绝整张样式；内网矢量瓦片本身正常。maplibre-common 加了样式检查（`check-style.mjs`）后复测，agent 交付前检查样式，地图完整画出（内网 Gateway 矢量瓦片，断网不受影响）。', '');
   L.push(`快照数据：仓库 \`scripts/skill-offline-status.json\`，由 \`scripts/gen-skill-offline-docs.mjs\` 生成（${esc(data.generated_at.slice(0, 10))}）。`, '');
   return L.join('\n');
 }
