@@ -1,0 +1,38 @@
+---
+title: "flight-tracker-map"
+sidebarTitle: "flight-tracker-map"
+description: "全球航班实时跟踪图：基于 OpenSky Network 公益 API（无 key），按航向与高度显示在飞航班，支持 FR24 风格单航班焦点视图"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：A 可用（只缺底图）
+</Check>
+
+**flight-tracker-map · 全球航班实时跟踪图（FR24 风格）**：全球航班实时跟踪图：基于 OpenSky Network 公益 API（无 key），按航向与高度显示在飞航班，支持 FR24 风格单航班焦点视图
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 专题数据离线可用；静态扫描到的公网地址加载时并未请求；报错：页面加载时不请求公网（底图除外） |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 航班图标与列表完整，黑底。用例通过，1.2 min，预览 flight-tracker.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 OpenSky；预抓 snapshot；打包机 已落：中国 bbox |
+| 离线数据目录 | 1 个文件 | 类型 snapshot，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 32 | fetch 32 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![flight-tracker-map 断网截图](/docs/skills/shots/flight-tracker-map.png)
+
+## 待补
+
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

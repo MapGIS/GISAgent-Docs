@@ -1,0 +1,38 @@
+---
+title: "change-detection-map"
+sidebarTitle: "change-detection-map"
+description: "双时相影像卷帘对比图：内置 Esri Wayback 历史影像期次（2014 起），也支持任意两期 XYZ 瓦片；只做目视对比，不做自动解译"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：部分离线；浏览器断网：B 主体缺失
+</Danger>
+
+**change-detection-map · 双时相影像卷帘对比**：双时相影像卷帘对比图：内置 Esri Wayback 历史影像期次（2014 起），也支持任意两期 XYZ 瓦片；只做目视对比，不做自动解译
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 部分离线 | 12-06 修复部署后复测：前海离线定位并出图；Wayback 历史影像瓦片仍是公网；原因：主体图层是公网瓦片（P3） |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 卷帘左右两期影像全黑，只剩日期标签和分隔条（Wayback 影像被拦）。用例通过，18 s，预览 qianhai.html |
+| 静态扫描（11-25） | L2 | 底图 天地图/GIBS/Esri/OSM；在线数据 无；预抓 prefetch_tiles；打包机 未抓（瓦片） |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| wayback.maptiles.arcgis.com | Esri Wayback 历史影像 | 32 | fetch 32 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![change-detection-map 断网截图](/docs/skills/shots/change-detection-map.png)
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+
+[返回技能离线总览](/docs/skills)

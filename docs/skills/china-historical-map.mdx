@@ -1,0 +1,26 @@
+---
+title: "china-historical-map"
+sidebarTitle: "china-historical-map"
+description: "中国历史地图与历史地名：从复旦“时空中国”瓦片目录（已缓存 2559 条）检索历代全国图和民国分省图，生成可叠加、调透明度的 MapLibre 页面；用 CHGIS TGAZ 查古…"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用
+</Danger>
+
+**china-historical-map · 中国历史地图**：中国历史地图与历史地名：从复旦“时空中国”瓦片目录（已缓存 2559 条）检索历代全国图和民国分省图，生成可叠加、调透明度的 MapLibre 页面；用 CHGIS TGAZ 查古地名的异名、年代、政区和坐标
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 历史图层取复旦 / 中研院公网瓦片，断网空白；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：gis.sinica.edu.tw(40)、timespace-china.fudan.edu.cn(2) |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图+复旦；在线数据 复旦目录/瓦片；预抓 prefetch_tiles；打包机 已落：目录；瓦片未抓 |
+| 离线数据目录 | 1 个文件 | 类型 prefetch_dataset，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+
+[返回技能离线总览](/docs/skills)

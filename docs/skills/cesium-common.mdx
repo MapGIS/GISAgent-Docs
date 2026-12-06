@@ -1,0 +1,22 @@
+---
+title: "cesium-common"
+sidebarTitle: "cesium-common"
+description: "CesiumJS 三维地图、三维地球与 3D Tiles 前端公共使用约束"
+---
+
+<Info>
+**⚪ 公共库 / 未实测**　断网容器：不适用
+</Info>
+
+**Cesium Common**：CesiumJS 三维地图、三维地球与 3D Tiles 前端公共使用约束
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 不适用 | 公共库（被其他 Cesium 技能 import） |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L6 | 底图 示例写天地图；在线数据 无；预抓 改示例；打包机 — |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+[返回技能离线总览](/docs/skills)

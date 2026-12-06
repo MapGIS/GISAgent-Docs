@@ -1,0 +1,38 @@
+---
+title: "shipping-ais-map"
+sidebarTitle: "shipping-ais-map"
+description: "船舶 AIS 实时图（MarineTraffic 风格）：基于全球主要航线与枢纽港口的样本 AIS 数据（约 400 艘船），按船型配色、按航向显示"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：A 可用（只缺底图）
+</Check>
+
+**shipping-ais-map · 船舶 AIS 实时图（MarineTraffic 风格）**：船舶 AIS 实时图（MarineTraffic 风格）：基于全球主要航线与枢纽港口的样本 AIS 数据（约 400 艘船），按船型配色、按航向显示
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 未发起专题网络请求（内置/本地数据）；报错：页面加载时不请求公网（底图除外） |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 船舶箭头和船舶列表都在，黑底。用例通过，42 s，预览 shipping-ais.html |
+| 静态扫描（11-25） | L2 | 底图 天地图；在线数据 无（样本航线）；预抓 bundled；打包机 样本随包 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 39 | fetch 39 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![shipping-ais-map 断网截图](/docs/skills/shots/shipping-ais-map.png)
+
+## 待补
+
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

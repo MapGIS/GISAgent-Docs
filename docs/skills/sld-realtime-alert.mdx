@@ -1,0 +1,38 @@
+---
+title: "sld-realtime-alert"
+sidebarTitle: "sld-realtime-alert"
+description: "\"实时预警 SLD 样式技能"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：不适用；浏览器断网：A 可用（只缺底图）
+</Check>
+
+**sld-realtime-alert · 实时预警专题样式**："实时预警 SLD 样式技能
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 不适用 | SKILL.md 无独立命令（样式/规范类技能） |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 地震点、震级标注和图例完整，浅蓝底。用例通过，3.1 min，预览 realtime-alert.html |
+| 静态扫描（11-25） | L4 | 底图 无；在线数据 USGS feed；预抓 snapshot；打包机 已落：USGS 快照 |
+| 离线数据目录 | 1 个文件 | 类型 prefetch_dataset，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 28 | fetch 28 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![sld-realtime-alert 断网截图](/docs/skills/shots/sld-realtime-alert.png)
+
+## 待补
+
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

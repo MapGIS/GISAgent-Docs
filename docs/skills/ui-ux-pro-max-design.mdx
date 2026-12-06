@@ -1,0 +1,39 @@
+---
+title: "ui-ux-pro-max/design"
+sidebarTitle: "ui-ux-pro-max/design"
+description: "\"综合设计技能：品牌识别、设计令牌、UI 样式、Logo 生成（55 种风格，Gemini AI）、企业视觉识别系统（50+ 交付物，CIP 模型）、HTML 演示文稿（Chart…"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：未实测；浏览器断网：A 可用（只缺底图）
+</Check>
+
+**Design**："综合设计技能：品牌识别、设计令牌、UI 样式、Logo 生成（55 种风格，Gemini AI）、企业视觉识别系统（50+ 交付物，CIP 模型）、HTML 演示文稿（Chart.js）、Banner 设计（22 种风格，社交/广告/网页/印刷）、图标设计（15 种风格，SVG，Gemini 3.1 Pro）、社交图片（HTML→截图，多平台）
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 未实测 | UI。；原因：本轮没有可跑的命令 |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | UI 完整，地图有线要素（另有 line-join 样式报错）。用例通过，4.7 min，预览 gis-interface.html |
+| 静态扫描（11-25） | L6 | 底图 无；在线数据 无；预抓 —；打包机 — |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 12 | fetch 12 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![ui-ux-pro-max/design 断网截图](/docs/skills/shots/ui-ux-pro-max-design.png)
+
+## 待补
+
+- 本轮没有可跑的命令
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

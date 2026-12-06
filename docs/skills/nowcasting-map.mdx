@@ -1,0 +1,40 @@
+---
+title: "nowcasting-map"
+sidebarTitle: "nowcasting-map"
+description: "短临雷达临近预报图"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用；浏览器断网：B 主体缺失
+</Danger>
+
+**nowcasting-map · 短临雷达临近预报图**：短临雷达临近预报图
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 帧索引离线有，雷达图块取 tilecache.rainviewer.com，断网无雷达；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：tilecache.rainviewer.com(40) |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 黑底无雷达回波，只有时间轴和色阶（RainViewer 被拦）。用例通过，44 s，预览 nowcast.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图+RainViewer；在线数据 RainViewer 帧列表；预抓 snapshot；打包机 已落：索引 |
+| 离线数据目录 | 1 个文件 | 类型 snapshot，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| tilecache.rainviewer.com | RainViewer 雷达图块 | 12 | fetch 12 |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 12 | fetch 12 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![nowcasting-map 断网截图](/docs/skills/shots/nowcasting-map.png)
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

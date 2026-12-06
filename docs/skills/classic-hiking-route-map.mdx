@@ -1,0 +1,40 @@
+---
+title: "classic-hiking-route-map"
+sidebarTitle: "classic-hiking-route-map"
+description: "徒步登山经典路线地图：OSM 命名要素定点、天地图地理编码兜底，BRouter 沿山径路由（Valhalla 兜底），生成 MapLibre 3D 地形页，含海拔剖面、爬升/用时统…"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：部分离线；浏览器断网：A 可用（只缺底图）
+</Warning>
+
+**classic-hiking-route-map · 徒步登山经典路线**：徒步登山经典路线地图：OSM 命名要素定点、天地图地理编码兜底，BRouter 沿山径路由（Valhalla 兜底），生成 MapLibre 3D 地形页，含海拔剖面、爬升/用时统计与跟随飞行；也可用用户的 GPX/GeoJSON
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 部分离线 | 12-06 修复部署后复测：内置黄山路线离线完整（15.14 km、↗1336 m，与在线一致，1.4 s）；自定义路线的算路与高程要公网，会退回直线；原因：算路要公网路由（P3） |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 路线、途经点、海拔剖面完整，黑底无地形。用例通过，45 s，预览 huangshan.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 Overpass+路由+Open-Meteo；预抓 prefetch_dataset+selfhost；打包机 已落：黄山/西湖 OSM |
+| 离线数据目录 | 11 个文件 | 类型 prefetch_dataset，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| s3.amazonaws.com | AWS Terrarium 高程瓦片 | 77 | fetch 77 |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 76 | fetch 76 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![classic-hiking-route-map 断网截图](/docs/skills/shots/classic-hiking-route-map.png)
+
+## 待补
+
+- 算路要公网路由（P3）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

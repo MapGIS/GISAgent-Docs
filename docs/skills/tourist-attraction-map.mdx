@@ -1,0 +1,32 @@
+---
+title: "tourist-attraction-map"
+sidebarTitle: "tourist-attraction-map"
+description: "旅游景点分布图：MapLibre 行政区底图 + 涟漪景点点位 + 分类图例 + 点击详情卡片，江南米纸/水墨风格"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：D 完整
+</Check>
+
+**tourist-attraction-map · 旅游景点分布图**：旅游景点分布图：MapLibre 行政区底图 + 涟漪景点点位 + 分类图例 + 点击详情卡片，江南米纸/水墨风格
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 12-06 修复部署后复测：杭州边界已补，景点图离线出图 |
+| 浏览器断网 Playwright（12-06） | D 完整 | 杭州景点米纸风格图完整，区界和景点都在。用例通过，43 s，预览 hangzhou-tourist-attractions.html |
+| 静态扫描（11-25） | L4 | 底图 无；在线数据 DataV 行政区；预抓 prefetch_dataset；打包机 已落：行政区 |
+| 离线数据目录 | 3 个文件 | 类型 bundled，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![tourist-attraction-map 断网截图](/docs/skills/shots/tourist-attraction-map.png)
+
+[返回技能离线总览](/docs/skills)

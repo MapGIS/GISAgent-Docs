@@ -1,0 +1,26 @@
+---
+title: "postgis-poi-address"
+sidebarTitle: "postgis-poi-address"
+description: "本地 PostGIS 地名地址服务：走 search_poi 查已入库的 1:25 万地名地址点（连接串 POSTGISCLI_DATABASE_URL，其次 DATABASE_U…"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用
+</Danger>
+
+**postgis-poi-address · PostGIS 地名地址服务**：本地 PostGIS 地名地址服务：走 search_poi 查已入库的 1:25 万地名地址点（连接串 POSTGISCLI_DATABASE_URL，其次 DATABASE_URL），返回 GeoJSON，--html 出地图；不用天地图在线 geocoder 或 tiger geocoder
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 12-06 修复部署后复测：redact_text 报错已修，真实错误可见：175 库没有 search_poi()（地名地址库未导入）；原因：部署或数据库缺件（与离线无关） |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L2 | 底图 天地图预览；在线数据 本地 PostGIS；预抓 数据已本地；打包机 预览底图走共用瓦片 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 待补
+
+- 部署或数据库缺件（与离线无关）
+
+[返回技能离线总览](/docs/skills)

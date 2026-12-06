@@ -1,0 +1,3876 @@
+{
+  "generated_at": "2026-12-06T14:30:03.634Z",
+  "sources": {
+    "review": "175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测）",
+    "pw": "175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）",
+    "matrix": "静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」）",
+    "data": "离线数据目录 CATALOG.json（docker-offline-data 9cda99e，与 175 部署一致）"
+  },
+  "skills": [
+    {
+      "id": "3d-terrain-map",
+      "slug": "3d-terrain-map",
+      "title": "3d-terrain-map · 全球 3D 地形图",
+      "desc": "全球 3D 地形图：基于 AWS Terrarium 公开 DEM 瓦片 + MapLibre terrain/hillshade，无 token 无后端，含海拔读取与名山峡谷预设。触发：3D 地形、terrain、DEM、海拔、珠峰、大峡谷、勃朗峰、富士山、山脉浏览、视域分析。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "主体地形取 AWS Terrarium 公网瓦片，断网无地形",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：s3.amazonaws.com(24)"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "黑底无地形，只有俯仰/拉伸滑块和区域按钮（AWS 高程瓦片被拦）",
+        "ok": true,
+        "sec": 47,
+        "tries": 1,
+        "preview": "terrain.html",
+        "blocked": {
+          "s3.amazonaws.com": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图+Terrarium",
+        "font": "无",
+        "online": "无",
+        "prefetch": "prefetch_tiles",
+        "packed": "未抓（瓦片）"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "arnis-earth",
+      "slug": "arnis-earth",
+      "title": "arnis-earth · 我的世界方块城市",
+      "desc": "我的世界（Minecraft）风格方块城市：读 Overture 建筑/道路/水系/地类，浏览器 Worker 实时出 1 m 方块，Cesium 加载；一条命令完成定位、下载瓦片、出页，内置东方明珠、故宫、广州塔等 11 个地标。触发：我的世界、Minecraft、方块城市、体素城市、方块岛、arnis、方块地球。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "只有方块地面，建筑 0：建筑取 Overture 公网 PMTiles",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(36)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图+Overture",
+        "font": "无",
+        "online": "Overture PMTiles",
+        "prefetch": "prefetch_dataset",
+        "packed": "Overture 未抓"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "atlas-earth",
+      "slug": "atlas-earth",
+      "title": "Atlas Earth · 真实三维城市场景",
+      "desc": "Atlas 真实三维城市场景。用户要求生成/制作真实城市三维、城市三维场景构建、三维实景、城市实景、城市夜景、Cesium 城市三维、Overture 城市模型时触发。指定范围时下载 PMTiles 并生成精简场景页；未指定地点时生成探索页 atlas.html。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "页面出来但场景是空的：建筑取 Overture 公网 PMTiles，瓦片 0/61、建筑 0",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(2)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "可选天地图；Overture",
+        "font": "无",
+        "online": "Overture PMTiles",
+        "prefetch": "prefetch_dataset",
+        "packed": "Overture 未抓"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "change-detection-map",
+      "slug": "change-detection-map",
+      "title": "change-detection-map · 双时相影像卷帘对比",
+      "desc": "双时相影像卷帘对比图：内置 Esri Wayback 历史影像期次（2014 起），也支持任意两期 XYZ 瓦片；只做目视对比，不做自动解译。触发：双时相、影像对比、卷帘对比、历史影像、前后对比、swipe、变化对比、灾损对比、灾前灾后。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：前海离线定位并出图；Wayback 历史影像瓦片仍是公网",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": ""
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "卷帘左右两期影像全黑，只剩日期标签和分隔条（Wayback 影像被拦）",
+        "ok": true,
+        "sec": 18,
+        "tries": 1,
+        "preview": "qianhai.html",
+        "blocked": {
+          "wayback.maptiles.arcgis.com": {
+            "n": 32,
+            "types": {
+              "fetch": 32
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图/GIBS/Esri/OSM",
+        "font": "无",
+        "online": "无",
+        "prefetch": "prefetch_tiles",
+        "packed": "未抓（瓦片）"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "china-historical-map",
+      "slug": "china-historical-map",
+      "title": "china-historical-map · 中国历史地图",
+      "desc": "中国历史地图与历史地名：从复旦“时空中国”瓦片目录（已缓存 2559 条）检索历代全国图和民国分省图，生成可叠加、调透明度的 MapLibre 页面；用 CHGIS TGAZ 查古地名的异名、年代、政区和坐标。触发：历史地图、古代地图、朝代地图、明清地图、民国地图、老地图、历代疆域、古地名、地名沿革、某地古代叫什么、古今叠加。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "历史图层取复旦 / 中研院公网瓦片，断网空白",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：gis.sinica.edu.tw(40)、timespace-china.fudan.edu.cn(2)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图+复旦",
+        "font": "无",
+        "online": "复旦目录/瓦片",
+        "prefetch": "prefetch_tiles",
+        "packed": "已落：目录；瓦片未抓"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "fail"
+    },
+    {
+      "id": "city-isochrone-map",
+      "slug": "city-isochrone-map",
+      "title": "city-isochrone-map · 通勤圈可达性地图（等时圈分析）",
+      "desc": "通勤圈可达性地图（等时圈分析）。用户要求\"生成/制作 XX 城市的通勤圈/可达性地图/等时圈/15分钟生活圈\"时触发。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "页面只有面板；点地图算等时圈要调公网 Valhalla / OSRM",
+        "reason": "算路要公网路由（P3）",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "只有面板和黑底，无等时圈（要点起点在线计算）",
+        "ok": true,
+        "sec": 43,
+        "tries": 1,
+        "preview": "wuhan-isochrone.html",
+        "blocked": {
+          "t6.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "Valhalla/OSRM",
+        "prefetch": "selfhost",
+        "packed": "不爬，应自建"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "classic-hiking-route-map",
+      "slug": "classic-hiking-route-map",
+      "title": "classic-hiking-route-map · 徒步登山经典路线",
+      "desc": "徒步登山经典路线地图：OSM 命名要素定点、天地图地理编码兜底，BRouter 沿山径路由（Valhalla 兜底），生成 MapLibre 3D 地形页，含海拔剖面、爬升/用时统计与跟随飞行；也可用用户的 GPX/GeoJSON。触发：登山路线、徒步路线、名山穿越、景区徒步、环线徒步、登山故事地图、hiking trail、mountain route。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：内置黄山路线离线完整（15.14 km、↗1336 m，与在线一致，1.4 s）；自定义路线的算路与高程要公网，会退回直线",
+        "reason": "算路要公网路由（P3）",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "路线、途经点、海拔剖面完整，黑底无地形",
+        "ok": true,
+        "sec": 45,
+        "tries": 1,
+        "preview": "huangshan.html",
+        "blocked": {
+          "s3.amazonaws.com": {
+            "n": 77,
+            "types": {
+              "fetch": 77
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Overpass+路由+Open-Meteo",
+        "prefetch": "prefetch_dataset+selfhost",
+        "packed": "已落：黄山/西湖 OSM"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 11,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "diorama-city-map",
+      "slug": "diorama-city-map",
+      "title": "diorama-city-map · 城市微缩沙盘",
+      "desc": "城市微缩沙盘（手绘等距风格 3D 街区，Canvas 2D）：给地点和范围（默认 400 m），用 OSM/Overture 道路、建筑、绿地生成可旋转、可切四季昼夜、有车流行人和行道树的单文件 HTML。内置陆家嘴、衡复风貌区、北京胡同风格。真实高度分色用 3d-building-map，完整城市三维用 atlas-earth。触发：微缩城市、城市沙盘、口袋城市、等距地图、手绘街区、isometric、diorama。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "12-06 修复部署后复测：东方明珠已能离线定位；主体建筑取 Overture 公网 PMTiles，断网仍无建筑",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": null,
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "energy-facility-map",
+      "slug": "energy-facility-map",
+      "title": "energy-facility-map · 全球核电与能源设施",
+      "desc": "全球电厂与能源设施分布图：基于 WRI Global Power Plant Database（约 3.5 万座电厂，无 key），按能源类型、国家、装机筛选并统计能源结构。触发：能源设施、电厂分布、核电站、火电厂、煤电、水电站、风电场、光伏电站、能源结构、装机容量、power plant map、nuclear power plant、energy infrastructure。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：WRI 全球电厂 34,936 座离线出图（脚本原先没加载 net.mjs）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "WRI CSV",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：全球 CSV"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "map-poster-maker",
+      "slug": "map-poster-maker",
+      "title": "map-poster-maker · 地图海报制作器",
+      "desc": "地图海报制作器与地图制图风格参考。基于 postgis_gateway 发布的矢量瓦片服务和 MapLibre，按自然语言提示词选择城市、图层、字体、配色与蓝晒/蓝图/水墨/霓虹/复古/几何艺术等地图样式。适用于“制作地图海报 / city map poster / 城市线稿海报 / 基于 PostGIS 矢量瓦片出图 / 用 postgis_gateway 图层生成海报 / 指定城市地图艺术海报”等请求；当提示词没有“海报/poster/打印/A4/300dpi”等海报意图，但包含“地图”或本技能相关样式词（如蓝晒风格、蓝图、水墨、霓虹、复古、geometry-art、prettymapp、城市肌理）时也触发，此时不要使用海报模板，只参考本技能的制图样式、配色和图层表达。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：网关改为 10.10.130.175:3333 后能出图；但 175 库只有香港 OSM（osm_hk），杭州海报用的是香港数据层",
+        "reason": "数据库只有香港数据",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "香港蓝晒风格海报完整（本地矢量瓦片）",
+        "ok": true,
+        "sec": 224,
+        "tries": 1,
+        "preview": "poster.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "本地",
+        "basemap": "gateway",
+        "font": "gateway",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "partial"
+    },
+    {
+      "id": "ndvi-vegetation-map",
+      "slug": "ndvi-vegetation-map",
+      "title": "ndvi-vegetation-map · NDVI 植被指数图",
+      "desc": "全球 NDVI 植被指数图。基于 NASA GIBS WMTS 公益接口（无 key）的 MODIS/VIIRS 8-Day NDVI 产品，浏览器直接加载瓦片，支持任意日期、Terra/Aqua/VIIRS 三星切换、季节切片、透明度调节、与底图叠加。触发：NDVI、植被指数、作物长势、林地健康、季节物候、MODIS、VIIRS、NASA GIBS。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "主体 NDVI 图层是 NASA GIBS 公网瓦片",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：gibs.earthdata.nasa.gov(24)"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "无 NDVI 色块，面板提示该日期数据缺失（GIBS 被拦）",
+        "ok": true,
+        "sec": 45,
+        "tries": 1,
+        "preview": "ndvi.html",
+        "blocked": {
+          "gibs.earthdata.nasa.gov": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 3,
+            "types": {
+              "fetch": 3
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 3,
+            "types": {
+              "fetch": 3
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 1,
+            "types": {
+              "fetch": 1
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 1,
+            "types": {
+              "fetch": 1
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图+GIBS",
+        "font": "无",
+        "online": "无",
+        "prefetch": "prefetch_tiles",
+        "packed": "未抓（瓦片）"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "nightlight-map",
+      "slug": "nightlight-map",
+      "title": "nightlight-map · 夜光遥感",
+      "desc": "夜光遥感地图（无需 key）：NASA GIBS VIIRS 夜间灯光叠加天地图，支持年度合成、无云日合成、每日过境，单期查看或双时相卷帘对比，看城市扩张、经济活力、停电。触发：夜光、灯光遥感、夜间灯光、VIIRS、Black Marble、城市扩张、经济活力、停电、blackout、nightlight。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "主体夜光图层是 NASA GIBS 公网瓦片",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：gibs.earthdata.nasa.gov(70)"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "全黑无夜光影像，只有控制面板（GIBS 被拦）",
+        "ok": true,
+        "sec": 13,
+        "tries": 1,
+        "preview": "nightlight.html",
+        "blocked": {
+          "gibs.earthdata.nasa.gov": {
+            "n": 24,
+            "types": {
+              "fetch": 24
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图+GIBS",
+        "font": "无",
+        "online": "无",
+        "prefetch": "prefetch_tiles",
+        "packed": "未抓（瓦片）"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "nowcasting-map",
+      "slug": "nowcasting-map",
+      "title": "nowcasting-map · 短临雷达临近预报图",
+      "desc": "短临雷达临近预报图。基于 RainViewer 公开 API（无 key）拉取过去 2 小时全球雷达拼图（约 12 帧 · 10min/帧）+ 未来 30 分钟临近预报（约 3 帧），动画播放 + 时间轴拖拽 + 9 种色阶切换 + 区域预设。触发：雷达、临近预报、nowcast、强对流、暴雨预警、出门带伞、RainViewer。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "帧索引离线有，雷达图块取 tilecache.rainviewer.com，断网无雷达",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：tilecache.rainviewer.com(40)"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "黑底无雷达回波，只有时间轴和色阶（RainViewer 被拦）",
+        "ok": true,
+        "sec": 44,
+        "tries": 1,
+        "preview": "nowcast.html",
+        "blocked": {
+          "tilecache.rainviewer.com": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图+RainViewer",
+        "font": "无",
+        "online": "RainViewer 帧列表",
+        "prefetch": "snapshot",
+        "packed": "已落：索引"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "fail"
+    },
+    {
+      "id": "postgis-poi-address",
+      "slug": "postgis-poi-address",
+      "title": "postgis-poi-address · PostGIS 地名地址服务",
+      "desc": "本地 PostGIS 地名地址服务：走 search_poi 查已入库的 1:25 万地名地址点（连接串 POSTGISCLI_DATABASE_URL，其次 DATABASE_URL），返回 GeoJSON，--html 出地图；不用天地图在线 geocoder 或 tiger geocoder。触发：离线地名地址查询、POI、地址转坐标、附近查点、search_poi、不联网地理编码。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "12-06 修复部署后复测：redact_text 报错已修，真实错误可见：175 库没有 search_poi()（地名地址库未导入）",
+        "reason": "部署或数据库缺件（与离线无关）",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图预览",
+        "font": "无",
+        "online": "本地 PostGIS",
+        "prefetch": "数据已本地",
+        "packed": "预览底图走共用瓦片"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "postgis-service-cli",
+      "slug": "postgis-service-cli",
+      "title": "PostGIS Service CLI",
+      "desc": "使用 postgis_gateway 和 postgis_service_cli 发布、刷新、查询 PostGIS 空间服务并生成前端调用地址；使用 postgis_service_cli-cp 从已配置源批量导出 MBTiles；使用 mbtiles 查看、复制、校验、修元数据、生成/应用差分。用户要把 PostGIS/PostgreSQL 中的表、图层、矢量瓦片、要素 GeoJSON、raster2pgsql 栅格、3D Tiles、Style、Font、Sprite 输出到电子地图、网页、HTML、MapLibre、Cesium、OpenLayers 展示，询问服务 URL、catalog、TileJSON、feature/raster/3dtiles/style/font/sprite 地址，要求热更新 gateway、避免重启服务、上传样式/字体/sprite、使用远程资源上传接口，离线导出瓦片包，检查/修复/对比 MBTiles，或排查 postgis_gateway 前端预览/字体/栅格/要素/3D Tiles 服务时触发。凡是明确提到“输出电子地图”“电子地图”“矢量瓦片 / MVT / TileJSON / MapLibre vector source”，优先按 tiles 处理，不要先退化成 feature GeoJSON。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：网关改为 10.10.130.175:3333，容器内经 net.mjs 离线访问 200",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "内网矢量瓦片画出香港要素和地名",
+        "ok": true,
+        "sec": 103,
+        "tries": 1,
+        "preview": "vector-tile-service.html",
+        "blocked": {}
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "protected-area-map",
+      "slug": "protected-area-map",
+      "title": "protected-area-map · 自然保护区与国家公园图",
+      "desc": "全球自然保护区/国家公园地图：基于 OSM Overpass API（无 key）抓取保护区多边形，按 IUCN 级别分色。触发：自然保护区、国家公园、风景区、生态红线、IUCN、protected area、national park、nature reserve、Overpass。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：全国保护区 2258 处，与在线一致（net.mjs 原先错用上海快照）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "列表 5349 条正常，可见地图区域看不到保护区面（可能被面板挡住或缩放太小，待核）",
+        "ok": true,
+        "sec": 102,
+        "tries": 1,
+        "preview": "protected-area.html",
+        "blocked": {
+          "t7.tianditu.gov.cn": {
+            "n": 16,
+            "types": {
+              "fetch": 16
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Overpass protected_area",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：京/沪/汉"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 9,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "route-navigation",
+      "slug": "route-navigation",
+      "title": "route-navigation · 路网规划与导航",
+      "desc": "路网规划与导航网页：基于 MapLibre + OSRM 公共路由服务（可换自建 OSRM），支持驾车/步行/骑行、多途经点与中文逐步指引。触发：路网规划、路线规划、导航规划、导航地图、路径规划、路网导航、driving directions、route planner、navigation map。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "页面只有输入框；搜地点、算路线都要公网（天地图搜索、OSRM）",
+        "reason": "算路要公网路由（P3）",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "白底空地图，只有起终点输入框，无路线",
+        "ok": true,
+        "sec": 43,
+        "tries": 1,
+        "preview": "wuhan-route.html",
+        "blocked": {
+          "t6.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 3,
+            "types": {
+              "image": 1,
+              "fetch": 2
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "OSRM+Nominatim",
+        "prefetch": "selfhost",
+        "packed": "不爬，应自建"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "sea-level-rise-map",
+      "slug": "sea-level-rise-map",
+      "title": "sea-level-rise-map · 海平面上升淹没",
+      "desc": "海平面上升淹没分析：按网格抽取 SRTM 30 m 高程（Open-Topo-Data，无需 key），浏览器滑块切换 0–10 m 上升场景，低于阈值的格子染蓝。内置上海、天津、珠三角、深圳、厦门、宁波、青岛等 13 个沿海区域范围（DataV 边界外包框）。触发：海平面上升、淹没分析、sea level rise、SLR、沿海风险、coastal flooding。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：13 个内置区域的高程离线（--grids 40；上海 1600 个有效点）；其他区域或更细网格要公网",
+        "reason": "只覆盖预录区域",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "40×40 淹没网格分色完整",
+        "ok": true,
+        "sec": 70,
+        "tries": 1,
+        "preview": "slr-pearl-river-delta.html",
+        "blocked": {
+          "t7.tianditu.gov.cn": {
+            "n": 18,
+            "types": {
+              "fetch": 18
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Open-Topo-Data",
+        "prefetch": "selfhost/prefetch_tiles",
+        "packed": "未抓（DEM）"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 208,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "space-weather-aurora-map",
+      "slug": "space-weather-aurora-map",
+      "title": "space-weather-aurora-map · 空间天气与极光",
+      "desc": "空间天气与极光实况图：基于 NOAA SWPC 公开数据（无 key），三维地球叠加 OVATION 极光概率与昼夜线，仪表盘含 Kp、耀斑、太阳风与预警。触发：空间天气、太阳风暴、地磁暴、Kp 指数、太阳耀斑、极光、极光预报、北极光、漠河极光、aurora、space weather、geomagnetic storm、solar flare、NOAA SWPC。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：10/10 产品走离线快照（快照时间 12-06，不是实时）",
+        "reason": "",
+        "err": "页面加载时请求公网：services.swpc.noaa.gov(10)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "NOAA SWPC",
+        "prefetch": "snapshot",
+        "packed": "已落：SWPC 产品"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 10,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "stac-browser-map",
+      "slug": "stac-browser-map",
+      "title": "stac-browser-map · STAC 影像目录浏览器",
+      "desc": "STAC 影像目录浏览器：基于 STAC API（Planetary Computer、Earth Search、CMR-STAC，无 key）按时空范围搜索 Sentinel-2/Landsat 等影像，显示 footprint、云量过滤与 COG 链接。触发：STAC、影像目录、影像选片、Sentinel-2、Landsat、Planetary Computer、Earth Search、COG、CMR-STAC。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "Planetary Computer 搜索未预抓，生成空壳页（0 条）",
+        "reason": "数据未预抓（P1/P2）",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "0 Item，黑底，没有影像范围框（STAC 检索是在线 POST）",
+        "ok": true,
+        "sec": 71,
+        "tries": 1,
+        "preview": "stac.html",
+        "blocked": {
+          "t0.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Planetary Computer STAC",
+        "prefetch": "snapshot",
+        "packed": "已落：138 collections；影像不抓"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "fail"
+    },
+    {
+      "id": "statistical-thematic-map",
+      "slug": "statistical-thematic-map",
+      "title": "statistical-thematic-map · 统计专题图",
+      "desc": "生成多行业统计专题地图，支持人口、GDP、工业、农业、教育等数据类型，以及直方图、饼图、折线图等图表类型。MapLibre + ECharts 交互式可视化，先下载 GeoJSON，再生成加载本地文件的 HTML。全国一图多城市走 tourism-heatmap 等专用技能。触发关键词：统计专题图、专题地图、统计可视化、人口地图、GDP 地图、统计图表地图。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：全国 + 34 省 + 363 个地级 datav 边界离线（武汉 13 区、深圳 9 区）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "区县分级填色、3D 柱、柱状图完整",
+        "ok": true,
+        "sec": 109,
+        "tries": 1,
+        "preview": "wuhan-gdp-thematic.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 9,
+            "types": {
+              "image": 1,
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "DataV 边界",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：行政区"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 763,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "stylized-3d-city-map",
+      "slug": "stylized-3d-city-map",
+      "title": "stylized-3d-city-map · 风格化 3D 城市地图",
+      "desc": "风格化 3D 城市地图（卡通/游戏风/玩具城市），纯 MapLibre，数据来自 postgis_gateway 矢量瓦片。真实高度分色用 3d-building-map，3D Tiles 用 cesium-common。触发：风格化地图、卡通 3D 城市、卡通地图、游戏风地图、玩具城市、网约车地图、stylized map、cartoon city、low-poly 城市。",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "12-06 修复部署后复测：网关已通；catalog 里没有 stylized_hk_buildings，库里缺这张表",
+        "reason": "部署或数据库缺件（与离线无关）",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L6",
+        "lib": "本地",
+        "basemap": "gateway 矢量",
+        "font": "gateway",
+        "online": "无（库内）",
+        "prefetch": "—",
+        "packed": "库内需事先入库"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "tianditu-1m-atlas",
+      "slug": "tianditu-1m-atlas",
+      "title": "tianditu-1m-atlas · 天地图 1:100 万图集",
+      "desc": "\"天地图 1:100 万图集：PostGIS Gateway 上的百万矢量样式接 MapLibre（五套底图、水系与地质矿产专题）。无版式/专题词的「广东地图」类请求不要用。触发：标准地图、铁路版、高铁地图、政区版、全要素、公路版、电子地图版、国标底图、GB100、湖泊水网、大江大河、水系图、地质图、矿产分布图\"",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "12-06 修复部署后复测：网关已通，页面能生成；175 库里没有 tianditu_1m schema，瓦片仍 404",
+        "reason": "部署或数据库缺件（与离线无关）",
+        "err": "页面加载时请求公网：192.168.11.71(3)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L6",
+        "lib": "本地",
+        "basemap": "gateway 1:100万",
+        "font": "gateway",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "tianditu-geocoder",
+      "slug": "tianditu-geocoder",
+      "title": "tianditu-geocoder · 天地图在线地理编码",
+      "desc": "天地图在线地理编码与位置纠偏：地名/地址转 WGS84 经纬度，可按 AOI 校验。在页面或数据里写任何经纬度前先跑它，禁止凭印象填坐标；本地 search_poi 不可用时也用它。触发：位置不对、标偏了、标错了、纠偏、坐标校正、地址转经纬度、根据名字定位、地理编码、geocode。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：1208 个预录地名离线可查（光谷广场、陆家嘴等）；索引外的地名离线查不到",
+        "reason": "离线地理编码只覆盖预录地名",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L4",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "天地图 geocoder",
+        "prefetch": "selfhost",
+        "packed": "改走 postgis-poi-address"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 2,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "tourist-attraction-map",
+      "slug": "tourist-attraction-map",
+      "title": "tourist-attraction-map · 旅游景点分布图",
+      "desc": "旅游景点分布图：MapLibre 行政区底图 + 涟漪景点点位 + 分类图例 + 点击详情卡片，江南米纸/水墨风格。内置杭州 26 个、浙江景点清单（坐标已核对）；其他地区给景点名，脚本自己调天地图编码。触发：旅游景点分布图、景区地图、热门景点地图、景点点位图、scenic map、tourist attraction map。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：杭州边界已补，景点图离线出图",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "杭州景点米纸风格图完整，区界和景点都在",
+        "ok": true,
+        "sec": 43,
+        "tries": 1,
+        "preview": "hangzhou-tourist-attractions.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L4",
+        "lib": "本地",
+        "basemap": "无",
+        "font": "无",
+        "online": "DataV 行政区",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：行政区"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 3,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "typhoon-track-map",
+      "slug": "typhoon-track-map",
+      "title": "typhoon-track-map · 台风路径可视化地图",
+      "desc": "Cesium 台风路径可视化：基于浙江水利厅公共台风 API（无 key），含历年台风列表、完整轨迹、风圈、多机构预报路径与播放动画。触发：台风、台风路径、台风轨迹、台风预报、台风可视化、热带气旋、typhoon、tropical cyclone。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：2024–2026 共 92 个台风详情离线；原先缺 import，在线也崩（已修）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "台风路径点、风圈、台风列表完整，蓝底",
+        "ok": true,
+        "sec": 25,
+        "tries": 1,
+        "preview": "typhoon.html",
+        "blocked": {
+          "t5.tianditu.gov.cn": {
+            "n": 24,
+            "types": {
+              "xhr": 24
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 22,
+            "types": {
+              "xhr": 22
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 22,
+            "types": {
+              "xhr": 22
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 20,
+            "types": {
+              "xhr": 20
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 20,
+            "types": {
+              "xhr": 20
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 18,
+            "types": {
+              "xhr": 18
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 18,
+            "types": {
+              "xhr": 18
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 16,
+            "types": {
+              "xhr": 16
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "浙江水利厅台风",
+        "prefetch": "snapshot",
+        "packed": "已落：2024–2026"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 96,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "ui-ux-pro-max/ui-ux-pro-max",
+      "slug": "ui-ux-pro-max-ui-ux-pro-max",
+      "title": "UI/UX Pro Max - Design Intelligence",
+      "desc": "\"Web 和移动端 UI/UX 设计智能助手。涵盖 50+ 设计风格、161 种配色方案、57 组字体搭配、161 类产品形态、99 条 UX 规范、25 种图表类型，支持 10 大技术栈（React、Next.js、Vue、Svelte、SwiftUI、React Native、Flutter、Tailwind、shadcn/ui、HTML/CSS）。支持操作：规划、构建、创建、设计、实现、评审、修复、优化、增强、重构和检查 UI/UX 代码。适用项目：网站、落地页、仪表盘、管理后台、电商平台、SaaS 应用、作品集、博客和移动应用。组件范围：按钮、弹窗、导航栏、侧边栏、卡片、表格、表单和图表。设计风格：玻璃态、黏土态、极简主义、粗野主义、新拟物化、Bento 网格、暗色模式、响应式、拟物化、扁平设计。设计主题：色彩系统、无障碍、动画、布局、字体排版、字体搭配、间距、交互状态、阴影和渐变。集成支持：shadcn/ui MCP 组件搜索和示例库。\"",
+      "review": {
+        "src": "offline-fail",
+        "label": "离线不可用",
+        "note": "175 上该技能只有 SKILL.md，它调用的 scripts/search.py 没部署（与离线无关）",
+        "reason": "部署或数据库缺件（与离线无关）",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "GeoVista 设计方案页完整",
+        "ok": true,
+        "sec": 360,
+        "tries": 1,
+        "preview": "gis-ui-ux-design.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "partial"
+    },
+    {
+      "id": "3d-building-map",
+      "slug": "3d-building-map",
+      "title": "3d-building-map · 3D 建筑高度图",
+      "desc": "3D 建筑高度图：MapLibre + 天地图，OSM building:part 按高度拉伸，坡屋顶/穹顶画真实斜面，按高度分色。完整城市场景/夜景用 atlas-earth，体素城市用 arnis-cli，不用 Cesium。触发：3D 建筑、建筑高度、城市天际线、拉伸建筑、容积率、3d city、building height map。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：--place 陆家嘴离线定位并命中上海快照（1420 个建筑块）；只在预抓城市可用",
+        "reason": "只覆盖预抓城市",
+        "err": ""
+      },
+      "pw": {
+        "cat": "C",
+        "desc": "福田 CBD 无离线建筑数据，agent 说明后停止，问是否换区域",
+        "ok": true,
+        "sec": 61,
+        "tries": 1,
+        "preview": null,
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Overpass building",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：京/沪/汉建筑"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 4,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "china-metro-map",
+      "slug": "china-metro-map",
+      "title": "china-metro-map · 全国城市地铁线路图",
+      "desc": "制作全国城市地铁线路图。用户要求\"生成 / 制作 / 画一张 XX 城市的地铁线路图（或站点图 / 地铁地图 / metro map）\"时触发。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：41 个城市高德原始数据离线（上海 24 线 / 599 站、北京 27 线 / 527 站）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "13 条地铁线和站名完整，黑底",
+        "ok": true,
+        "sec": 46,
+        "tries": 1,
+        "preview": "wuhan-metro.html",
+        "blocked": {
+          "t0.tianditu.gov.cn": {
+            "n": 35,
+            "types": {
+              "image": 1,
+              "fetch": 34
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 34,
+            "types": {
+              "fetch": 34
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 30,
+            "types": {
+              "fetch": 30
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 30,
+            "types": {
+              "fetch": 30
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "高德地铁 JSON",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：按城 JSON"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 123,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "chinese-painting-map",
+      "slug": "chinese-painting-map",
+      "title": "chinese-painting-map · 国画长卷地图（通用）",
+      "desc": "国画长卷地图：把横版国画长卷按锚点贴到 MapLibre 地图并做 2.5D 分段导览；内置《清明上河图》示范与青绿示例长卷，换画需画卷、水域掩膜和 elements.json。触发：国画地图、山水画、长卷、手卷、卷轴地图、画卷导览、清明上河图、青绿山水、宋画、古风地图、卧游。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "画面能出，地形起伏取 AWS Terrarium 公网瓦片，断网是平的",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：s3.amazonaws.com(53)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图+Terrarium",
+        "font": "gateway 可选",
+        "online": "画卷随包",
+        "prefetch": "bundled",
+        "packed": "画卷随包；DEM 未抓"
+      },
+      "data": null,
+      "rollup": "partial"
+    },
+    {
+      "id": "cobalt-mine-map",
+      "slug": "cobalt-mine-map",
+      "title": "cobalt-mine-map · 全球钴矿区分布与投资评估",
+      "desc": "全球钴矿区分布与投资评估地图：内置约 66 处主要钴矿区，多维评分分 A–D 级，输出 MapLibre 交互地图与投资评价报告。触发：钴矿、钴矿区、钴矿地图、钴矿分布、钴矿评估、钴投资、钴资源、DRC cobalt、Tenke Fungurume、Mutanda、cobalt mine map。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "66 处矿区离线有；3D 地形取 AWS 公网瓦片",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：s3.amazonaws.com(11)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Overpass+各国目录",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：内置矿区；公告不爬"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 4,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "osint-command-dashboard",
+      "slug": "osint-command-dashboard",
+      "title": "osint-command-dashboard · 全球开源情报指挥仪表盘",
+      "desc": "全球开源情报（OSINT）指挥仪表盘：MapLibre 三维地球叠加云图、降水雷达、航班、卫星、地震、灾害、冲突事件、海底光缆等公开数据图层，含态势指数与情报流。触发：情报指挥仪表盘、指挥仪表盘、开源情报、OSINT、全球态势、态势感知、全球监控大屏、指挥大屏、情报看板、作战态势图、OSIRIS。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：10/10 数据源离线（GDACS、GDELT、SWPC、风场、核设施录制应答），67 s；夜光、雷达、地形等图层仍是公网瓦片",
+        "reason": "主体图层是公网瓦片（P3）",
+        "err": "页面加载时请求公网：tiles.openfreemap.org(1)、services.swpc.noaa.gov(1)、api.rainviewer.com(1)"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图+GIBS+RainViewer",
+        "font": "无",
+        "online": "OpenSky/USGS/EONET/CelesTrak/GDELT/海缆",
+        "prefetch": "snapshot",
+        "packed": "核电/WRI 可共用；实时层快照"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 27,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "poi-heatmap-map",
+      "slug": "poi-heatmap-map",
+      "title": "poi-heatmap-map · 城市 POI 热力图",
+      "desc": "城市 POI 密度热力图。基于 OpenStreetMap Overpass API（无 key，不可用时改用 Overture places），按地名（天地图定位）或 bbox 抓取范围内的餐饮/购物/医疗/教育等 POI，生成 MapLibre 热力图 + 聚类点 + 类别筛选。触发：POI、热力图、商圈分析、餐饮密度、便利店、Overpass、商业活力。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "12-06 修复部署后复测：--place 离线定位，命中上海 POI 快照（177 个）；只在预抓城市可用",
+        "reason": "只覆盖预抓城市",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "武汉 POI 热力和类别筛选完整，黑底",
+        "ok": true,
+        "sec": 53,
+        "tries": 1,
+        "preview": "wuhan-poi.html",
+        "blocked": {
+          "t2.tianditu.gov.cn": {
+            "n": 11,
+            "types": {
+              "fetch": 11
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "Overpass POI",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：京/沪/汉"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 9,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "satellite-tracker-map",
+      "slug": "satellite-tracker-map",
+      "title": "satellite-tracker-map · 全球卫星实时跟踪",
+      "desc": "全球卫星实时跟踪图：基于 CelesTrak GP 星历（无 key）+ satellite.js SGP4，globe 展示卫星星下点、轨道与 48 小时过境预报。触发：卫星跟踪、卫星位置、卫星轨道、星下点、过境预报、ISS、空间站、天宫、星链、Starlink、北斗、GPS 卫星、TLE、CelesTrak、satellite tracker、orbit。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：8 组 TLE 走离线快照，0.5 s（历元 12-06，离得越久轨道越不准）",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "CelesTrak GP",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：分组星历；active 403"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 15,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "self-driving-escape-map",
+      "slug": "self-driving-escape-map",
+      "title": "self-driving-escape-map · 周末自驾逃离地图",
+      "desc": "周末自驾逃离地图：选出发城市，按估算或 OSRM 驾车时间给周边市县按 1–5 小时着色并出目的地榜单。真实等时圈用 city-isochrone-map，两点导航用 route-navigation。触发：自驾逃离、周末逃离、周末自驾、自驾圈、几小时车程、小众目的地、drive escape、self-driving escape。",
+      "review": {
+        "src": "mixed",
+        "label": "部分离线",
+        "note": "行政区 22 个离线有；OSRM 不通，页面退回“估算耗时”",
+        "reason": "算路要公网路由（P3）",
+        "err": "页面加载时请求公网：router.project-osrm.org(1)"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "区县按车程分色填充带标注，榜单完整（页面内实时算路 OSRM 被拦）",
+        "ok": true,
+        "sec": 48,
+        "tries": 1,
+        "preview": "wuhan-drive-escape.html",
+        "blocked": {
+          "t6.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "fetch": 14
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "router.project-osrm.org": {
+            "n": 11,
+            "types": {
+              "fetch": 11
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "DataV+OSRM",
+        "prefetch": "prefetch_dataset+selfhost",
+        "packed": "已落：行政区；路由自建"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 2,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "sld-utility-pipeline",
+      "slug": "sld-utility-pipeline",
+      "title": "sld-utility-pipeline · 管网专题样式（MapLibre Style）",
+      "desc": "管线专题样式：按 GB 50289-2016 把 PostGIS/postgis_gateway 中燃气、给水、排水、电力、通信、热力管线生成 MapLibre Style JSON，校验发布并出带图例预览页。触发：管网地图、管线地图、地下管线、综合管线、燃气管线、给水管线、排水管线、电力管线、通信管线、热力管线、GB 50289、GB 50028、pipeline style。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：网关已通，样式 16 层、注记开启",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "C",
+        "desc": "文字说明六类管线配色，只给预览链接，没有生成页面",
+        "ok": true,
+        "sec": 92,
+        "tries": 1,
+        "preview": null,
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "本地",
+        "basemap": "gateway",
+        "font": "gateway",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "partial"
+    },
+    {
+      "id": "submarine-cable-map",
+      "slug": "submarine-cable-map",
+      "title": "submarine-cable-map · 全球海底光缆与断网态势",
+      "desc": "全球海底光缆与断网态势图：基于 TeleGeography 海底光缆开放数据与 IODA 国家级断网事件（无 key），三维地球展示光缆、登陆站与建设史回放。触发：海底光缆、海缆、光缆地图、登陆站、submarine cable、TeleGeography、断网、互联网中断、IODA、internet outage、数字基础设施。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "12-06 修复部署后复测：735 条光缆与详情离线，0.5 s（CATALOG 原先没给详情 URL）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "TeleGeography+IODA",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：海缆+IODA 7d"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 717,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "3dtiles-cli",
+      "slug": "3dtiles-cli",
+      "title": "3D Tiles CLI",
+      "desc": "使用 3dtiles_cli 生成、合并、检查 3D Tiles 数据。适用于 LAS/LAZ/XYZ/CSV/PLY 点云转 tileset、RVT/IFC/OBJ 模型转 3D Tiles、地质体 OBJ 按地层/材质分块并自动读取 geomoder_layers sidecar 转 3D Tiles、geomoder volume-grid 规则体素转 instanced GLB 3D Tiles 预览、Shapefile/GeoJSON 建筑面拉伸转 b3dm tileset、矢量建筑 roof/wall 贴纹理、按属性分类贴纹理、WKB/PostGIS 3D 几何导出 b3dm tileset、pnts/b3dm/glb tile 信息检查、tileset.json 摘要诊断与多个 tileset 合并。用户提到 3D Tiles、pnts、b3dm、glb、tileset.json、点云切片、模型切片、Revit、RVT、rvt、地质体 OBJ、地层 OBJ、岩性模型、volume-grid、规则体素、shp/geojson 转 3D Tiles、建筑轮廓拉伸、建筑贴纹理、按属性分类材质、PostGIS 3D 几何导出时触发。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "CLI 自检返回 ok: true",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "中环 1275 栋白模 3D 建筑完整，纯蓝背景",
+        "ok": true,
+        "sec": 272,
+        "tries": 1,
+        "preview": "preview.html",
+        "blocked": {
+          "t2.tianditu.gov.cn": {
+            "n": 40,
+            "types": {
+              "xhr": 40
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 38,
+            "types": {
+              "xhr": 38
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 38,
+            "types": {
+              "xhr": 38
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 36,
+            "types": {
+              "xhr": 36
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 32,
+            "types": {
+              "xhr": 32
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 28,
+            "types": {
+              "xhr": 28
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 26,
+            "types": {
+              "xhr": 26
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 24,
+            "types": {
+              "xhr": 24
+            }
+          }
+        }
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "biodiversity-map",
+      "slug": "biodiversity-map",
+      "title": "biodiversity-map · 全球物种分布图",
+      "desc": "全球物种分布图：GBIF Occurrence API（无 key）按学名或中文名（内置 41 种，如大熊猫、雪豹、朱鹮、互花米草）拉取观测点，自动标题、视角和 IUCN 等级，默认去掉化石和动物园记录。用于濒危物种分布、入侵物种扩散、自然教育。触发：物种分布、生物多样性、濒危物种、IUCN、GBIF、occurrence、species、wildlife。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "3 个物种彩色观测点和列表都在，黑底",
+        "ok": true,
+        "sec": 60,
+        "tries": 1,
+        "preview": "species.html",
+        "blocked": {
+          "t0.tianditu.gov.cn": {
+            "n": 9,
+            "types": {
+              "fetch": 9
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "GBIF",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：默认种"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 6,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "china-airport-map",
+      "slug": "china-airport-map",
+      "title": "china-airport-map · 全国机场吞吐量图",
+      "desc": "全国机场吞吐量图。基于 OSM Overpass aeroway=aerodrome 抓取国内全部带 IATA 的机场点位，结合中国民航局 2023 年生产统计公报 Top 50 旅客/货邮/起降数据，生成分级气泡 + 排名榜联动可视化。触发：机场吞吐量、CAAC、民航、首都机场、双流、白云、浦东、IATA、aeroway。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "离线命中 1 处",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "机场气泡、IATA 标注、吞吐量榜单完整，黑底",
+        "ok": true,
+        "sec": 50,
+        "tries": 1,
+        "preview": "airport.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Overpass+CAAC",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：OSM 机场 311"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 3,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "coral-reef-map",
+      "slug": "coral-reef-map",
+      "title": "coral-reef-map · 全球珊瑚礁分布",
+      "desc": "全球珊瑚礁分布图。基于 UNEP-WCMC 公开数据简化的 25 处主要珊瑚礁系统，含名称、国家、面积、健康状态（健康/警戒/危急）。触发：珊瑚礁、coral reef、白化、海洋保护区。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "未发起专题网络请求（内置/本地数据）",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "珊瑚礁面按健康度着色，列表完整，黑底",
+        "ok": true,
+        "sec": 42,
+        "tries": 1,
+        "preview": "coral-reefs.html",
+        "blocked": {
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "无（assets）",
+        "prefetch": "bundled",
+        "packed": "已落：礁盘目录"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "earthquake-realtime-map",
+      "slug": "earthquake-realtime-map",
+      "title": "earthquake-realtime-map · 实时地震分布",
+      "desc": "全球实时地震分布图。基于 USGS Earthquake GeoJSON Feed 公益数据（无 key），展示近 24h / 7d / 30d M2.5+ 地震点，按震级分色分大小，含震源深度、震中位置、时间戳。触发：地震、earthquake、震中、震级、防震减灾、USGS。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "震中圆点和地震列表完整，黑底",
+        "ok": true,
+        "sec": 57,
+        "tries": 1,
+        "preview": "earthquake.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 7,
+            "types": {
+              "fetch": 7
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "USGS GeoJSON",
+        "prefetch": "snapshot",
+        "packed": "已落：多 feed"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 12,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "eonet-event-map",
+      "slug": "eonet-event-map",
+      "title": "eonet-event-map · NASA EONET 多灾事件流",
+      "desc": "全球 NASA EONET 多灾事件流地图。基于 NASA EONET v3 公开 API（无 key），覆盖 13 类事件；支持时间窗口、区域 bbox、来源 source、状态筛选、分片抓取去重、2D/3D 展示。触发：自然灾害、灾害事件流、EONET、wildfire、storm、volcano、flood、sea ice、earthquake、landslide、drought、dust haze。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "44 条事件列表在，可见范围只有边缘一个点，黑底",
+        "ok": true,
+        "sec": 45,
+        "tries": 1,
+        "preview": "eonet.html",
+        "blocked": {
+          "t7.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "NASA EONET",
+        "prefetch": "snapshot",
+        "packed": "已落：open/30d"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 5,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "fishing-zone-map",
+      "slug": "fishing-zone-map",
+      "title": "fishing-zone-map · 全球渔区图",
+      "desc": "全球渔区与渔获量地图。基于 FAO Major Fishing Areas (19 个海洋渔区) + FAO SOFIA 2022 年渔获统计，按渔获量分级着色。触发：渔区、渔场、渔业、渔获量、FAO、global fishing、fisheries。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "未发起专题网络请求（内置/本地数据）",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "19 个渔区按渔获量着色，榜单完整",
+        "ok": true,
+        "sec": 43,
+        "tries": 1,
+        "preview": "fishing-zones.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "fetch": 14
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "无（FAO 随包）",
+        "prefetch": "bundled",
+        "packed": "已落：FAO 渔区"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 3,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "flight-tracker-map",
+      "slug": "flight-tracker-map",
+      "title": "flight-tracker-map · 全球航班实时跟踪图（FR24 风格）",
+      "desc": "全球航班实时跟踪图：基于 OpenSky Network 公益 API（无 key），按航向与高度显示在飞航班，支持 FR24 风格单航班焦点视图。触发：航班、实时航班、单航班追踪、ADS-B、航迹、flight tracker、flight radar、Flightradar24、FR24、OpenSky、ADS-B Exchange、空中交通。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "航班图标与列表完整，黑底",
+        "ok": true,
+        "sec": 74,
+        "tries": 1,
+        "preview": "flight-tracker.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "OpenSky",
+        "prefetch": "snapshot",
+        "packed": "已落：中国 bbox"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "gaussian-earth",
+      "slug": "gaussian-earth",
+      "title": "gaussian-earth · 生成式高斯泼溅城市",
+      "desc": "生成式高斯泼溅城市场景。OSM building:part 轮廓 + GaussianCity 生成器外观，导出 SPZ v3 3D Tiles，Cesium 以真 EWA 椭圆泼溅渲染（另有 WebGPU 引擎）。需要现成的 3D Tiles 或 gaussians.bin/rest.bin；从零生成要 GPU 约 30 分钟。真实感城市走 atlas-earth，方块走 arnis-earth，白模走 3d-building-map。触发关键词：高斯城市、高斯泼溅、Gaussian Splatting、3DGS 城市、splat 城市、生成式三维城市、Gaussian Earth、GaussianCity、陆家嘴高斯场景",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "--pack shanghai 内置 197 万高斯点，不联网",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "同 Atlas",
+        "font": "无",
+        "online": "OSM building:part+Overture",
+        "prefetch": "prefetch_dataset",
+        "packed": "Overture 未抓"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "geomoder-cli",
+      "slug": "geomoder-cli",
+      "title": "Geomoder CLI",
+      "desc": "使用 geomoder_cli 检查、规划和生成三维地质模型：GemPy surface points/orientations 建模、钻孔分段体素闭合体 OBJ、规则 volume grid、OBJ/MTL/geomoder_layers sidecar 与 3D Tiles/Cesium 前置检查。用户提到 GemPy、geomodel、钻孔、地层面、surface_points、orientations、boreholes、intervals、voxel-obj、volume-grid、OBJ、3D Tiles、地质体 mesh、CRS/高斯坐标/真实定位时触发。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "usage: geomoder_cli [-h]；{version,examples,inspect,create,example,compute,voxel-obj,volume-grid}；...；Agent-friendly GemPy geological modeling CLI.",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "geoscan-cli",
+      "slug": "geoscan-cli",
+      "title": "GeoScan CLI",
+      "desc": "使用当前 geoscan_cli 主流程将地质图矢量化为地层面、断层、线状符号、产状、注记等 GeoJSON 图层（米单位），并用 MapLibre 生成可交互结果页。用户要求识别、扫描、提取或矢量化地质图时使用。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "/opt/conda/envs/postgiscli/bin/geoscan_cli",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "knowledge-cli",
+      "slug": "knowledge-cli",
+      "title": "Knowledge Skill",
+      "desc": "仅在用户明确要查“知识/知识库/知识图谱”或领域概念、实体事实、语义关系时使用，用于地质、钴矿、自然资源、生态环境、海图、MapGIS 官方资料内容问答，以及按命中类型（表格 / HTML / PDF / 图片 / 实体关系）生成知识页和 G6 知识图谱。涉及数据库、空间库、PostGIS、表、字段、schema、图层、记录、要素的统计、清单、盘点、SQL 或运维请求，即使包含领域词，也不要触发本技能；交给数据库或 PostGIS 工具处理。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "knowledge-mcp-http:18088 /health 200（集群内服务）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "C",
+        "desc": "文字回答（花岗岩成分、产状与用途），本就没有页面",
+        "ok": true,
+        "sec": 49,
+        "tries": 1,
+        "preview": null,
+        "blocked": {}
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "ocean-current-map",
+      "slug": "ocean-current-map",
+      "title": "ocean-current-map · 海流场图",
+      "desc": "全球海流场可视化。基于 Open-Meteo Marine API 的 ocean_current_velocity / ocean_current_direction 字段，在浏览器中以箭头流场展示海洋表层流速与流向。触发关键词：海流、洋流、海流场、ocean current、黑潮、赤道流、海漂物。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "菲律宾海粒子流场已画出（偏暗），黑底",
+        "ok": true,
+        "sec": 74,
+        "tries": 1,
+        "preview": "current-feilvbinhai.html",
+        "blocked": {
+          "t5.tianditu.gov.cn": {
+            "n": 18,
+            "types": {
+              "xhr": 18
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 16,
+            "types": {
+              "xhr": 16
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "xhr": 12
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "Open-Meteo Marine",
+        "prefetch": "snapshot",
+        "packed": "已落：样本"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 16,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "openmeteo-contour-forecast-map",
+      "slug": "openmeteo-contour-forecast-map",
+      "title": "openmeteo-contour-forecast-map · Open-Meteo 多要素预报图",
+      "desc": "Open-Meteo 多要素等值线 / 热力 / 矢量预报地图（无需 key）：气温、湿度、气压、云量、降水、风场、海温、浪高、海流等；多个要素一次抓取、每个要素一页，带时间轴、多档网格、实时刷新。触发：气象预报、等值线、热力图、风场、降水、海温、浪高、海流、Open-Meteo、d3-contour。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "停在“加载 26×19=494 点”，统计为空：agent 用了 SKILL.md 示例的华东 bbox 与全国 budget 采样，不是已录的默认区域，离线未命中；页面没提示“无离线数据”",
+        "ok": true,
+        "sec": 123,
+        "tries": 1,
+        "preview": "wind.html",
+        "blocked": {
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "Open-Meteo",
+        "prefetch": "snapshot",
+        "packed": "已落：京沪样本"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 23,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "partial"
+    },
+    {
+      "id": "personal-footprint-map",
+      "slug": "personal-footprint-map",
+      "title": "personal-footprint-map · 中国个人足迹地图",
+      "desc": "生成中国个人足迹地图，参考高德足迹地图的蓝灰底图、橙色已去区域与省市县分级统计。支持上传 CSV/TSV/JSON/XLSX 表格，或直接从对话中的县市区名称整理去过清单；行政区划边界优先从阿里云 DataV 自动下钻到县级。触发关键词：点亮中国、我的旅行足迹、个人足迹地图、足迹地图、去过哪些县市区、高德足迹地图。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "未发起专题网络请求（内置/本地数据）",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "DataV 行政区",
+        "prefetch": "prefetch_dataset",
+        "packed": "已落：行政区"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 4,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "postgis-cli",
+      "slug": "postgis-cli",
+      "title": "PostGIS CLI",
+      "desc": "使用 postgiscli 操作 PostGIS/PostgreSQL 空间数据库。适用于自然语言转 PostGIS SQL/NL2SQL、空间数据库数据目录检索、schema/table/column/geometry/raster 图层发现、SRID/范围/索引/几何健康检查、PostGIS ST_* 空间查询和空间分析、GeoJSON 输出、受控写表、中间结果 schema 管理，以及通过 GDAL/ogr2ogr/raster2pgsql 执行矢量和栅格遥感数据导入导出。凡是“当前库中有哪些数据 / 有多少数据 / 有哪些空间数据 / 记录数 / 要素数 / 数据量 / 查库 / 查 schema / 查表 / 查字段 / 查图层”这类数据库盘点问题，优先由本技能处理。用户提到 PostGIS、PostgreSQL 空间库、ST 函数、空间查询、空间分析、图层检索、矢量导入导出、栅格/遥感影像入库时触发。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "CLI 自检返回 ok: true",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "C",
+        "desc": "文字列出库中各 schema 空间图层与行数，本就没有页面",
+        "ok": true,
+        "sec": 56,
+        "tries": 1,
+        "preview": null,
+        "blocked": {}
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "shipping-ais-map",
+      "slug": "shipping-ais-map",
+      "title": "shipping-ais-map · 船舶 AIS 实时图（MarineTraffic 风格）",
+      "desc": "船舶 AIS 实时图（MarineTraffic 风格）：基于全球主要航线与枢纽港口的样本 AIS 数据（约 400 艘船），按船型配色、按航向显示。触发：船舶、AIS、航运、港口、航迹、船舶跟踪、maritime、vessel、ship tracking、marine traffic、MarineTraffic、AISStream。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "未发起专题网络请求（内置/本地数据）",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "船舶箭头和船舶列表都在，黑底",
+        "ok": true,
+        "sec": 42,
+        "tries": 1,
+        "preview": "shipping-ais.html",
+        "blocked": {
+          "t0.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 1,
+            "types": {
+              "fetch": 1
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "无（样本航线）",
+        "prefetch": "bundled",
+        "packed": "样本随包"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "sld-municipal-facilities",
+      "slug": "sld-municipal-facilities",
+      "title": "sld-municipal-facilities · 市政/城管部件与事件专题样式",
+      "desc": "市政/城管部件与事件专题样式：按 GB/T 47678.5-2026、GB/T 47678.3-2026、CJJ/T 106-2010 生成五类部件与事件的 MapLibre Style JSON。触发：市政设施、城管部件、数字城管、部件事件、井盖、路灯、垃圾箱、公厕、广告牌、公交站、工地、单元网格。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "样式 JSON 生成（17 层，含注记），本地 GeoJSON",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L6",
+        "lib": "本地",
+        "basemap": "gateway",
+        "font": "gateway",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "sld-natural-resources",
+      "slug": "sld-natural-resources",
+      "title": "sld-natural-resources · 国土自然资源专题样式",
+      "desc": "国土自然资源专题样式：按 GB/T 21010-2017 与 TD/T 1055-2019（三调）生成耕地、林地、草地、湿地、建设用地、水域等要素的 MapLibre Style JSON。触发：国土空间、土地利用、三调、自然资源专题、耕地、林地、草地、湿地、建设用地、水域、dlbm。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "样式 JSON 生成（33 层，含注记）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L2",
+        "lib": "本地",
+        "basemap": "OSM 样例 raster",
+        "font": "gateway",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "intl 样例仍算 L2"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "sld-public-security",
+      "slug": "sld-public-security",
+      "title": "sld-public-security · 公安警用地理信息专题样式",
+      "desc": "公安警用地理信息专题样式：按 GA/T 491/492/531/532 生成派出所、警务室、检查站、卡口、监控、警情、辖区等要素的 MapLibre Style JSON。触发：公安专题图、警务地图、警用地理信息、派出所、警务室、卡口、监控、警情、辖区、GA/T 491、GA/T 492。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "样式 JSON 生成（14 层，含注记）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L6",
+        "lib": "本地",
+        "basemap": "gateway",
+        "font": "gateway",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "spatial-analysis",
+      "slug": "spatial-analysis",
+      "title": "spatial-analysis · 空间分析",
+      "desc": "\"GeoJSON 空间分析技能。使用 skill 内置的离线 Turf.js 处理缓冲区、距离/长度/面积、叠加分析、空间关系、最近要素、路网交点、几何转换、网格与聚合等常用任务；用户要求提取道路交叉路口、生成分析图层或对 GeoJSON 做空间计算时触发。\"",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "本地计算（缓冲区），不联网",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L6",
+        "lib": "本地 Turf",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "bundled",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "storymap-template",
+      "slug": "storymap-template",
+      "title": "storymap-template · 故事化地图",
+      "desc": "故事化地图 / Scrollytelling：左侧章节叙事、右侧地图按章节飞行机位，标注点可弹出图文面板；用一个 chapters JSON 配置，地名自动用天地图编码；自带武汉长江轴线 4 章示例（坐标、配图已核对）。常用于城市变迁、灾害复盘、考察路线、年度回顾。触发：故事地图、地图故事、storymap、scrollytelling、滚动地图、城市变迁、灾害复盘、考察路线、年度回顾。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "未发起专题网络请求（内置/本地数据）",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "封面标题和“按 Space 开始”正常，地图黑底",
+        "ok": true,
+        "sec": 43,
+        "tries": 1,
+        "preview": "wuhan-story.html",
+        "blocked": {
+          "t4.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "/lib/fonts",
+        "online": "可选配图/地理编码",
+        "prefetch": "prefetch_tiles",
+        "packed": "章节内置"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "tide-gauge-map",
+      "slug": "tide-gauge-map",
+      "title": "tide-gauge-map · 实时潮位站图",
+      "desc": "全球实时潮位站图。基于 NOAA CO-OPS 公开 API（无 key）拉取美国/属地及伙伴港口潮位监测站，叠加观测水位、预报潮高、风暴潮预警；支持港口靠泊、潮汐发电窗口、风暴潮监视。触发：潮位、潮汐、潮位站、tide gauge、water level、NOAA、CO-OPS、风暴潮、港口靠泊。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "303 个潮位站点和列表完整，黑底",
+        "ok": true,
+        "sec": 43,
+        "tries": 1,
+        "preview": "tide-gauge.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "NOAA CO-OPS",
+        "prefetch": "snapshot",
+        "packed": "已落：站点"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "tourism-heatmap",
+      "slug": "tourism-heatmap",
+      "title": "tourism-heatmap · 旅游城市热度图",
+      "desc": "旅游城市热度图。用户要求\"生成/制作全国旅游城市热度图、五一/国庆/春节等节假日热门旅游城市地图、各地游客数地图、旅游接待密度图\"时触发。联网搜索指定节假日各地市文旅局公布的游客接待量与常住人口，套用内置 MapLibre + 全国行政区 GeoJSON 模板（无需下载），城市按游客数三档着色并标注\"游客数/常住人口\"比值，注明数据来源与时段。触发关键词：旅游热度图、旅游城市热度图、全国旅游地图、五一旅游地图、国庆旅游地图、春节游客地图、节假日游客分布、各地游客数地图、tourism heatmap、travel popularity map。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "未发起专题网络请求（内置/本地数据）",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "五一游客数专题图完整，省界和城市标签都在",
+        "ok": true,
+        "sec": 70,
+        "tries": 1,
+        "preview": "tourism-heatmap-2025wuyi.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L4",
+        "lib": "本地",
+        "basemap": "无（行政区填色）",
+        "font": "无",
+        "online": "文旅局游客数",
+        "prefetch": "scrape 样例",
+        "packed": "已落：11 假期 169 城"
+      },
+      "data": {
+        "kind": "bundled",
+        "files": 29,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "weather-visualization-map",
+      "slug": "weather-visualization-map",
+      "title": "weather-visualization-map · 天气可视化地图（Cesium：雷达 / 卫星云图 / 降水）",
+      "desc": "天气可视化地图（Cesium + 天地图影像）：实时雷达回波、FY-4 卫星云图、24h 降水等值面叠加，数据由浏览器直接请求浙江省水利厅台风网（CMA 上游）；内置浙江全省视角和 11 个地市快速定位，其他区域给 bbox 和地名。触发：天气可视化、雷达回波、雷达图、卫星云图、降水图、实时天气。台风路径用 typhoon-track-map。",
+      "review": {
+        "src": "offline-ok",
+        "label": "离线可用",
+        "note": "专题数据离线可用；静态扫描到的公网地址加载时并未请求",
+        "reason": "",
+        "err": "页面加载时不请求公网（底图除外）"
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "地球上有雷达回波（仅部分象限）",
+        "ok": true,
+        "sec": 46,
+        "tries": 1,
+        "preview": "weather.html",
+        "blocked": {
+          "t2.tianditu.gov.cn": {
+            "n": 16,
+            "types": {
+              "xhr": 16
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 16,
+            "types": {
+              "xhr": 16
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 16,
+            "types": {
+              "xhr": 16
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "xhr": 14
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "xhr": 12
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "xhr": 10
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L2/L4",
+        "lib": "本地",
+        "basemap": "天地图",
+        "font": "无",
+        "online": "浙江水利厅雷达/云图",
+        "prefetch": "snapshot",
+        "packed": "已落：样本"
+      },
+      "data": {
+        "kind": "snapshot",
+        "files": 3,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "cesium-common",
+      "slug": "cesium-common",
+      "title": "Cesium Common",
+      "desc": "CesiumJS 三维地图、三维地球与 3D Tiles 前端公共使用约束。用户意图是创建、更新或维护三维 GIS 数据可视化、三维地球、真实三维场景、3D Tiles/tileset.json/b3dm/pnts/glb 预览、点云、倾斜摄影、BIM/IFC/OBJ 三维模型、建筑白模、地下/地上三维空间、Cesium Viewer、Cesium3DTileset、terrain、天地图 Cesium 底图、模型定位 modelMatrix、要素拾取 picking、高亮、属性查询、样式过滤，或把 3dtiles_cli 生成/检查后的 tileset 接入 Cesium 页面进行可视化预览时触发。若用户只是要二维地图、2.5D MapLibre 建筑拉伸、GeoJSON/MVT/栅格/专题图/热力图等平面地图可视化，应改用 maplibre-common。",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "公共库（被其他 Cesium 技能 import）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "示例写天地图",
+        "font": "无",
+        "online": "无",
+        "prefetch": "改示例",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "na"
+    },
+    {
+      "id": "mapgis-67",
+      "slug": "mapgis-67",
+      "title": "MapGIS 67",
+      "desc": "解析 MapGIS 67 的 WT/WL/WP 数据，批量生成 CSV、GeoJSON、审计结果和 MapLibre 可视化页面（带颜色统计和打散注记）",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "MapGIS 6.7 工具链（code/run_all.py 写技能目录、需 SDK），不是联网技能，未跑",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": null,
+      "data": null,
+      "rollup": "na"
+    },
+    {
+      "id": "maplibre-common",
+      "slug": "maplibre-common",
+      "title": "maplibre-common · MapLibre 二维地图公共约束",
+      "desc": "MapLibre GL JS 二维/2.5D 地图公共资源与约束（引用 /lib/maplibre/5.24.0/，天地图 tk 用占位符注入）。三维地球、Cesium、3D Tiles、倾斜摄影、BIM 用 cesium-common。触发：二维地图、2.5D 地图、GeoJSON、热力图、等值线、专题图、矢量瓦片、MVT、栅格瓦片、hillshade、fill-extrusion、PostGIS Gateway 预览、glyphs、sprite。",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "公共库（net.mjs / overpass / tianditu 等）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": null,
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "示例写天地图",
+        "font": "无",
+        "online": "无",
+        "prefetch": "改示例",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "na"
+    },
+    {
+      "id": "self-improving-agent",
+      "slug": "self-improving-agent",
+      "title": "self-improving-agent · 自我改进记录",
+      "desc": "把会话中值得留存的教训写进工作空间 .learnings/ 下的 Markdown 日志（经验 / 错误 / 功能请求），反复出现的再提升到 CLAUDE.md、AGENTS.md 或抽成新技能。只在这几种情况用：用户明确纠正你；命令或外部接口非预期失败、经排查才解决；用户要的能力目前没有；用户要求记录经验或“存成技能”；开始大任务前复查已有记录。一次就成功的普通步骤不记录。触发关键词：记一下、记录经验、记录教训、learnings、错误日志、复盘、存成技能、不对其实是、以后别再",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "agent 元技能，无联网",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "自进化 Agent 演示页完整（非地图）",
+        "ok": true,
+        "sec": 124,
+        "tries": 1,
+        "preview": "self-evolving-agent-demo.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "sld-admin-boundary",
+      "slug": "sld-admin-boundary",
+      "title": "SLD 行政区划样式技能",
+      "desc": "\"行政区划 SLD 样式技能。支持省/市/县三级边界样式，符合 GB/T 21010-2017 标准。触发短语：生成行政区划地图、创建省界地图、显示市界边界、行政区 SLD 样式。\"",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "SKILL.md 无独立命令（样式/规范类技能）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "页面样式错误（line-join），只有省名和淡填充，无边界线；与断网无关",
+        "ok": true,
+        "sec": 203,
+        "tries": 1,
+        "preview": "admin_map.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "partial"
+    },
+    {
+      "id": "sld-dem-terrain",
+      "slug": "sld-dem-terrain",
+      "title": "SLD DEM 地形样式技能",
+      "desc": "\"DEM 地形 SLD 样式技能。等高线符号与高程注记按 GB/T 20257《国家基本比例尺地图图式》表示；高程分层设色的色带与级数为本技能自定（国标未规定）。触发短语：生成地形图、创建等高线地图、DEM 高程样式、地形晕渲。\"",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "SKILL.md 无独立命令（样式/规范类技能）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "B",
+        "desc": "黑底无地形，只有一个山峰标注和控制面板（AWS 高程瓦片被拦）",
+        "ok": true,
+        "sec": 41,
+        "tries": 1,
+        "preview": "terrain.html",
+        "blocked": {
+          "s3.amazonaws.com": {
+            "n": 25,
+            "types": {
+              "fetch": 25
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 14,
+            "types": {
+              "fetch": 14
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          }
+        }
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "fail"
+    },
+    {
+      "id": "sld-poi-icons",
+      "slug": "sld-poi-icons",
+      "title": "SLD POI 分类图标样式技能",
+      "desc": "\"POI 分类图标 SLD 样式技能。POI 分类与编码采用 GB/T 35648-2017《地理信息 兴趣点分类与编码》；图标颜色与形状为本技能自定（该标准不规定符号样式）。触发短语：生成 POI 地图、创建兴趣点地图、POI 分类图标。\"",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "SKILL.md 无独立命令（样式/规范类技能）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "武汉 POI 热力和类别筛选完整，黑底",
+        "ok": true,
+        "sec": 52,
+        "tries": 1,
+        "preview": "wuhan-poi.html",
+        "blocked": {
+          "t2.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 12,
+            "types": {
+              "fetch": 12
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 8,
+            "types": {
+              "fetch": 8
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 7,
+            "types": {
+              "fetch": 7
+            }
+          },
+          "t7.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "sld-realtime-alert",
+      "slug": "sld-realtime-alert",
+      "title": "sld-realtime-alert · 实时预警专题样式",
+      "desc": "\"实时预警 SLD 样式技能。气象预警按 GB/T 27962-2011《气象灾害预警信号图标》与气象局第16号令的蓝／黄／橙／红四级；应急标绘符号见 GB/T 35649-2017；震级口径按 GB 17740-2017。触发短语：生成预警地图、创建实时数据地图、地震预警样式。\"",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "SKILL.md 无独立命令（样式/规范类技能）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "地震点、震级标注和图例完整，浅蓝底",
+        "ok": true,
+        "sec": 188,
+        "tries": 1,
+        "preview": "realtime-alert.html",
+        "blocked": {
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t1.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t5.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L4",
+        "lib": "本地",
+        "basemap": "无",
+        "font": "/lib/fonts",
+        "online": "USGS feed",
+        "prefetch": "snapshot",
+        "packed": "已落：USGS 快照"
+      },
+      "data": {
+        "kind": "prefetch_dataset",
+        "files": 1,
+        "fetched_at": "2026-11-26T11:36:40+08:00"
+      },
+      "rollup": "ok"
+    },
+    {
+      "id": "sld-statistical-thematic",
+      "slug": "sld-statistical-thematic",
+      "title": "SLD 统计专题样式技能",
+      "desc": "\"统计专题 SLD 样式技能。专题信息分类与代码按 GB/T 18317-2009《专题地图信息分类与代码》；分级统计图法的级数与色带为本技能自定（国标未规定）。触发短语：生成统计专题图、创建分级设色地图、GDP 人口地图。\"",
+      "review": {
+        "src": "other",
+        "label": "不适用",
+        "note": "SKILL.md 无独立命令（样式/规范类技能）",
+        "reason": "",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "区县分级填色、3D 柱、ECharts 柱图完整",
+        "ok": true,
+        "sec": 63,
+        "tries": 1,
+        "preview": "wuhan-thematic.html",
+        "blocked": {
+          "t1.tianditu.gov.cn": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          },
+          "t0.tianditu.gov.cn": {
+            "n": 9,
+            "types": {
+              "image": 1,
+              "fetch": 8
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          },
+          "t3.tianditu.gov.cn": {
+            "n": 6,
+            "types": {
+              "fetch": 6
+            }
+          }
+        }
+      },
+      "matrix": null,
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "ui-ux-pro-max/banner-design",
+      "slug": "ui-ux-pro-max-banner-design",
+      "title": "Banner Design - Multi-Format Creative Banner System",
+      "desc": "\"设计社交媒体、广告、网站 Hero 区、创意素材和印刷品 Banner。支持多种艺术方向，AI 生成视觉元素。支持操作：设计、创建、生成 Banner。适用平台：Facebook、Twitter/X、LinkedIn、YouTube、Instagram、Google 展示广告、网站 Hero 区、印刷品。设计风格：极简主义、渐变、粗体字排版、摄影基底、插画风格、几何图形、复古、玻璃态、3D、霓虹、双色调、编辑风、拼贴艺术。依赖技能：ui-ux-pro-max、frontend-design、ai-artist、ai-multimodal。\"",
+      "review": {
+        "src": "other",
+        "label": "未实测",
+        "note": "UI。",
+        "reason": "本轮没有可跑的命令",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "Banner 设计提案页完整",
+        "ok": true,
+        "sec": 91,
+        "tries": 1,
+        "preview": "index.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "ui-ux-pro-max/brand",
+      "slug": "ui-ux-pro-max-brand",
+      "title": "Brand",
+      "desc": "\"品牌语调、视觉识别、信息框架、资产管理、品牌一致性。适用于品牌内容创作、语调把控、营销素材、品牌合规、风格指南。\"",
+      "review": {
+        "src": "other",
+        "label": "未实测",
+        "note": "UI。",
+        "reason": "本轮没有可跑的命令",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "品牌手册页完整",
+        "ok": true,
+        "sec": 235,
+        "tries": 1,
+        "preview": "gis-brand-plan.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "ui-ux-pro-max/design",
+      "slug": "ui-ux-pro-max-design",
+      "title": "Design",
+      "desc": "\"综合设计技能：品牌识别、设计令牌、UI 样式、Logo 生成（55 种风格，Gemini AI）、企业视觉识别系统（50+ 交付物，CIP 模型）、HTML 演示文稿（Chart.js）、Banner 设计（22 种风格，社交/广告/网页/印刷）、图标设计（15 种风格，SVG，Gemini 3.1 Pro）、社交图片（HTML→截图，多平台）。支持操作：设计 Logo、创建 CIP、生成模型、制作幻灯片、设计 Banner、生成图标、创建社交图片、社交媒体图像、品牌识别、设计系统。适用平台：Facebook、Twitter、LinkedIn、YouTube、Instagram、Pinterest、TikTok、Threads、Google Ads。\"",
+      "review": {
+        "src": "other",
+        "label": "未实测",
+        "note": "UI。",
+        "reason": "本轮没有可跑的命令",
+        "err": ""
+      },
+      "pw": {
+        "cat": "A",
+        "desc": "UI 完整，地图有线要素（另有 line-join 样式报错）",
+        "ok": true,
+        "sec": 280,
+        "tries": 1,
+        "preview": "gis-interface.html",
+        "blocked": {
+          "t5.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t6.tianditu.gov.cn": {
+            "n": 4,
+            "types": {
+              "fetch": 4
+            }
+          },
+          "t4.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          },
+          "t2.tianditu.gov.cn": {
+            "n": 2,
+            "types": {
+              "fetch": 2
+            }
+          }
+        }
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "ui-ux-pro-max/design-system",
+      "slug": "ui-ux-pro-max-design-system",
+      "title": "Design System",
+      "desc": "\"设计令牌架构、组件规范和幻灯片生成。三层令牌体系（原始层→语义层→组件层）、CSS 变量、间距/字体比例、组件规范、战略性幻灯片创建。适用于设计令牌、系统化设计、品牌合规演示文稿。\"",
+      "review": {
+        "src": "other",
+        "label": "未实测",
+        "note": "UI；全量 Playwright 曾超时。",
+        "reason": "本轮没有可跑的命令",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "设计系统色板页完整",
+        "ok": true,
+        "sec": 336,
+        "tries": 1,
+        "preview": "index.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "系统/token 字体",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "Google Fonts 已去掉"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "ui-ux-pro-max/slides",
+      "slug": "ui-ux-pro-max-slides",
+      "title": "Slides",
+      "desc": "\"创建战略性 HTML 演示文稿，集成 Chart.js 数据可视化、设计令牌、响应式布局、文案公式和上下文幻灯片策略。\"",
+      "review": {
+        "src": "other",
+        "label": "未实测",
+        "note": "UI。",
+        "reason": "本轮没有可跑的命令",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "幻灯片封面完整，可翻页",
+        "ok": true,
+        "sec": 143,
+        "tries": 1,
+        "preview": "gis-project-slides.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    },
+    {
+      "id": "ui-ux-pro-max/ui-styling",
+      "slug": "ui-ux-pro-max-ui-styling",
+      "title": "UI Styling Skill",
+      "desc": "\"使用 shadcn/ui 组件（基于 Radix UI + Tailwind）、Tailwind CSS 实用优先样式和 Canvas 视觉设计系统，创建美观、无障碍的用户界面。适用于构建用户界面、实现设计系统、创建响应式布局、添加无障碍组件（对话框、下拉菜单、表单、表格）、自定义主题和颜色、实现暗色模式、生成视觉设计和海报、建立一致的样式模式。\"",
+      "review": {
+        "src": "other",
+        "label": "未实测",
+        "note": "UI。",
+        "reason": "本轮没有可跑的命令",
+        "err": ""
+      },
+      "pw": {
+        "cat": "D",
+        "desc": "UI 样式规范页完整",
+        "ok": true,
+        "sec": 142,
+        "tries": 1,
+        "preview": "gis-ui-style.html",
+        "blocked": {}
+      },
+      "matrix": {
+        "level": "L6",
+        "lib": "不涉及",
+        "basemap": "无",
+        "font": "无",
+        "online": "无",
+        "prefetch": "—",
+        "packed": "—"
+      },
+      "data": null,
+      "rollup": "ok"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+title: "nightlight-map"
+sidebarTitle: "nightlight-map"
+description: "夜光遥感地图（无需 key）：NASA GIBS VIIRS 夜间灯光叠加天地图，支持年度合成、无云日合成、每日过境，单期查看或双时相卷帘对比，看城市扩张、经济活力、停电"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用；浏览器断网：B 主体缺失
+</Danger>
+
+**nightlight-map · 夜光遥感**：夜光遥感地图（无需 key）：NASA GIBS VIIRS 夜间灯光叠加天地图，支持年度合成、无云日合成、每日过境，单期查看或双时相卷帘对比，看城市扩张、经济活力、停电
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 主体夜光图层是 NASA GIBS 公网瓦片；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：gibs.earthdata.nasa.gov(70) |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 全黑无夜光影像，只有控制面板（GIBS 被拦）。用例通过，13 s，预览 nightlight.html |
+| 静态扫描（11-25） | L2 | 底图 天地图+GIBS；在线数据 无；预抓 prefetch_tiles；打包机 未抓（瓦片） |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 48 | fetch 48 |
+| gibs.earthdata.nasa.gov | NASA GIBS 影像（夜光 / NDVI） | 24 | fetch 24 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![nightlight-map 断网截图](/docs/skills/shots/nightlight-map.png)
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

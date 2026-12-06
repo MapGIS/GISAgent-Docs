@@ -1,0 +1,26 @@
+---
+title: "tianditu-geocoder"
+sidebarTitle: "tianditu-geocoder"
+description: "天地图在线地理编码与位置纠偏：地名/地址转 WGS84 经纬度，可按 AOI 校验"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：部分离线
+</Warning>
+
+**tianditu-geocoder · 天地图在线地理编码**：天地图在线地理编码与位置纠偏：地名/地址转 WGS84 经纬度，可按 AOI 校验
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 部分离线 | 12-06 修复部署后复测：1208 个预录地名离线可查（光谷广场、陆家嘴等）；索引外的地名离线查不到；原因：离线地理编码只覆盖预录地名 |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L4 | 底图 无；在线数据 天地图 geocoder；预抓 selfhost；打包机 改走 postgis-poi-address |
+| 离线数据目录 | 2 个文件 | 类型 prefetch_dataset，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 待补
+
+- 离线地理编码只覆盖预录地名
+
+[返回技能离线总览](/docs/skills)

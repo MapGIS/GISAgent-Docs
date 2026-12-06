@@ -1,0 +1,40 @@
+---
+title: "self-driving-escape-map"
+sidebarTitle: "self-driving-escape-map"
+description: "周末自驾逃离地图：选出发城市，按估算或 OSRM 驾车时间给周边市县按 1–5 小时着色并出目的地榜单"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：部分离线；浏览器断网：A 可用（只缺底图）
+</Warning>
+
+**self-driving-escape-map · 周末自驾逃离地图**：周末自驾逃离地图：选出发城市，按估算或 OSRM 驾车时间给周边市县按 1–5 小时着色并出目的地榜单
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 部分离线 | 行政区 22 个离线有；OSRM 不通，页面退回“估算耗时”；原因：算路要公网路由（P3）；报错：页面加载时请求公网：router.project-osrm.org(1) |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 区县按车程分色填充带标注，榜单完整（页面内实时算路 OSRM 被拦）。用例通过，48 s，预览 wuhan-drive-escape.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 DataV+OSRM；预抓 prefetch_dataset+selfhost；打包机 已落：行政区；路由自建 |
+| 离线数据目录 | 2 个文件 | 类型 bundled，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 88 | fetch 88 |
+| router.project-osrm.org | OSRM 在线路由 | 11 | fetch 11 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![self-driving-escape-map 断网截图](/docs/skills/shots/self-driving-escape-map.png)
+
+## 待补
+
+- 算路要公网路由（P3）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

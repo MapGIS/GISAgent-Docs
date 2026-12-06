@@ -1,0 +1,39 @@
+---
+title: "sea-level-rise-map"
+sidebarTitle: "sea-level-rise-map"
+description: "海平面上升淹没分析：按网格抽取 SRTM 30 m 高程（Open-Topo-Data，无需 key），浏览器滑块切换 0–10 m 上升场景，低于阈值的格子染蓝"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：部分离线；浏览器断网：A 可用（只缺底图）
+</Warning>
+
+**sea-level-rise-map · 海平面上升淹没**：海平面上升淹没分析：按网格抽取 SRTM 30 m 高程（Open-Topo-Data，无需 key），浏览器滑块切换 0–10 m 上升场景，低于阈值的格子染蓝
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 部分离线 | 12-06 修复部署后复测：13 个内置区域的高程离线（--grids 40；上海 1600 个有效点）；其他区域或更细网格要公网；原因：只覆盖预录区域；报错：页面加载时不请求公网（底图除外） |
+| 浏览器断网 Playwright（12-06） | A 可用（只缺底图） | 40×40 淹没网格分色完整。用例通过，1.2 min，预览 slr-pearl-river-delta.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 Open-Topo-Data；预抓 selfhost/prefetch_tiles；打包机 未抓（DEM） |
+| 离线数据目录 | 208 个文件 | 类型 prefetch_dataset，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 58 | fetch 58 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![sea-level-rise-map 断网截图](/docs/skills/shots/sea-level-rise-map.png)
+
+## 待补
+
+- 只覆盖预录区域
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)

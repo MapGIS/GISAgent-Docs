@@ -1,0 +1,26 @@
+---
+title: "arnis-earth"
+sidebarTitle: "arnis-earth"
+description: "我的世界（Minecraft）风格方块城市：读 Overture 建筑/道路/水系/地类，浏览器 Worker 实时出 1 m 方块，Cesium 加载；一条命令完成定位、下载瓦片…"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用
+</Danger>
+
+**arnis-earth · 我的世界方块城市**：我的世界（Minecraft）风格方块城市：读 Overture 建筑/道路/水系/地类，浏览器 Worker 实时出 1 m 方块，Cesium 加载；一条命令完成定位、下载瓦片、出页，内置东方明珠、故宫、广州塔等 11 个地标
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 只有方块地面，建筑 0：建筑取 Overture 公网 PMTiles；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(36) |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图+Overture；在线数据 Overture PMTiles；预抓 prefetch_dataset；打包机 Overture 未抓 |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+
+[返回技能离线总览](/docs/skills)

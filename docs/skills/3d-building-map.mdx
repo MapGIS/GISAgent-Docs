@@ -1,0 +1,36 @@
+---
+title: "3d-building-map"
+sidebarTitle: "3d-building-map"
+description: "3D 建筑高度图：MapLibre + 天地图，OSM building:part 按高度拉伸，坡屋顶/穹顶画真实斜面，按高度分色"
+---
+
+<Warning>
+**🟡 部分可用**　断网容器：部分离线；浏览器断网：C 无页面
+</Warning>
+
+**3d-building-map · 3D 建筑高度图**：3D 建筑高度图：MapLibre + 天地图，OSM building:part 按高度拉伸，坡屋顶/穹顶画真实斜面，按高度分色
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 部分离线 | 12-06 修复部署后复测：--place 陆家嘴离线定位并命中上海快照（1420 个建筑块）；只在预抓城市可用；原因：只覆盖预抓城市 |
+| 浏览器断网 Playwright（12-06） | C 无页面 | 福田 CBD 无离线建筑数据，agent 说明后停止，问是否换区域。用例通过，1.0 min，预览 未出现 |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 Overpass building；预抓 prefetch_dataset；打包机 已落：京/沪/汉建筑 |
+| 离线数据目录 | 4 个文件 | 类型 prefetch_dataset，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![3d-building-map 断网截图](/docs/skills/shots/3d-building-map.png)
+
+## 待补
+
+- 只覆盖预抓城市
+
+[返回技能离线总览](/docs/skills)

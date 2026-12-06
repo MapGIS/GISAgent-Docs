@@ -1,0 +1,22 @@
+---
+title: "space-weather-aurora-map"
+sidebarTitle: "space-weather-aurora-map"
+description: "空间天气与极光实况图：基于 NOAA SWPC 公开数据（无 key），三维地球叠加 OVATION 极光概率与昼夜线，仪表盘含 Kp、耀斑、太阳风与预警"
+---
+
+<Check>
+**🟢 离线可用**　断网容器：离线可用
+</Check>
+
+**space-weather-aurora-map · 空间天气与极光**：空间天气与极光实况图：基于 NOAA SWPC 公开数据（无 key），三维地球叠加 OVATION 极光概率与昼夜线，仪表盘含 Kp、耀斑、太阳风与预警
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线可用 | 12-06 修复部署后复测：10/10 产品走离线快照（快照时间 12-06，不是实时）；报错：页面加载时请求公网：services.swpc.noaa.gov(10) |
+| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 NOAA SWPC；预抓 snapshot；打包机 已落：SWPC 产品 |
+| 离线数据目录 | 10 个文件 | 类型 snapshot，fetched_at 2026-11-26T11:36:40+08:00 |
+
+[返回技能离线总览](/docs/skills)

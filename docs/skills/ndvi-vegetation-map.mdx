@@ -1,0 +1,40 @@
+---
+title: "ndvi-vegetation-map"
+sidebarTitle: "ndvi-vegetation-map"
+description: "全球 NDVI 植被指数图"
+---
+
+<Danger>
+**🔴 离线不可用**　断网容器：离线不可用；浏览器断网：B 主体缺失
+</Danger>
+
+**ndvi-vegetation-map · NDVI 植被指数图**：全球 NDVI 植被指数图
+
+## 结论依据
+
+| 来源 | 结果 | 说明 |
+| :--- | :--- | :--- |
+| 断网容器跑 SKILL.md（12-06） | 离线不可用 | 主体 NDVI 图层是 NASA GIBS 公网瓦片；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：gibs.earthdata.nasa.gov(24) |
+| 浏览器断网 Playwright（12-06） | B 主体缺失 | 无 NDVI 色块，面板提示该日期数据缺失（GIBS 被拦）。用例通过，45 s，预览 ndvi.html |
+| 静态扫描（11-25） | L2 | 底图 天地图+GIBS；在线数据 无；预抓 prefetch_tiles；打包机 未抓（瓦片） |
+| 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| gibs.earthdata.nasa.gov | NASA GIBS 影像（夜光 / NDVI） | 12 | fetch 12 |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 12 | fetch 12 |
+
+## 断网截图
+
+左边是对话，右边是交付页在断网浏览器里的样子（只放行 GISAgent 与内网）。
+
+![ndvi-vegetation-map 断网截图](/docs/skills/shots/ndvi-vegetation-map.png)
+
+## 待补
+
+- 主体图层是公网瓦片（P3）
+- 底图：天地图瓦片离线全部被拦，需要内网底图服务（P3）
+
+[返回技能离线总览](/docs/skills)
