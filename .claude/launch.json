@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docs",
+      "runtimeExecutable": "mint",
+      "runtimeArgs": ["dev", "--port", "3333", "--no-open"],
+      "env": { "NODE_OPTIONS": "--dns-result-order=ipv4first" },
+      "port": 3333
+    }
+  ]
+}
