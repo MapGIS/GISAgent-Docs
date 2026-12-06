@@ -126,6 +126,39 @@ sudo systemctl start docker.socket docker.service     # 回到发行版版本
 
 实测结果（`.71`，2026-11-21）：112G 数据目录、48 镜像、16 容器、13 卷全部继承；daemon API 1.43 → **1.47**，会话工作区从 `shim` 档自动切到 **`native`**；`deploy.sh` 冒烟 0 错误、9 容器 healthy、`17076→301` / `3333→200` / `18088→200`。
 
+### 从零安装三个包（2026-11-23 实测，裸机）
+
+顺序固定：**Docker → 数据库 → GISAgent**（数据库包的 `database.env` 要给 GISAgent 用）。
+
+```bash
+cd /data/packages
+# 1) 容器引擎
+tar -xzf docker-offline-amd64-27.5.1-*.tar.gz && cd docker-offline-amd64-27.5.1-*/
+./install.sh --check && sudo ./install.sh --user <部署账号>
+# 2) 数据库
+cd /data/packages && tar -xzf xcsmartdatabase-db-offline-*.tar.gz
+cd xcsmartdatabase-db-offline-*/ && ./deploy.sh          # 18084 + database.env
+# 3) GISAgent
+cd /data/packages && tar -xzf gisagent-skills-bundle-*.tar.gz
+cp /data/packages/xcsmartdatabase-db-offline-*/database.env gisagent-skills-bundle-*/
+cd gisagent-skills-bundle-*/ && ./deploy.sh --non-interactive
+```
+
+实测结论（`.71` 拆干净 moby/docker-cli/containerd/runc 后重装）：
+
+| 阶段 | 结果 |
+| :--- | :--- |
+| Docker | 27.5.1 / API 1.47；`containerd`+`docker` active+enabled |
+| 数据库 | PG 13.21，8 扩展，18084 LISTEN，宿主可连 |
+| GISAgent | 9 镜像导入、`[ERROR]` 0、9 容器 healthy、`native` 档、`Loaded license`、对话 201→202→15 秒回「收到」 |
+
+**两条契约（写脚本/验收必看）**：
+
+1. **cgroup 驱动**：裸机新装默认 `systemd`；**在已有容器的旧机上原地升级**必须在 `daemon.json` 固定 `"exec-opts": ["native.cgroupdriver=cgroupfs"]`，否则存量容器起不来。
+2. **建会话必须显式 `agentName`**：全新数据库没有默认 agent 绑定，`POST /api/sessions` 不带 `agentName` 返回 400；正确写法
+   `{"agentName":"agent-opencode","title":"..."}`。
+   另：登录字段是 `identifier`（不是 `username`），发问字段是 `text`（不是 `content`）。
+
 ## 数据库离线包在麒麟上的落地要点
 
 交付的 PostgreSQL 17 + PostGIS 离线包在 Ubuntu 24 上构建，**在麒麟上可直接运行，不要重编**：其二进制最高只依赖 `GLIBC_2.34`，低于麒麟 V11 的 glibc `2.38`。需要处理的只有共享库和参数。
