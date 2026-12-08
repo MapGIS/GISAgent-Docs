@@ -10,8 +10,8 @@ title: 新购四种结果
 |---|---|---|
 | **MC2A** | HTTP 200 且 `code` 为 `"0"` | 立即可用 |
 | **MC2B** | HTTP 200 但 `code` 不是 `"0"` | 业务拒绝 / 暂时不可用 |
-| MC2C | HTTP 401 / 400 / 413 | 不可用，直至处理完成 |
-| MC2D | HTTP 503 / 429 / 500 或无响应 | 暂时不可用（对方 5 分钟后重发） |
+| **MC2C** | HTTP 401 / 400 / 413 | 不可用，直至处理完成 |
+| **MC2D** | 超时 / 5xx / 408 / 425 / 429 或无 `code` | 暂时失败 / 暂时不可用 |
 
 ## 案例 MC2A：新购成功
 
@@ -56,3 +56,39 @@ title: 新购四种结果
 卡片标题「业务拒绝」。对方协议把用户侧写成「暂时不可用」，并按阶梯重发同一个 `taskNo`。
 
 ![MC2B 业务拒绝](/docs/auth-assets/mc2b/03-rejected.png)
+
+## 案例 MC2C：新购永久失败
+
+第三种回执的完整说明在 [开通返回码 · 第三种：永久失败](/docs/auth/marketplace-receipts#%E7%AC%AC%E4%B8%89%E7%A7%8D%E6%B0%B8%E4%B9%85%E5%A4%B1%E8%B4%A5%E4%B8%8D%E5%8F%AF%E7%94%A8%E7%9B%B4%E8%87%B3%E5%A4%84%E7%90%86%E5%AE%8C%E6%88%90)。不带 HMAC，本站回 HTTP 401 且 `code=UNAUTHORIZED`。
+
+### 1. 可订购
+
+![MC2C 可订购](/docs/auth-assets/mc2c/01-orderable.png)
+
+### 2. 开通中
+
+![MC2C 开通中](/docs/auth-assets/mc2c/02-provisioning.png)
+
+### 3. 不可用
+
+卡片标题「不可用」。对方停止自动重试，转人工，直至处理完成。
+
+![MC2C 不可用](/docs/auth-assets/mc2c/03-unavailable.png)
+
+## 案例 MC2D：新购暂时失败
+
+第四种回执的完整说明在 [开通返回码 · 第四种：暂时失败](/docs/auth/marketplace-receipts#%E7%AC%AC%E5%9B%9B%E7%A7%8D%E6%9A%82%E6%97%B6%E5%A4%B1%E8%B4%A5%E6%9A%82%E6%97%B6%E4%B8%8D%E5%8F%AF%E7%94%A8)。对端超时或 5xx，对方 5 分钟后重发同一个 `taskNo`。
+
+### 1. 可订购
+
+![MC2D 可订购](/docs/auth-assets/mc2d/01-orderable.png)
+
+### 2. 开通中
+
+![MC2D 开通中](/docs/auth-assets/mc2d/02-provisioning.png)
+
+### 3. 暂时失败
+
+卡片标题「暂时失败」。对方协议把用户侧写成「暂时不可用」，固定 5 分钟后重发，不消耗重试次数。
+
+![MC2D 暂时失败](/docs/auth-assets/mc2d/03-temporary.png)

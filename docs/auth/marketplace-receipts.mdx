@@ -66,7 +66,7 @@ HTTP **200**。同一 `taskNo` 再来，30 天内仍回这一份成功结果，�
 
 ### Playwright 案例 MC2A
 
-`tests/e2e/marketplace-session.test.ts` 一条串的第一步（本站用户实例必须写在这个文件）。卡片演示也在 `tests/e2e/marketplace-card.test.ts` 的 MC2A。
+`tests/e2e/marketplace-session.test.ts` 的 **MC2A 新购成功 立即可用**（开通返回码实例，必须是独立 `test("MC2A ...")`）。进工作台仍看同一文件里的 MC2A MC2E MC2F 一条串。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。
 
 #### 1. 可订购
 
@@ -151,6 +151,139 @@ HTTP **200**。这不是成功。会员不变，权益不按开通写入。
 
 契约仍是 `POST /api/marketplace/users/provision`。Swagger 200 响应里的 Example 选 `missingField`。
 
+## 第三种：永久失败（不可用，直至处理完成）
+
+对应超市协议里的「3xx、4xx（408 / 425 / 429 除外）：停止自动重试，转平台人工处理，用户侧不可用，直至处理完成」。
+
+对本站成立的条件：
+
+1. HTTP 是 **401 / 400 / 413**，或其它 3xx / 4xx（不含 408 / 425 / 429）
+2. 请求**没有进入业务**。本站不写权益、不建用户
+
+典型打法：不带 `X-Signature`（或签错）。本站回 **401 `UNAUTHORIZED`**。缺 `taskNo`、未知 `type`、体大于 64KB 也属于这一种（400 / 413）。
+
+408 / 425 / 429 不算永久失败，归第四种「本站不可用」。
+
+### 平台 POST 进来的请求
+
+HMAC 头缺失。字段可以是齐全的，本站在验签阶段就拒绝。
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT-MC2C-1",
+  "orderNo": "AM-MC2C",
+  "data": {
+    "entitlementNo": "EN-MC2C",
+    "buyerUserId": "u-mc2c"
+  }
+}
+```
+
+### 本站回执
+
+```json
+{"code":"UNAUTHORIZED","message":"鉴权失败"}
+```
+
+HTTP **401**。不是成功，也不是第二种业务拒绝（第二种仍是 HTTP 200）。
+
+### Playwright 案例 MC2C
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC2C 新购永久失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+
+#### 1. 可订购
+
+与 MC2A 同一张订购卡片，尚未 POST。
+
+![MC2C 可订购](/docs/auth-assets/mc2c/01-orderable.png)
+
+#### 2. 开通中
+
+请求已发出，本站正在验签。
+
+![MC2C 开通中](/docs/auth-assets/mc2c/02-provisioning.png)
+
+#### 3. 不可用
+
+本站回 HTTP 401 且 `code=UNAUTHORIZED`。卡片标题是「不可用」。对方停止自动重试，转人工；本站用户进不了工作台。
+
+![MC2C 不可用](/docs/auth-assets/mc2c/03-unavailable.png)
+
+契约仍是 `POST /api/marketplace/users/provision`。Swagger 401 响应 Example 选 `unauthorized`。
+
+## 第四种：暂时失败（暂时不可用）
+
+对应超市协议里的「超时 / DNS / TLS / 5xx / 408 / 425 / 429 / 响应体无法解析出 code：固定 5 分钟后重发同一个 `taskNo`，不消耗重试次数，用户侧暂时不可用」。
+
+对本站成立的条件是下面任意一条：
+
+1. 本站无响应、超时、DNS / TLS 失败
+2. HTTP **500 / 503 / 408 / 425 / 429**
+3. HTTP 2xx 但响应体不是合法 JSON，或没有 `code`
+
+本站**可能什么都没写**。对方 5 分钟后再 POST 同一个 `taskNo`；这是对方的重试，不消耗他们的阶梯次数。本站用户进不了工作台。
+
+实验室打法：把请求打到未监听的端口，模拟超时/连不上。限流是 **429 `RATE_LIMITED`**，未配密钥是 **503 `NOT_CONFIGURED`**，进程异常是 **500 `INTERNAL`**，也属这一种。
+
+### 平台 POST 进来的请求
+
+报文可以是齐全的。本站没接到，或接到了但处理不了。
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT-MC2D-1",
+  "orderNo": "AM-MC2D",
+  "data": {
+    "entitlementNo": "EN-MC2D",
+    "buyerUserId": "u-mc2d"
+  }
+}
+```
+
+### 本站回执
+
+连不上时没有 HTTP 回执。卡片按超时处理：
+
+```json
+{"status":0,"timeout":true,"body":{}}
+```
+
+若本站进程还在但处理失败，典型是：
+
+```json
+{"code":"INTERNAL","message":"开通处理失败"}
+```
+
+HTTP **500**。限流是 429 `RATE_LIMITED`，未配密钥是 503 `NOT_CONFIGURED`。
+
+### Playwright 案例 MC2D
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC2D 新购暂时失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+
+#### 1. 可订购
+
+与 MC2A 同一张订购卡片，尚未 POST。
+
+![MC2D 可订购](/docs/auth-assets/mc2d/01-orderable.png)
+
+#### 2. 开通中
+
+请求发出后对端无响应。
+
+![MC2D 开通中](/docs/auth-assets/mc2d/02-provisioning.png)
+
+#### 3. 暂时失败 / 暂时不可用
+
+卡片标题是「暂时失败」，说明文案是对方协议里的「用户暂时不可用」。5 分钟后对方会重发同一个 `taskNo`。
+
+![MC2D 暂时失败](/docs/auth-assets/mc2d/03-temporary.png)
+
+契约仍是 `POST /api/marketplace/users/provision`。Swagger 503 / 429 / 500 响应看 `notConfigured`、限流与 `INTERNAL`。
+
 ## 本站业务码
 
 | `code` | HTTP | 属于上面哪一类 | 何时出现 |
@@ -170,7 +303,7 @@ HTTP **200**。这不是成功。会员不变，权益不按开通写入。
 | `NOT_CONFIGURED` | 503 | 本站不可用 | 未配 AppKey / AppSecret |
 | `INTERNAL` | 500 | 本站不可用 | 本站处理异常 |
 
-第三、四种回执的卡片演示见 [新购四种结果](/docs/auth/marketplace-outcomes) 的 MC2C–MC2D。本章第一种以 MC2A 为准，第二种以 MC2B 为准。
+本章第一种以 MC2A 为准，第二种以 MC2B 为准，第三种以 MC2C 为准，第四种以 MC2D 为准。卡片总览见 [新购四种结果](/docs/auth/marketplace-outcomes)。
 
 ## 附录：超市协议里的对应说法
 
