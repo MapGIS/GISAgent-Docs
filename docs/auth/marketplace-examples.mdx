@@ -1,0 +1,68 @@
+---
+title: 请求与签名示例
+---
+
+对应《智能体供方开通接口文档_V1.0》第 6 节。本站路径是 `POST /api/marketplace/users/provision`，不是对方示例 `/api-uaa/external/hubei/users/provision`。Playwright：`tests/e2e/原文第6节.test.ts`，与订购卡片 / 门户开通模拟 / 开通到工作台 / 对接确认清单 / 原文第8节同级。
+
+```bash
+cd tests
+npx playwright test --project=marketplace-local e2e/原文第6节.test.ts
+```
+
+## Playwright 案例 MC61
+
+**6.1 请求与返回示例。** HMAC-SHA256 新购。头里的 AppKey 必须是本站 `GISAGENT_MARKETPLACE_APP_KEY`（本地实验室是 `local-hubei-lab`），不是应用名称，也不能照抄原文的 `hubei-agent-mkt`。`X-Timestamp` / `X-Nonce` / `X-Request-Id` / `X-Signature` 每次现算。
+
+请求体与第 4 节新购相同（测试里 `taskNo` 会换成新编号，避免撞幂等）：
+
+```http
+POST /api/marketplace/users/provision
+Content-Type: application/json; charset=utf-8
+X-AppKey: local-hubei-lab
+X-Timestamp: {13位毫秒}
+X-Nonce: {一次性}
+X-Request-Id: {一次性}
+X-Signature: {43字符 base64url}
+```
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT20261023000001",
+  "orderNo": "AM20261023000001",
+  "data": {
+    "entitlementNo": "EN20261023000007",
+    "buyerUserId": "u-10086",
+    "buyerName": "张三",
+    "buyerMobile": "13800000000",
+    "buyerEnterpriseName": "武汉某某科技有限公司",
+    "buyerRealNameVerified": true,
+    "planName": "专业版 · 按年",
+    "effectiveAt": "2026-10-23 15:04:11",
+    "expireAt": "2027-10-23 23:59:59"
+  }
+}
+```
+
+本站成功回执必须逐字是：
+
+```json
+{"code":"0","message":"OK"}
+```
+
+Swagger：`GET /api/docs`，Example 选 `order.provision`。
+
+## Playwright 案例 MC62
+
+**6.2 签名自测固定向量。** 原文给出连通性测试体的 SHA-256：
+
+`bodyDigest = 747e5ac0b08ae564d72f0c14a9b2b85f8883924cf7ca0d665d16a4e5936114a8`
+
+对应原始字节（长度 105，`data` 为空对象）：
+
+```json
+{"version":"1.0","type":"system.verify","taskNo":"PT20261023000009","orderNo":"","dryRun":true,"data":{}}
+```
+
+本站用同一套 `KHALA-HMAC-SHA256-V1` 算出 43 字符 `X-Signature`。原文里的 `OYvUZuwGeSwi86nWU_rzBagRZb5h11nUUGmYnMp4XHw` 依赖对方未随 V1.0 文档提供的 AppSecret，本站不拿它当验收；能对上 bodyDigest，再用本站密钥现签并 POST 回 `{"code":"0","message":"OK"}` 即通过。

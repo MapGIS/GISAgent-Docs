@@ -306,6 +306,12 @@
         "tab": "湖北公共服务平台",
         "groups": [
           {
+            "group": "总览",
+            "pages": [
+              "docs/auth/marketplace"
+            ]
+          },
+          {
             "group": "供方开通",
             "pages": [
               "docs/auth/marketplace-auth",
@@ -314,10 +320,27 @@
             ]
           },
           {
-            "group": "实际场景",
+            "group": "订购卡片",
             "pages": [
-              "docs/auth/marketplace-outcomes",
+              "docs/auth/marketplace-outcomes"
+            ]
+          },
+          {
+            "group": "门户开通模拟",
+            "pages": [
+              "docs/auth/marketplace-portal"
+            ]
+          },
+          {
+            "group": "开通到工作台",
+            "pages": [
               "docs/auth/gisagent-session"
+            ]
+          },
+          {
+            "group": "示例",
+            "pages": [
+              "docs/auth/marketplace-examples"
             ]
           },
           {
@@ -327,7 +350,7 @@
             ]
           },
           {
-            "group": "原文第8节常见问题",
+            "group": "常见问题",
             "pages": [
               "docs/auth/marketplace-faq"
             ]

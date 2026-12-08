@@ -1,0 +1,26 @@
+---
+title: 门户开通模拟
+---
+
+对应 Playwright `tests/e2e/门户开通模拟.test.ts`，和订购卡片、开通到工作台同级。假装门户服务端对运行中的 GIS Agent 发 HMAC POST。入口：`POST /api/marketplace/users/provision`。
+
+```bash
+cd tests
+npx playwright test --project=marketplace-local e2e/门户开通模拟.test.ts
+```
+
+| 用例 | 模拟 | 本站断言 |
+|---|---|---|
+| MP0 | 六个事件看板 | 列出各事件回执 |
+| MP1 | `system.verify` | `code=0` |
+| MP2 | 匿名无签名 | 非成功 |
+| MP3 | 错签 | 401 |
+| MP4 | nonce 重放 | 第二次 401 |
+| MP5 | `order.provision` | `code=0` |
+| MP6 | 同一 `taskNo` | 两次都 `0` |
+| MP7 | `order.renewed` 无账号 | `ACCOUNT_NOT_FOUND` |
+| MP8 | `order.cancel_scheduled` | `code=0` |
+| MP9 | `order.cancel_reverted` | `code=0` |
+| MP10 | `order.revoke` | `code=0` |
+
+卡片外观见 [订购卡片](/docs/auth/marketplace-outcomes)。进工作台见 [开通到工作台](/docs/auth/gisagent-session)。
