@@ -1,0 +1,55 @@
+---
+title: 供方开通鉴权
+---
+
+GIS Agent 在 `POST /api/marketplace/provision` 上校验调用方。报文格式不随鉴权方式变化：始终是两层 JSON、六个 `type`，本站成功时固定回 `{"code":"0","message":"OK"}`。变的只是请求头和签名。
+
+运维在 GIS Agent 上配置（不要写进镜像、不要提交仓库）：
+
+```bash
+GISAGENT_MARKETPLACE_ENABLED=true
+GISAGENT_MARKETPLACE_AUTH=HMAC_SHA256
+GISAGENT_MARKETPLACE_APP_KEY=...
+GISAGENT_MARKETPLACE_APP_SECRET=...   # 64 位十六进制
+GISAGENT_MARKETPLACE_PLAN_ID=pro
+```
+
+缺 AppKey / Secret 时，本站对该路径返回 **503 `NOT_CONFIGURED`**，不进入业务。
+
+调用方（超市开通配置）必须与上面一致：接口地址填本站公网 URL，鉴权方式、AppKey、Secret、签名路径与本站相同。
+
+## NONE
+
+本站不校验头。只适合实验室。`NODE_ENV=production` 时本站会打告警。
+
+## HEADER_AUTH
+
+本站读取配置的头（默认 `X-Api-Key`），与 `GISAGENT_MARKETPLACE_API_KEY` 比较。对不上 → **401**。无 nonce，头泄露即可伪造开通。
+
+## HMAC-SHA256（推荐）
+
+本站要求这些头：
+
+- `X-AppKey`
+- `X-Timestamp`（毫秒，与本站时钟相差超过 5 分钟拒绝）
+- `X-Nonce`（同一 AppKey 下 10 分钟内用过即拒绝）
+- `X-Request-Id`
+- `X-Signature`
+
+本站用**原始请求体字节**算 SHA-256 得到 `bodyDigest`，再验：
+
+```text
+KHALA-HMAC-SHA256-V1|POST|{signPath}|{appKey}|{timestamp}|{nonce}|{requestId}|{bodyDigest}
+```
+
+`signPath` 默认是实际 pathname；网关改写了路径时，在本站显式配置 `GISAGENT_MARKETPLACE_SIGN_PATH`。密钥 32 字节（64 hex），签名为 HMAC-SHA256 的 base64url。
+
+| 本站判定 | 本站返回 |
+|---|---|
+| 签名正确且 nonce 首次出现 | 进入业务，再按 `type` 回 `code` |
+| AppKey 不对、时间窗外、签名错、nonce 重放 | **401**，不进业务 |
+| 密钥未配 | **503 `NOT_CONFIGURED`** |
+| 请求体超过 64KB | **413** |
+| 同一 IP 过频 | **429** |
+
+本机没有超市出站时，用同一套规则对本站 POST，只是在测 GIS Agent 这条接口，不是在模拟付款。

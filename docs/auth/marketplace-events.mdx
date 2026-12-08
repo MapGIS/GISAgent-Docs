@@ -1,0 +1,63 @@
+---
+title: 六个事件
+---
+
+GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同：`{"code":"0","message":"OK"}`。差别只在本站改了哪些数据。
+
+入口：`POST /api/marketplace/provision`，`Content-Type: application/json`。
+
+本站先读外层：
+
+| 字段 | 本站怎么用 |
+|---|---|
+| `version` | 主版本不是 `1` → 400 |
+| `type` | 不在下表 → 400 |
+| `taskNo` | 必填；成功结果至少留 30 天，相同 `taskNo` 再来直接回上次成功结果 |
+| `orderNo` | 记录用；`system.verify` 应为空 |
+| `dryRun` | 为 true 或 `type=system.verify` 时不改业务数据 |
+| `data` | 业务字段；验证时必须是空对象 |
+
+## 本站对六个 type 做什么
+
+| type | 本站收到后 | 本站落库 | 本站异常 |
+|---|---|---|---|
+| `order.provision` | 新购通知 | 该 `buyerUserId` 已绑定本站用户：挂权益并开通会员。未绑定：只写 pending，**不创建用户** | 同一 `taskNo` 不重复写；绑定用户已禁用 → 200 `ACCOUNT_DISABLED` |
+| `order.renewed` | 续费通知 | 只改该 `entitlementNo` 的到期日，不改身份 | 本站还没有对应账号 → 200 `ACCOUNT_NOT_FOUND`，不自动开户 |
+| `order.revoke` | 到期回收 | 该权益标 revoked；该用户没有其它 active 权益才停会员 | 权益/账号本来就没有 → 仍回 `"0"` |
+| `order.cancel_scheduled` | 到期不续费预告 | 只打预判标记 | 当期会员不动 |
+| `order.cancel_reverted` | 撤销预告 | 清预判 | 没记过也回 `"0"` |
+| `system.verify` | 连通性探测 | 只验签、打日志 | 不建用户、不写 `marketplace_tasks`、不扣配额 |
+
+协议文案里的「创建账号」指购买人最终要能用本站。GIS Agent 把开户放到 SSO 绑定/登录认领，避免会员落在登不进去的影子账号。开通接口成功回执仍是 `"0"`。
+
+## 本站收到的新购体（调用方 POST 进来）
+
+下面是**请求**，不是 GIS Agent 的响应。
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT20261023000001",
+  "orderNo": "AM20261023000001",
+  "data": {
+    "entitlementNo": "EN20261023000007",
+    "buyerUserId": "u-10086",
+    "buyerName": "张三",
+    "buyerMobile": "13800000000",
+    "buyerEnterpriseName": "武汉某某科技有限公司",
+    "buyerRealNameVerified": true,
+    "planName": "专业版 · 按年",
+    "effectiveAt": "2026-10-23 15:04:11",
+    "expireAt": "2027-10-23 23:59:59"
+  }
+}
+```
+
+GIS Agent 成功只回：
+
+```json
+{"code":"0","message":"OK"}
+```
+
+本站日志只留 `taskNo` / `type` / `buyerUserId`。姓名、手机、企业名不落日志。`buyerMobile` 最多写入资料，`phoneVerifiedAt` 保持空，不能用来短信登录。
