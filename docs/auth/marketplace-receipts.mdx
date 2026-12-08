@@ -66,7 +66,7 @@ HTTP **200**。同一 `taskNo` 再来，30 天内仍回这一份成功结果，�
 
 ### Playwright 案例 MC2A
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC2A 新购成功 立即可用**（开通返回码实例，必须是独立 `test("MC2A ...")`）。进工作台仍看同一文件里的 MC2A MC2E MC2F 一条串。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。
+`tests/e2e/开通到工作台.test.ts` 的 **MC2A 新购成功 立即可用**（开通返回码实例，必须是独立 `test("MC2A ...")`）。进工作台仍看同一文件里的 MC2A MC2E MC2F 一条串。卡片演示也在 `tests/e2e/订购卡片.test.ts`。
 
 #### 1. 可订购
 
@@ -129,7 +129,7 @@ HTTP **200**。这不是成功。会员不变，权益不按开通写入。
 
 ### Playwright 案例 MC2B
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC2B 新购业务拒绝 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+`tests/e2e/开通到工作台.test.ts` 的 **MC2B 新购业务拒绝 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/订购卡片.test.ts`。截图由 session 用例写出。
 
 #### 1. 可订购
 
@@ -191,7 +191,7 @@ HTTP **401**。不是成功，也不是第二种业务拒绝（第二种仍是 H
 
 ### Playwright 案例 MC2C
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC2C 新购永久失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+`tests/e2e/开通到工作台.test.ts` 的 **MC2C 新购永久失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/订购卡片.test.ts`。截图由 session 用例写出。
 
 #### 1. 可订购
 
@@ -262,7 +262,7 @@ HTTP **500**。限流是 429 `RATE_LIMITED`，未配密钥是 503 `NOT_CONFIGURE
 
 ### Playwright 案例 MC2D
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC2D 新购暂时失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+`tests/e2e/开通到工作台.test.ts` 的 **MC2D 新购暂时失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/订购卡片.test.ts`。截图由 session 用例写出。
 
 #### 1. 可订购
 

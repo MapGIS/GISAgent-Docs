@@ -1,0 +1,41 @@
+---
+title: 原文第 8 节
+---
+
+对应《智能体供方开通接口文档_V1.0》第 8 节常见问题。下面每条都是 **GIS Agent 本站**怎么处理，并在 `tests/e2e/原文第8节.test.ts` 有独立 `test("MC8x ...")`，与 card / portal / session 同级。TLS / SSRF 是对方平台侧，本站测不了。
+
+## Playwright 案例 MC81
+
+**8.1 返回 HTTP 200 但平台仍判定失败。** HTTP 200 只表示请求到达。本站成功必须同时 `code` 为 `"0"`。缺字段时本站仍回 200，`code=MISSING_FIELD`，对方按阶梯重试。
+
+## Playwright 案例 MC82
+
+**8.2 同一 taskNo 多次投递且签名不同。** 每次尝试都换 `timestamp` / `nonce` / `requestId` 重签，签名不同是预期。本站按 `taskNo` 去重，第二次仍回首次成功结果，权益不重复写。
+
+## Playwright 案例 MC83
+
+**8.3 签名方案标识。** 待签字符串第一段默认 `KHALA-HMAC-SHA256-V1`，和方式名 `HMAC_SHA256` 不是一回事。用错标识验签失败，本站回 401 `UNAUTHORIZED`。
+
+## Playwright 案例 MC84
+
+**8.4 付款后仍不可用。** 本站能对应的是：回执 `code` 不为 `"0"`（业务拒绝），以及必须在对方单次超时（默认 5 秒）内返回。证书链、`SSRF_BLOCKED` 是对方平台记录，不是本站接口。
+
+## Playwright 案例 MC85
+
+**8.5 续费后未收到新的开通通知。** 续费发 `order.renewed`，不会重发 `order.provision`。未绑定买家续费时本站回 `ACCOUNT_NOT_FOUND`，不自动开户。
+
+## Playwright 案例 MC86
+
+**8.6 收到 order.cancel_scheduled 后能否立即停用。** 不能。本站只打预判，权益仍 `active`。停用信号是到期的 `order.revoke`。
+
+## Playwright 案例 MC87
+
+**8.7 是否必须改用 HMAC_SHA256。** 不必。本站也支持 `HEADER_AUTH`。当前实验室是 HMAC；多带一个 `X-Api-Key` 不改变报文，HMAC 验签仍通过。HEADER_AUTH 单独走 `tests/marketplace-provision.test.mjs` M9。
+
+## Playwright 案例 MC88
+
+**8.8 清单外字段能否拒单。** 不能。同一主版本新增可选字段应忽略，照常成功。本站对未知顶层字段和 `data.unknownField` 仍回 `code=0`。
+
+## Playwright 案例 MC89
+
+**8.9 连通性测试为何空 data。** 空对象保证不传业务数据。即使误带了 `buyerUserId`，`system.verify` 也不得创建账号。

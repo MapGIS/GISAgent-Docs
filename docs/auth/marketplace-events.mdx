@@ -4,7 +4,7 @@ title: 六个事件
 
 GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同：`{"code":"0","message":"OK"}`。差别只在本站改了哪些数据。
 
-入口：`POST /api/marketplace/users/provision`。新购的四种回执见 [开通返回码](/docs/auth/marketplace-receipts)。本章是其余五个 `type` 的本站实例；每个实例必须写在 `tests/e2e/marketplace-session.test.ts`，不能只写卡片测试。
+入口：`POST /api/marketplace/users/provision`。新购的四种回执见 [开通返回码](/docs/auth/marketplace-receipts)。本章是其余五个 `type` 的本站实例；每个实例必须写在 `tests/e2e/开通到工作台.test.ts`，不能只写卡片测试。
 
 本站先读外层：
 
@@ -34,7 +34,7 @@ GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同�
 
 `system.verify`。供应方面板点验证，平台不自动发起。本站只验签，不创建账号、不开通、不发通知、不扣配额。`data` 必须是空对象，`dryRun` 恒为 true，`orderNo` 为空串。
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC1 system.verify 测试连接**。
+`tests/e2e/开通到工作台.test.ts` 的 **MC1 system.verify 测试连接**。
 
 ### 1. 点击验证
 
@@ -60,7 +60,7 @@ GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同�
 
 实验室未绑定买家时就是这条。已绑定后才会只改 `expireAt`。
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC3 order.renewed 账号不存在**。
+`tests/e2e/开通到工作台.test.ts` 的 **MC3 order.renewed 账号不存在**。
 
 请求：
 
@@ -100,7 +100,7 @@ GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同�
 
 已绑定本站账号时，`order.renewed` 只刷新该 `entitlementNo` 的到期日，账号与权限不变。本站回 `{"code":"0","message":"OK"}`。
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC3A order.renewed 到期日已刷新**：先开通并绑定，再续费到 `2028-12-31 23:59:59`。
+`tests/e2e/开通到工作台.test.ts` 的 **MC3A order.renewed 到期日已刷新**：先开通并绑定，再续费到 `2028-12-31 23:59:59`。
 
 ### 1. 续费成交
 
@@ -118,7 +118,7 @@ GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同�
 
 `order.cancel_scheduled`。用户申请到期不再续费。本站只做「即将停服」预判，**当期服务照常，不得在此回收权限**。可与撤销预判对同一笔订单交替出现。
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC4 cancel_scheduled 当期仍可用**。成功回 `"0"`。
+`tests/e2e/开通到工作台.test.ts` 的 **MC4 cancel_scheduled 当期仍可用**。成功回 `"0"`。
 
 ### 1. 到期不再续费
 
@@ -136,7 +136,7 @@ GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同�
 
 `order.cancel_reverted`。用户撤销申请，恢复自动续费。本站撤销上一条预判。未记录该预判时也直接回 `"0"`。
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC5 cancel_reverted 已恢复续费**。
+`tests/e2e/开通到工作台.test.ts` 的 **MC5 cancel_reverted 已恢复续费**。
 
 ### 1. 恢复自动续费
 
@@ -154,7 +154,7 @@ GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同�
 
 `order.revoke`。订阅到期且用户不再续费，本站停用对应 `entitlementNo` 的访问权限。账号原本不存在时直接回 `"0"`（幂等）。有其它 active 权益时不得误伤。
 
-`tests/e2e/marketplace-session.test.ts` 的 **MC6 order.revoke 已回收**。
+`tests/e2e/开通到工作台.test.ts` 的 **MC6 order.revoke 已回收**。
 
 ### 1. 订阅到期
 

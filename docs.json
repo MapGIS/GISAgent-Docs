@@ -283,7 +283,7 @@
             ]
           },
           {
-            "group": "API",
+            "group": "接口契约",
             "openapi": "openapi/auth.json",
             "pages": [
               "POST /api/marketplace/users/provision",
@@ -318,6 +318,18 @@
             "pages": [
               "docs/auth/marketplace-outcomes",
               "docs/auth/gisagent-session"
+            ]
+          },
+          {
+            "group": "对接确认清单",
+            "pages": [
+              "docs/auth/marketplace-checklist"
+            ]
+          },
+          {
+            "group": "原文第8节常见问题",
+            "pages": [
+              "docs/auth/marketplace-faq"
             ]
           },
           {
