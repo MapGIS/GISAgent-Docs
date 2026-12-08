@@ -1,0 +1,39 @@
+---
+title: 本站登录后工作台
+---
+
+Playwright 里这是**一条用例**，不是三条互不相关的测试。文件：`tests/e2e/marketplace-session.test.ts`，名称 **MC2A MC2E MC2F 新购到工作台一条串**。在 Playwright UI 要点这一条（或该文件）播放，右侧才会连续预览；拆成多条时点分组会变成 `about:blank`。
+
+同一 `buyerUserId`、同一个本站用户、同一个浏览器页：
+
+1. **MC2A** 打开订购卡片，HMAC `POST /api/marketplace/users/provision`（`order.provision`），本站回 `{"code":"0","message":"OK"}`，权益 pending。返回码见 [开通返回码](/docs/auth/marketplace-receipts)
+2. **MC2E** `POST /api/auth/register`、`POST /api/auth/login`，不打开 `/gis/register` `/gis/login`，写入 `gisagent_session` 后打开 `/gis/`
+3. **MC2F** 把开通的 `buyerUserId` 绑到该用户并认领，`GET /api/membership/me` 的 `planId` 不是 `free`，再打开 `/gis/` → 系统设置 → 账号管理
+
+产品上用户仍要登录。测试只跳过填表。开通回 `"0"` 不要求已经注册。
+
+## 步骤 1：MC2A 新购卡片
+
+门户模拟。截图由该用例写出。卡片四态演示仍可看 [新购四种结果](/docs/auth/marketplace-outcomes)。成功回执的定义在 [开通返回码](/docs/auth/marketplace-receipts)。
+
+![MC2A 可订购](/docs/auth-assets/mc2a/01-orderable.png)
+
+![MC2A 开通中](/docs/auth-assets/mc2a/02-provisioning.png)
+
+![MC2A 立即可用](/docs/auth-assets/mc2a/03-ready.png)
+
+## 步骤 2：MC2E 已登录、尚未认领
+
+`POST /api/auth/register` 开户，`POST /api/auth/login` 写 Cookie，然后直接打开 `/gis/`。侧栏头像不是游客。权益此时仍是 pending，工作台是已登录首页，会员投影还可能是免费版。
+
+![MC2E 已登录工作台](/docs/auth-assets/mc2e/01-logged-in.png)
+
+## 步骤 3：MC2F 认领后再进工作台
+
+把同一 `buyerUserId` 绑到该用户并 `claimMarketplaceEntitlements`。会员是否开通以 `GET /api/membership/me` 为准（`planId` 不是 `free`）。
+
+点头像是快捷菜单（系统设置 / 退出），没有「会员中心」也不算失败。进「系统设置 → 账号管理」能看到本站账号和已绑定的外部身份。账号类型文案仍可能是「普通用户账号」；不要用这一行判断会员，用 `/api/membership/me`。
+
+![MC2F 认领后工作台](/docs/auth-assets/mc2f/01-membership.png)
+
+对应 OpenAPI：`POST /api/marketplace/users/provision`、`POST /api/auth/register`、`POST /api/auth/login`、`GET /api/membership/me`。Swagger：本站 `/api/docs`。

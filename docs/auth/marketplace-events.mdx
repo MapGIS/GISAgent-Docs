@@ -4,7 +4,7 @@ title: 六个事件
 
 GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同：`{"code":"0","message":"OK"}`。差别只在本站改了哪些数据。
 
-入口：`POST /api/marketplace/provision`，`Content-Type: application/json`。
+入口：`POST /api/marketplace/users/provision`，`Content-Type: application/json`。
 
 本站先读外层：
 
@@ -54,7 +54,7 @@ GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同�
 }
 ```
 
-GIS Agent 成功只回：
+成功、业务拒绝、鉴权失败分别回什么，见 [开通返回码](/docs/auth/marketplace-receipts)。GIS Agent 成功只回：
 
 ```json
 {"code":"0","message":"OK"}

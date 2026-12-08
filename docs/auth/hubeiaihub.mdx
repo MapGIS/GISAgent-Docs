@@ -4,7 +4,7 @@ title: 湖北超市进站
 
 这是 GIS Agent 给**湖北智能体超市用户进本站**准备的路由，不是通用 SSO 产品，也不是 GitLab / OIDC。
 
-超市开通通知走 `POST /api/marketplace/provision`（服务端）。人从市场卡片点进来，走下面这组路径。两条线能对上的前提：开通里的 `buyerUserId` 等于本站从门户用户信息读到的 `openId`。
+超市开通通知走 `POST /api/marketplace/users/provision`（服务端）。回执见 [开通返回码](/docs/auth/marketplace-receipts)。人从市场卡片点进来，走下面这组路径。两条线能对上的前提：开通里的 `buyerUserId` 等于本站从门户用户信息读到的 `openId`。
 
 代码里路径仍带 `/api/auth/sso/hubeiaihub/`，那是历史前缀。文档和验收按「湖北超市进站」理解，不要写成「配置 SSO」。
 
@@ -54,6 +54,6 @@ title: 湖北超市进站
 | 谁打过来 | 超市**服务端** | **用户浏览器** | 用户浏览器 |
 | 本站验什么 | HMAC / 请求头 | `baseCode` 或授权码 + scene Cookie | OIDC `code` |
 | 成功长什么样 | `{"code":"0","message":"OK"}` | 进工作台或 `status=authenticated` | 另渠道，生产登录页默认关闭 |
-| 路径 | `/api/marketplace/provision` | `/api/auth/sso/hubeiaihub/...` | `/api/auth/sso/gitlab/...` |
+| 路径 | `/api/marketplace/users/provision` | `/api/auth/sso/hubeiaihub/...` | `/api/auth/sso/gitlab/...` |
 
 不要把 GitLab origin 填进 `GISAGENT_SSO_HUBEIAIHUB_ORIGIN`。完整字段见 OpenAPI 里 provider = `hubeiaihub` 的那组 path。
