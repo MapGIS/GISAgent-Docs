@@ -1,0 +1,317 @@
+---
+title: 开通返回码
+---
+
+GIS Agent 处理 `POST /api/marketplace/users/provision` 之后，回执只有两个字段：`code` 和 `message`。HTTP 状态码和 `body.code` 要一起看，不能只看 200。
+
+鉴权怎么验见上一页 [供方开通鉴权](/docs/auth/marketplace-auth)。六个 `type` 见 [六个事件](/docs/auth/marketplace-events)。本章只写**本站回了什么**。
+
+## 四种回执
+
+| 本站分类 | GIS Agent 返回 | 本站库里 | 本站用户 |
+|---|---|---|---|
+| **成功** | HTTP **200**，`{"code":"0","message":"OK"}` | 未绑定：权益 `pending`，不建用户。已绑定且可用：权益 `active`，会员开通 | 已绑定则可立即看到会员。未绑定要先走本站登录/绑定再认领 |
+| 业务拒绝 | HTTP **200**，`code` 不是 `"0"` | 不按成功开通写入 | 会员不变 |
+| 鉴权/报文拒绝 | HTTP **401 / 400 / 413**（不含 408 / 425 / 429） | 不进业务 | 会员不变 |
+| 本站不可用 | HTTP **503 / 429 / 500**，或进程无响应 | 可能什么都没写 | 会员不变 |
+
+不要把请求体里的 `buyerName`、`planName` 当成回执。回执永远是 `code` + `message`。
+
+## 第一种：成功（立即可用）
+
+对应超市协议里的「2xx 且 `code` 为 `"0"`：本次通知完成，不再重发，用户侧立即可用」。
+
+对本站成立的条件必须同时满足：
+
+1. HTTP 是 2xx（本站实现为 **200**）
+2. JSON 体是 `{"code":"0","message":"OK"}`
+
+未绑定买家时，回 `"0"` 只表示 **GIS Agent 已记下这笔待认领权益**，不是本站已经有一个可登录的新账号。已绑定且账号可用时，才当场开通会员。
+
+契约：`POST /api/marketplace/users/provision`（operationId `marketplaceProvision`）。运行中本站 Swagger：`GET /api/docs`，锚点 `#/marketplace/marketplaceProvision`。
+
+### 平台 POST 进来的请求
+
+这是**请求**，不是 GIS Agent 的响应。
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT20261023000001",
+  "orderNo": "AM20261023000001",
+  "data": {
+    "entitlementNo": "EN20261023000007",
+    "buyerUserId": "u-10086",
+    "buyerName": "张三",
+    "buyerMobile": "13800000000",
+    "buyerEnterpriseName": "武汉某某科技有限公司",
+    "buyerRealNameVerified": true,
+    "planName": "专业版 · 按年",
+    "effectiveAt": "2026-10-23 15:04:11",
+    "expireAt": "2027-10-23 23:59:59"
+  }
+}
+```
+
+HMAC 头：`X-AppKey` / `X-Timestamp` / `X-Nonce` / `X-Request-Id` / `X-Signature`。怎么签见 [供方开通鉴权](/docs/auth/marketplace-auth)。
+
+### 本站回执
+
+```json
+{"code":"0","message":"OK"}
+```
+
+HTTP **200**。同一 `taskNo` 再来，30 天内仍回这一份成功结果，不重复写库。
+
+### Playwright 案例 MC2A
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC2A 新购成功 立即可用**（开通返回码实例，必须是独立 `test("MC2A ...")`）。进工作台仍看同一文件里的 MC2A MC2E MC2F 一条串。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。
+
+#### 1. 可订购
+
+用户已付款、订阅已建立。卡片可点「订购」。本站此时还没收到 POST。
+
+![MC2A 可订购](/docs/auth-assets/mc2a/01-orderable.png)
+
+#### 2. 开通中
+
+平台正在 `POST /api/marketplace/users/provision`，`type=order.provision`。本站验签、按 `taskNo` 去重、记权益。
+
+![MC2A 开通中](/docs/auth-assets/mc2a/02-provisioning.png)
+
+#### 3. 立即可用
+
+本站回执 `code` 为 `"0"`。卡片展示本次 HTTP 200 与 `{"code":"0","message":"OK"}`。
+
+![MC2A 立即可用](/docs/auth-assets/mc2a/03-ready.png)
+
+开通成功之后进本站工作台，见同一条用例的 MC2E / MC2F：[本站登录后工作台](/docs/auth/gisagent-session)。
+
+## 第二种：业务拒绝（暂时不可用）
+
+对应超市协议里的「2xx 但 `code` 不为 `"0"`：按重试阶梯重发同一个 `taskNo`，用户侧暂时不可用」。
+
+对本站成立的条件必须同时满足：
+
+1. HTTP 是 2xx（本站实现为 **200**）
+2. JSON 体的 `code` **不是** `"0"`（例如 `MISSING_FIELD`、`INVALID_TIME`、`ACCOUNT_DISABLED`、`ACCOUNT_NOT_FOUND`）
+
+验签已经通过，只是业务上不能按成功开通写入。本站**不会**把这笔记成成功 `taskNo`。对方按自己的重试阶梯再 POST 同一个 `taskNo` 是对方的事；本站每次仍按当前库状态处理。
+
+典型打法：HMAC 头正确，故意不传 `buyerUserId` 或 `entitlementNo`。
+
+### 平台 POST 进来的请求
+
+HMAC 正确，但 `data` 缺开通必填字段。
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT-MC-REJ-1",
+  "orderNo": "AM-MC-REJ",
+  "data": {
+    "buyerName": "张三"
+  }
+}
+```
+
+### 本站回执
+
+```json
+{"code":"MISSING_FIELD","message":"缺少 buyerUserId 或 entitlementNo"}
+```
+
+HTTP **200**。这不是成功。会员不变，权益不按开通写入。
+
+其它 200 非 `"0"` 的 `code` 也属于这一种，见下表：`INVALID_TIME`、`ACCOUNT_DISABLED`、`ACCOUNT_NOT_FOUND`、`PLAN_NOT_REGISTERED`。
+
+### Playwright 案例 MC2B
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC2B 新购业务拒绝 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+
+#### 1. 可订购
+
+与 MC2A 同一张订购卡片，尚未 POST。
+
+![MC2B 可订购](/docs/auth-assets/mc2b/01-orderable.png)
+
+#### 2. 开通中
+
+本站正在处理。签名是对的，所以能进业务，而不是 401。
+
+![MC2B 开通中](/docs/auth-assets/mc2b/02-provisioning.png)
+
+#### 3. 业务拒绝 / 暂时不可用
+
+本站回 HTTP 200 且 `code=MISSING_FIELD`。卡片标题是「业务拒绝」，说明文案是对方协议里的「用户暂时不可用」。
+
+![MC2B 业务拒绝](/docs/auth-assets/mc2b/03-rejected.png)
+
+契约仍是 `POST /api/marketplace/users/provision`。Swagger 200 响应里的 Example 选 `missingField`。
+
+## 第三种：永久失败（不可用，直至处理完成）
+
+对应超市协议里的「3xx、4xx（408 / 425 / 429 除外）：停止自动重试，转平台人工处理，用户侧不可用，直至处理完成」。
+
+对本站成立的条件：
+
+1. HTTP 是 **401 / 400 / 413**，或其它 3xx / 4xx（不含 408 / 425 / 429）
+2. 请求**没有进入业务**。本站不写权益、不建用户
+
+典型打法：不带 `X-Signature`（或签错）。本站回 **401 `UNAUTHORIZED`**。缺 `taskNo`、未知 `type`、体大于 64KB 也属于这一种（400 / 413）。
+
+408 / 425 / 429 不算永久失败，归第四种「本站不可用」。
+
+### 平台 POST 进来的请求
+
+HMAC 头缺失。字段可以是齐全的，本站在验签阶段就拒绝。
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT-MC2C-1",
+  "orderNo": "AM-MC2C",
+  "data": {
+    "entitlementNo": "EN-MC2C",
+    "buyerUserId": "u-mc2c"
+  }
+}
+```
+
+### 本站回执
+
+```json
+{"code":"UNAUTHORIZED","message":"鉴权失败"}
+```
+
+HTTP **401**。不是成功，也不是第二种业务拒绝（第二种仍是 HTTP 200）。
+
+### Playwright 案例 MC2C
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC2C 新购永久失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+
+#### 1. 可订购
+
+与 MC2A 同一张订购卡片，尚未 POST。
+
+![MC2C 可订购](/docs/auth-assets/mc2c/01-orderable.png)
+
+#### 2. 开通中
+
+请求已发出，本站正在验签。
+
+![MC2C 开通中](/docs/auth-assets/mc2c/02-provisioning.png)
+
+#### 3. 不可用
+
+本站回 HTTP 401 且 `code=UNAUTHORIZED`。卡片标题是「不可用」。对方停止自动重试，转人工；本站用户进不了工作台。
+
+![MC2C 不可用](/docs/auth-assets/mc2c/03-unavailable.png)
+
+契约仍是 `POST /api/marketplace/users/provision`。Swagger 401 响应 Example 选 `unauthorized`。
+
+## 第四种：暂时失败（暂时不可用）
+
+对应超市协议里的「超时 / DNS / TLS / 5xx / 408 / 425 / 429 / 响应体无法解析出 code：固定 5 分钟后重发同一个 `taskNo`，不消耗重试次数，用户侧暂时不可用」。
+
+对本站成立的条件是下面任意一条：
+
+1. 本站无响应、超时、DNS / TLS 失败
+2. HTTP **500 / 503 / 408 / 425 / 429**
+3. HTTP 2xx 但响应体不是合法 JSON，或没有 `code`
+
+本站**可能什么都没写**。对方 5 分钟后再 POST 同一个 `taskNo`；这是对方的重试，不消耗他们的阶梯次数。本站用户进不了工作台。
+
+实验室打法：把请求打到未监听的端口，模拟超时/连不上。限流是 **429 `RATE_LIMITED`**，未配密钥是 **503 `NOT_CONFIGURED`**，进程异常是 **500 `INTERNAL`**，也属这一种。
+
+### 平台 POST 进来的请求
+
+报文可以是齐全的。本站没接到，或接到了但处理不了。
+
+```json
+{
+  "version": "1.0",
+  "type": "order.provision",
+  "taskNo": "PT-MC2D-1",
+  "orderNo": "AM-MC2D",
+  "data": {
+    "entitlementNo": "EN-MC2D",
+    "buyerUserId": "u-mc2d"
+  }
+}
+```
+
+### 本站回执
+
+连不上时没有 HTTP 回执。卡片按超时处理：
+
+```json
+{"status":0,"timeout":true,"body":{}}
+```
+
+若本站进程还在但处理失败，典型是：
+
+```json
+{"code":"INTERNAL","message":"开通处理失败"}
+```
+
+HTTP **500**。限流是 429 `RATE_LIMITED`，未配密钥是 503 `NOT_CONFIGURED`。
+
+### Playwright 案例 MC2D
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC2D 新购暂时失败 不进工作台**（本站用户实例）。卡片演示也在 `tests/e2e/marketplace-card.test.ts`。截图由 session 用例写出。
+
+#### 1. 可订购
+
+与 MC2A 同一张订购卡片，尚未 POST。
+
+![MC2D 可订购](/docs/auth-assets/mc2d/01-orderable.png)
+
+#### 2. 开通中
+
+请求发出后对端无响应。
+
+![MC2D 开通中](/docs/auth-assets/mc2d/02-provisioning.png)
+
+#### 3. 暂时失败 / 暂时不可用
+
+卡片标题是「暂时失败」，说明文案是对方协议里的「用户暂时不可用」。5 分钟后对方会重发同一个 `taskNo`。
+
+![MC2D 暂时失败](/docs/auth-assets/mc2d/03-temporary.png)
+
+契约仍是 `POST /api/marketplace/users/provision`。Swagger 503 / 429 / 500 响应看 `notConfigured`、限流与 `INTERNAL`。
+
+## 本站业务码
+
+| `code` | HTTP | 属于上面哪一类 | 何时出现 |
+|---|---|---|---|
+| `"0"` | 200 | 成功 | 验签通过，该 `type` 按协议处理完成 |
+| `MISSING_FIELD` | 200 | 业务拒绝 | 缺 `buyerUserId` 或 `entitlementNo` |
+| `INVALID_TIME` | 200 | 业务拒绝 | `expireAt` 无法按北京时间解析 |
+| `ACCOUNT_DISABLED` | 200 | 业务拒绝 | `buyerUserId` 已绑定，但本站用户已禁用 |
+| `ACCOUNT_NOT_FOUND` | 200 | 业务拒绝 | `order.renewed` 时本站还没有对应账号 |
+| `PLAN_NOT_REGISTERED` | 200 | 业务拒绝 | 配置的会员套餐本站不存在 |
+| `UNAUTHORIZED` | 401 | 鉴权拒绝 | AppKey 不对、时间窗外、签名错、nonce 重放 |
+| `MISSING_TASK_NO` | 400 | 报文拒绝 | 缺 `taskNo` |
+| `UNSUPPORTED_VERSION` | 400 | 报文拒绝 | `version` 主版本不是 `1` |
+| `UNSUPPORTED_TYPE` | 400 | 报文拒绝 | `type` 不在六个事件里 |
+| `PAYLOAD_TOO_LARGE` | 413 | 报文拒绝 | 请求体超过 64KB |
+| `RATE_LIMITED` | 429 | 本站不可用 | 同一 IP 过频 |
+| `NOT_CONFIGURED` | 503 | 本站不可用 | 未配 AppKey / AppSecret |
+| `INTERNAL` | 500 | 本站不可用 | 本站处理异常 |
+
+本章第一种以 MC2A 为准，第二种以 MC2B 为准，第三种以 MC2C 为准，第四种以 MC2D 为准。卡片总览见 [新购四种结果](/docs/auth/marketplace-outcomes)。
+
+## 附录：超市协议里的对应说法
+
+对方文档把供应方回执映射成「是否再 POST、用户侧是否可用」。运营 GIS Agent 时以本页「四种回执」为准。
+
+| 对方说法 | 对应本站回执 |
+|---|---|
+| 成功，不再重发 | HTTP 2xx 且 `code` 为 `"0"` |
+| 业务拒绝，按阶梯重发同一 `taskNo` | HTTP 2xx 且 `code` 不为 `"0"` |
+| 永久失败，转人工 | 本站 4xx（408 / 425 / 429 除外） |
+| 暂时失败，5 分钟后重发且不耗次数 | 超时、5xx、408、425、429，或响应不是合法 JSON |

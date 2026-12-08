@@ -1,0 +1,15 @@
+---
+title: 三位一体约定
+---
+
+GIS Agent 的鉴权与开通接口必须同时有：本站实现、自动化测试、官方文档。Playwright 不是单独的演示脚本。
+
+契约文件：
+
+- GIS Agent：`openapi/auth.json`
+- 文档站：`doc/openapi/auth.json`（与上一份相同）
+- 运行中的本站：`GET /api/openapi.json`，Swagger UI：`GET /api/docs`
+
+每个 OpenAPI operation 带 `x-gisagent.tests` 和 `x-gisagent.docs`。新增 Playwright（`P*` / `MP*` / `MC*`）而不登记，契约测试 C5 失败。
+
+规范全文：GIS Agent 仓库 `openspec/specs/api-playwright-doc-sync/spec.md`。agent 改 `/api/**` 时必须遵守，不得先合代码再补文档。

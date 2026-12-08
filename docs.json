@@ -271,6 +271,62 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "路由与契约",
+        "groups": [
+          {
+            "group": "本站约定",
+            "pages": [
+              "docs/auth/routes",
+              "docs/auth/contract"
+            ]
+          },
+          {
+            "group": "API",
+            "openapi": "openapi/auth.json",
+            "pages": [
+              "POST /api/marketplace/users/provision",
+              "GET /api/auth/sso/providers",
+              "GET /api/auth/sso/{provider}/start",
+              "GET /api/auth/sso/{provider}/callback",
+              "POST /api/auth/sso/{provider}/consume",
+              "GET /api/auth/sso/{provider}/status",
+              "POST /api/auth/sso/{provider}/bind",
+              "POST /api/auth/sso/{provider}/unbind",
+              "GET /api/openapi.json",
+              "POST /api/auth/register",
+              "POST /api/auth/login",
+              "GET /api/membership/me"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "湖北公共服务平台",
+        "groups": [
+          {
+            "group": "供方开通",
+            "pages": [
+              "docs/auth/marketplace-auth",
+              "docs/auth/marketplace-receipts",
+              "docs/auth/marketplace-events"
+            ]
+          },
+          {
+            "group": "实际场景",
+            "pages": [
+              "docs/auth/marketplace-outcomes",
+              "docs/auth/gisagent-session"
+            ]
+          },
+          {
+            "group": "用户进站",
+            "pages": [
+              "docs/auth/hubeiaihub"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -287,5 +343,8 @@
       "vscode"
     ]
   },
-  "footer": {}
+  "footer": {},
+  "openapi": [
+    "openapi/auth.json"
+  ]
 }

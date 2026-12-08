@@ -1,0 +1,169 @@
+---
+title: 六个事件
+---
+
+GIS Agent 读取请求体 `type` 后分派。六个事件成功时回执相同：`{"code":"0","message":"OK"}`。差别只在本站改了哪些数据。
+
+入口：`POST /api/marketplace/users/provision`。新购的四种回执见 [开通返回码](/docs/auth/marketplace-receipts)。本章是其余五个 `type` 的本站实例；每个实例必须写在 `tests/e2e/marketplace-session.test.ts`，不能只写卡片测试。
+
+本站先读外层：
+
+| 字段 | 本站怎么用 |
+|---|---|
+| `version` | 主版本不是 `1` → 400 |
+| `type` | 不在下表 → 400 |
+| `taskNo` | 必填；成功结果至少留 30 天，相同 `taskNo` 再来直接回上次成功结果 |
+| `orderNo` | 记录用；`system.verify` 应为空 |
+| `dryRun` | 为 true 或 `type=system.verify` 时不改业务数据 |
+| `data` | 业务字段；验证时必须是空对象 |
+
+## 本站对六个 type 做什么
+
+| type | 本站收到后 | 本站落库 | 本站异常 |
+|---|---|---|---|
+| `order.provision` | 新购通知 | 已绑定：挂权益并开通会员。未绑定：只写 pending，**不创建用户** | 见 [开通返回码](/docs/auth/marketplace-receipts) MC2A–MC2D |
+| `order.renewed` | 续费通知 | 只改该 `entitlementNo` 的到期日，不改身份 | 本站还没有对应账号 → 200 `ACCOUNT_NOT_FOUND`，不自动开户 |
+| `order.revoke` | 到期回收 | 该权益标 revoked；没有其它 active 权益才停会员 | 权益/账号本来就没有 → 仍回 `"0"` |
+| `order.cancel_scheduled` | 到期不续费预告 | 只打预判标记 | 当期会员不动 |
+| `order.cancel_reverted` | 撤销预告 | 清预判 | 没记过也回 `"0"` |
+| `system.verify` | 连通性探测 | 只验签、打日志 | 不建用户、不写 `marketplace_tasks`、不扣配额 |
+
+协议文案里的「创建账号」指购买人最终要能用本站。GIS Agent 把开户放到绑定/登录认领。
+
+## Playwright 案例 MC1
+
+`system.verify`。供应方面板点验证，平台不自动发起。本站只验签，不创建账号、不开通、不发通知、不扣配额。`data` 必须是空对象，`dryRun` 恒为 true，`orderNo` 为空串。
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC1 system.verify 测试连接**。
+
+### 1. 点击验证
+
+![MC1 点击验证](/docs/auth-assets/mc1/01-verify.png)
+
+### 2. 验证中
+
+![MC1 验证中](/docs/auth-assets/mc1/02-verifying.png)
+
+### 3. 验证通过
+
+本站回 `{"code":"0","message":"OK"}`。库里没有新用户。
+
+![MC1 验证通过](/docs/auth-assets/mc1/03-passed.png)
+
+## order.provision（新购）
+
+第一行已完成。成功、业务拒绝、永久失败、暂时失败见 [开通返回码](/docs/auth/marketplace-receipts)。进工作台见 [本站登录后工作台](/docs/auth/gisagent-session)。
+
+## Playwright 案例 MC3
+
+`order.renewed`。续费成交后只刷新到期日，账号、实例与权限均不得变更。本站还没有对应账号时**不得自动创建**，回 HTTP 200 且 `code=ACCOUNT_NOT_FOUND`，转平台人工处理。
+
+实验室未绑定买家时就是这条。已绑定后才会只改 `expireAt`。
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC3 order.renewed 账号不存在**。
+
+请求：
+
+```json
+{
+  "version": "1.0",
+  "type": "order.renewed",
+  "taskNo": "PT-MC3-1",
+  "orderNo": "AM-MC3",
+  "data": {
+    "entitlementNo": "EN-MC3",
+    "buyerUserId": "u-mc3",
+    "expireAt": "2028-10-23 23:59:59"
+  }
+}
+```
+
+回执：
+
+```json
+{"code":"ACCOUNT_NOT_FOUND","message":"账号不存在，续费未自动开户"}
+```
+
+### 1. 续费成交
+
+![MC3 续费成交](/docs/auth-assets/mc3/01-renew.png)
+
+### 2. 续费处理中
+
+![MC3 续费处理中](/docs/auth-assets/mc3/02-renewing.png)
+
+### 3. 账号不存在
+
+![MC3 账号不存在](/docs/auth-assets/mc3/03-not-found.png)
+
+## Playwright 案例 MC3A
+
+已绑定本站账号时，`order.renewed` 只刷新该 `entitlementNo` 的到期日，账号与权限不变。本站回 `{"code":"0","message":"OK"}`。
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC3A order.renewed 到期日已刷新**：先开通并绑定，再续费到 `2028-12-31 23:59:59`。
+
+### 1. 续费成交
+
+![MC3A 续费成交](/docs/auth-assets/mc3a/01-renew.png)
+
+### 2. 续费处理中
+
+![MC3A 续费处理中](/docs/auth-assets/mc3a/02-renewing.png)
+
+### 3. 到期日已刷新
+
+![MC3A 到期日已刷新](/docs/auth-assets/mc3a/03-refreshed.png)
+
+## Playwright 案例 MC4
+
+`order.cancel_scheduled`。用户申请到期不再续费。本站只做「即将停服」预判，**当期服务照常，不得在此回收权限**。可与撤销预判对同一笔订单交替出现。
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC4 cancel_scheduled 当期仍可用**。成功回 `"0"`。
+
+### 1. 到期不再续费
+
+![MC4 到期不再续费](/docs/auth-assets/mc4/01-cancel.png)
+
+### 2. 登记中
+
+![MC4 登记中](/docs/auth-assets/mc4/02-recording.png)
+
+### 3. 当期仍可用
+
+![MC4 当期仍可用](/docs/auth-assets/mc4/03-still-active.png)
+
+## Playwright 案例 MC5
+
+`order.cancel_reverted`。用户撤销申请，恢复自动续费。本站撤销上一条预判。未记录该预判时也直接回 `"0"`。
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC5 cancel_reverted 已恢复续费**。
+
+### 1. 恢复自动续费
+
+![MC5 恢复自动续费](/docs/auth-assets/mc5/01-revert.png)
+
+### 2. 撤销中
+
+![MC5 撤销中](/docs/auth-assets/mc5/02-reverting.png)
+
+### 3. 已恢复续费
+
+![MC5 已恢复续费](/docs/auth-assets/mc5/03-restored.png)
+
+## Playwright 案例 MC6
+
+`order.revoke`。订阅到期且用户不再续费，本站停用对应 `entitlementNo` 的访问权限。账号原本不存在时直接回 `"0"`（幂等）。有其它 active 权益时不得误伤。
+
+`tests/e2e/marketplace-session.test.ts` 的 **MC6 order.revoke 已回收**。
+
+### 1. 订阅到期
+
+![MC6 订阅到期](/docs/auth-assets/mc6/01-revoke.png)
+
+### 2. 回收中
+
+![MC6 回收中](/docs/auth-assets/mc6/02-revoking.png)
+
+### 3. 权限已停用
+
+![MC6 权限已停用](/docs/auth-assets/mc6/03-stopped.png)

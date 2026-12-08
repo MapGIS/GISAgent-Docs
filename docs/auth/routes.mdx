@@ -1,0 +1,50 @@
+---
+title: 鉴权路由
+---
+
+本文说明 GIS Agent 自己暴露的鉴权入口：谁可以打哪条路径、本站怎么验。湖北超市、门户只是调用方之一，不是本文的叙述主体。
+
+GIS Agent 对外有两套互不混用的鉴权。
+
+| 打到本站的是谁 | 本站入口 | 本站怎么验 |
+|---|---|---|
+| 使用 GIS Agent 的人（浏览器） | `/gis/login`、`/api/auth/*` | 本站账号、会话 Cookie、或湖北超市进站 |
+| 已接入的智能体超市服务端 | `POST /api/marketplace/users/provision` | 开通鉴权：NONE / 自定义头 / HMAC。**不看**登录 Cookie |
+
+GIS Agent 不负责收款、扣款、建订阅。超市若把开通模式设为「供方接口开通」，会 POST 本站填好的地址；设为「跳转供方」则本站收不到开通通知。本站也不去回调超市。
+
+本站认为开通处理成功时，必须同时给出：HTTP 2xx，以及 JSON `{"code":"0","message":"OK"}`。
+
+## 本站路径
+
+| 路径 | 方法 | 本站鉴权 | 本站行为 |
+|---|---|---|---|
+| `/api/auth/login` | POST | 本站账号密码 | 写 `gisagent_session` |
+| `/api/auth/register` | POST | 邀请码 / 手机号策略 | 本站开户 |
+| `/api/auth/sso/:provider/start` | GET | 无会话 | 跳到已配置的外部登录 |
+| `/api/auth/sso/:provider/callback` | GET | scene Cookie | 授权码换身份、写会话或进绑定页 |
+| `/api/auth/sso/:provider/consume` | POST | 一次性 `baseCode` | 湖北超市外链进站 |
+| `/api/auth/sso/:provider/bind` | POST | scene Cookie + 本站账号 | 把外部身份绑到已有用户 |
+| `/api/marketplace/users/provision` | POST | 开通 HMAC / 请求头 / NONE | 记权益、续费、回收；不走登录 Cookie |
+| 其它 `/api/*` | * | 会话 Cookie | 未登录 401 |
+
+浏览器匿名 POST 开通地址应当失败。不要把 `/api/marketplace/users/provision` 配成谁都能打。
+
+## 下一页
+
+- 本站如何校验开通请求：[供方开通鉴权](/docs/auth/marketplace-auth)
+- 本站开通回执怎么分类：[开通返回码](/docs/auth/marketplace-receipts)
+- 本站如何按 `type` 办事：[六个事件](/docs/auth/marketplace-events)
+- 本站新购卡片四态：[新购四种结果](/docs/auth/marketplace-outcomes)
+- 新购后进本站工作台：[本站登录后工作台](/docs/auth/gisagent-session)
+- 本站如何让购买人登进同一账号：[湖北超市进站](/docs/auth/hubeiaihub)
+
+
+## OpenAPI / Swagger
+
+本站契约原文：
+
+- 运行中的 GIS Agent：`GET /api/openapi.json`，浏览器 UI：`GET /api/docs`
+- 源文件：`gisagent/openapi/auth.json`（与文档站 `doc/openapi/auth.json` 必须一致）
+
+单测 `tests/openapi-auth-contract.test.mjs` 检查：路由能对上、声明的用例存在、文档页提到对应 path。改接口时同时改 spec、测试和这组文档。
