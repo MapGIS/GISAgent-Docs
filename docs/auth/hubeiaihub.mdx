@@ -14,7 +14,8 @@ title: 湖北超市进站
 |---|---|---|---|
 | `/gis/login?sso=hubeiaihub&baseCode=` | GET | 浏览器（市场「打开 GIS Agent」） | 清掉地址栏里的码，改 POST consume |
 | `/api/auth/sso/hubeiaihub/consume` | POST | 本站前端 | 用一次性 `baseCode` 向已配置 origin 换用户，读 `openId` |
-| `/api/auth/sso/hubeiaihub/start` | GET | 本站登录页按钮 | 把浏览器送到门户授权页 |
+| `/api/auth/sso/hubeiaihub/enter` | GET | 本站内部跳板 | 清掉旧会话后再去门户授权。超市 accessUrl 不要填这一条 |
+| `/api/auth/sso/hubeiaihub/start` | GET | 本站登录页按钮 | 把浏览器送到门户授权页（不主动清旧会话） |
 | `/api/auth/sso/hubeiaihub/callback` | GET | 门户回跳 | 验 `state` 与 scene Cookie，写会话或进绑定页 |
 | `/api/auth/sso/hubeiaihub/status` | GET | 本站前端 | 查当前进站 scene |
 | `/api/auth/sso/hubeiaihub/bind` | POST | 本站前端 | 把 `openId` 绑到已有本站账号，再认领 pending 权益 |
@@ -23,7 +24,17 @@ title: 湖北超市进站
 
 ## 市场外链
 
-超市已登录用户点卡片后，浏览器打开：
+超市「前往使用」的 accessUrl 就填产品首页：
+
+```text
+https://gisagent.mapgis.com/gis/
+```
+
+不要填 `/api/auth/sso/hubeiaihub/enter?...`。那是本站内部跳板，不是给人看的地址。
+
+人从超市点过来时，浏览器会带湖北超市的 Referer。本站认出后，自己清掉旧会话（避免还是 admin），再去门户授权。有一次性码时仍用下面这条。
+
+若门户发一次性码，浏览器打开：
 
 ```text
 {本站}/gis/login?sso=hubeiaihub&baseCode={一次性码}&redirect=/gis/
