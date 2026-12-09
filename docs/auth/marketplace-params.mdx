@@ -1,0 +1,115 @@
+---
+title: 参数与事件
+---
+
+对应《智能体供方开通接口文档_V1.0》第 4 节。请求体固定两层：外层是公共参数（路由、去重、对账），业务全在 `data`。入口：`POST /api/marketplace/users/provision`。
+
+Playwright：`tests/e2e/01-参数与事件.test.ts`。
+
+```bash
+cd tests
+npx playwright test --project=marketplace-local e2e/01-参数与事件.test.ts
+```
+
+## 4.1 公共参数（六个事件都带）
+
+| 字段 | 必填 | 本站怎么用 |
+|---|---|---|
+| `version` | 是 | 当前 `1.0`。主版本不是 `1` → 400 `UNSUPPORTED_VERSION`（MC41A） |
+| `type` | 是 | 六个事件之一。未知 → 400 `UNSUPPORTED_TYPE`，不必解析 `data`（MC41D） |
+| `taskNo` | 是 | 幂等键，重试不换号。见 [幂等](/docs/auth/marketplace-idempotency) |
+| `orderNo` | 是 | 人工排查。`system.verify` 必须是空串 `""`，不是 null（MC41B） |
+| `dryRun` | 否 | 连通性测试恒为 true。字段为 true 时不得写权益（MC41C） |
+
+## 4.2 请求参数（data）
+
+五个订单事件共用同一组字段。`system.verify` 的 `data` 必须是 `{}`。
+
+| 字段 | 必填 | 本站怎么用 |
+|---|---|---|
+| `entitlementNo` | 是 | 权益记账键 |
+| `buyerUserId` | 是 | 唯一关联键，当字符串，不按数字解析 |
+| `buyerName` / `buyerMobile` / `buyerEnterpriseName` | 否 | 建单快照。可为 null，不得拒单，不写日志（MC42E / MC77） |
+| `buyerRealNameVerified` | 否 | true / false / null。不得当作拒绝开通依据（MC42C） |
+| `planName` | 否 | 名称快照，不得用于业务判断 |
+| `effectiveAt` | 是 | 北京时间 `yyyy-MM-dd HH:mm:ss` |
+| `expireAt` | 否 | 同上。`null` 表示永久（MC42B） |
+
+缺 `entitlementNo` 或 `buyerUserId` → HTTP 200 且 `MISSING_FIELD`（MC42A）。
+
+### 三点口径
+
+1. **可选字段的 null 和空串不是一回事，但都不能拒单。** `是否必填 = 否` 表示该字段可为 `null`。`null` 表示平台当前没这个值。空串是另一种空，本站不得因为空而拒绝本单。`expireAt: null` 表示永久；`expireAt: ""` 本站按无到期处理，也不拒单（MC42B / MC42F）。
+2. **公共参数 + 请求参数是封闭清单。** 身份证号、邮箱、银行卡号平台不持有，也永不出现。清单外字段忽略，不得据此拒单。本站只把**字段名**记进开通日志（`ignoredKeys=`），不记字段值，避免和购买人信息不落日志打架（MC42D / MC42G）。
+3. **平台不保证消息顺序。** 同一用户多条消息可能乱序到达。本站按 `effectiveAt` 和已记账的 `lastEventAt` 比先后：更早的后到消息回 `code=0`，但不得改掉已经生效的状态。先回收再迟到更早的新购，不得复活（MC44A）。先新购再迟到更早的回收，不得停用（MC44B）。先申请不续费再迟到更早的撤销不续费，仍保持预告（MC44C）。
+
+### 购买人信息怎么判断
+
+平台把姓名、手机、企业名、实名标记当**建单时点的快照**发给本站。用户后来在门户改了手机或企业名，供应方收到的仍应是下单时那一版。这是门户的承诺；本站不回源查「现在的用户资料」。
+
+本站能验收的只有两件事：
+
+1. **不落个人日志。** 报文原文（尤其 `buyerMobile` / `buyerEnterpriseName`）不得进应用日志、监控埋点或错误堆栈。留证只留 `taskNo`、`type`、`buyerUserId`。查询接口也不回姓名手机企业名。见 **MC77**。
+2. **快照不参与业务判断。** 同一 `buyerUserId` 第二次事件即使姓名手机企业名全变了，也不得因此拒单。对账和客诉仍以下单快照为准，本站不拿后来改过的本站用户资料去对报文。见 **MC42E**。
+
+## Playwright 案例 MC42D
+
+顶层多带 `extraTop`，`data` 里多带 `unknownField`。仍回 `{"code":"0","message":"OK"}`。本地日志出现 `ignoredKeys=` 和字段名，不得出现字段值。
+
+![MC42D 清单外只记字段名](/docs/auth-assets/mc42d/01-ignored-keys.png)
+
+## Playwright 案例 MC42E
+
+先 `order.provision`，购买人是「下单张三 / 13800001111 / 下单科技有限公司」。再 `order.cancel_scheduled`，同一 `buyerUserId`，购买人改成「后来李四 / 13900002222 / 后来变更公司」。两次都回 `{"code":"0","message":"OK"}`。查询权益里也看不到这两套姓名手机。
+
+## Playwright 案例 MC42F
+
+可选字段全部传空串，包括 `expireAt: ""`。必须成功。查询权益 `expireAt` 为 null。
+
+![MC42F 空串不得拒单](/docs/auth-assets/mc42f/01-empty-string.png)
+
+## Playwright 案例 MC42G
+
+`data` 里多带 `idCard` / `email` / `bankAccount`。必须成功。本地日志记下这些字段名，不得出现证件号、邮箱、卡号本身。
+
+![MC42G 封闭清单](/docs/auth-assets/mc42g/01-closed-list.png)
+
+## Playwright 案例 MC44A
+
+乱序：回收已经生效，一笔更早的新购后到，不能把账号救活。四步 POST 都回 `code=0`，第 4 步查权益必须还是 `revoked`。
+
+**第 1 步：正常新购。** `order.provision`，`effectiveAt = 2026-10-23 15:04:11`。先把权益挂上，后面才谈得上回收。
+
+![MC44A 第 1 步 正常新购](/docs/auth-assets/mc44a/01-provision.png)
+
+**第 2 步：到期回收。** `order.revoke`，`effectiveAt = 2026-11-01 00:00:00`，比新购晚。权益改成 `revoked`，`lastEventAt` 记成 11 月 1 日。
+
+![MC44A 第 2 步 到期回收](/docs/auth-assets/mc44a/02-revoke.png)
+
+**第 3 步：迟到的旧新购。** 再发 `order.provision`，时间仍是 10 月 23 日，`taskNo` 换新的（不是幂等重试）。回执仍是 0，但 11 月 1 日已经回收，不得改回 pending。
+
+![MC44A 第 3 步 迟到旧新购](/docs/auth-assets/mc44a/03-late-provision.png)
+
+**第 4 步：查询。** `GET /api/marketplace/entitlements`。必须还是 `status: "revoked"`。
+
+![MC44A 第 4 步 查询仍已回收](/docs/auth-assets/mc44a/04-inspect.png)
+
+## Playwright 案例 MC44B
+
+和 MC44A 相反：较晚的新购先到，更早的回收后到，不得停用。
+
+![MC44B 新购先到](/docs/auth-assets/mc44b/01-provision.png)
+
+![MC44B 更早回收后到不得停用](/docs/auth-assets/mc44b/02-stale-revoke.png)
+
+## Playwright 案例 MC44C
+
+先登记「到期不续费」，再来一笔更早的「撤销不续费」。预告必须还在，`cancelScheduled` 仍为 true。
+
+![MC44C 申请不续费已登记](/docs/auth-assets/mc44c/01-cancel-scheduled.png)
+
+![MC44C 更早撤销后到预告仍在](/docs/auth-assets/mc44c/02-stale-reverted.png)
+
+## 4.3 六个事件
+
+成功回执同形：`{"code":"0","message":"OK"}`。续费无账号时是 200 `ACCOUNT_NOT_FOUND`，也算认出来了（MC43A）。`system.verify` 不落权益（MC43B）。分派细节见 [六个事件](/docs/auth/marketplace-events)。

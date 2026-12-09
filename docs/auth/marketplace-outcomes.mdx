@@ -4,7 +4,7 @@ title: 新购四种结果
 
 本章是 **供方开通的实际场景**：同一张订购卡片，按本站回执换成四种样子。返回码本身的定义见 [开通返回码](/docs/auth/marketplace-receipts)；这里只放 Playwright 截到的卡片。
 
-入口仍是 `POST /api/marketplace/users/provision`。卡片页是 `tests/e2e/fixtures/hubei-mkt-card.html`，用例在 `tests/e2e/订购卡片.test.ts`（MC2A–MC2D）。开通成功之后进本站工作台，见同一条串 **MC2A MC2E MC2F**（[本站登录后工作台](/docs/auth/gisagent-session)），不要当成三条互不相关的测试。
+入口仍是 `POST /api/marketplace/users/provision`。卡片页是 `tests/e2e/fixtures/hubei-mkt-card.html`，用例在 `tests/e2e/03-订购卡片.test.ts`（MC2A–MC2D）。开通成功之后进本站工作台，见同一条串 **MC2A MC2E MC2F**（[本站登录后工作台](/docs/auth/gisagent-session)），不要当成三条互不相关的测试。
 
 | 案例 | 本站回执 | 卡片 |
 |---|---|---|

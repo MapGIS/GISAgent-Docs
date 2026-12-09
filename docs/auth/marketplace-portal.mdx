@@ -2,11 +2,12 @@
 title: 门户开通模拟
 ---
 
-对应 Playwright `tests/e2e/门户开通模拟.test.ts`，和订购卡片、开通到工作台同级。假装门户服务端对运行中的 GIS Agent 发 HMAC POST。入口：`POST /api/marketplace/users/provision`。
+对应 Playwright `tests/e2e/04-门户开通模拟.test.ts`，和订购卡片、开通到工作台同级。假装门户服务端对运行中的 GIS Agent 发 HMAC POST。入口：`POST /api/marketplace/users/provision`。
 
 ```bash
 cd tests
-npx playwright test --project=marketplace-local e2e/门户开通模拟.test.ts
+npx playwright test --project=marketplace-local e2e/04-门户开通模拟.test.ts
+# 阿里云：--project=marketplace-aliyun 或 E2E_TARGET=aliyun
 ```
 
 | 用例 | 模拟 | 本站断言 |

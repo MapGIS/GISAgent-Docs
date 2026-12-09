@@ -38,13 +38,38 @@ GISAGENT_MARKETPLACE_PLAN_ID=pro
 - `X-Request-Id`
 - `X-Signature`
 
-本站用**原始请求体字节**算 SHA-256 得到 `bodyDigest`，再验：
+本站用**原始请求体字节**算 SHA-256 得到 `bodyDigest`，再拼成待签字符串：
 
 ```text
 KHALA-HMAC-SHA256-V1|POST|{signPath}|{appKey}|{timestamp}|{nonce}|{requestId}|{bodyDigest}
 ```
 
 `signPath` 默认是实际 pathname；网关改写了路径时，在本站显式配置 `GISAGENT_MARKETPLACE_SIGN_PATH`。密钥 32 字节（64 hex），签名为 HMAC-SHA256 的 base64url。
+
+### 3.3 方案标识不是方式名
+
+待签字符串**第一段**叫方案标识。默认是 `KHALA-HMAC-SHA256-V1`。
+
+它**不是**鉴权方式名 `HMAC_SHA256`。
+
+- 开通配置里选 HMAC-SHA256，指的是用哪一种鉴权。
+- 算签名时，第一段仍要写 `KHALA-HMAC-SHA256-V1`。
+- 如果按方式名把第一段改成 `HMAC_SHA256`，本站按默认标识重算，对不上，每次都 401。
+- 只有对方验签实现用了别的名字，才在本站配 `GISAGENT_MARKETPLACE_SIGN_SCHEME` 填同一串。两边必须逐字一致：大小写、短横线、有没有空格都不能差。
+
+## Playwright 案例 MC83
+
+用 `HMAC_SHA256` 当待签第一段，本站回 HTTP 401 `UNAUTHORIZED`。改回 `KHALA-HMAC-SHA256-V1`，同一笔 `system.verify` 回 `{"code":"0","message":"OK"}`。
+
+![MC83 用方式名当首段失败](/docs/auth-assets/mc83/01-wrong-method-name.png)
+
+![MC83 默认方案标识通过](/docs/auth-assets/mc83/02-default-scheme.png)
+
+## Playwright 案例 MC83A
+
+把第一段改成 `KHALA-HMAC-SHA256-v1`（v 小写）或末尾多一个空格，同样 401。方案标识是普通字符串，不是算法名。
+
+![MC83A 差一个字母也失败](/docs/auth-assets/mc83a/01-lookalike.png)
 
 | 本站判定 | 本站返回 |
 |---|---|
@@ -59,3 +84,12 @@ KHALA-HMAC-SHA256-V1|POST|{signPath}|{appKey}|{timestamp}|{nonce}|{requestId}|{b
 ## 下一页
 
 验签通过之后本站回什么，见 [开通返回码](/docs/auth/marketplace-receipts)。第一种成功回执是 HTTP 200 且 `{"code":"0","message":"OK"}`。
+
+## 只读查询
+
+开通 POST 的回执只有 `code` / `message`。核对权益状态用同一套 HMAC，方法改为 GET、body 为空：
+
+- `GET /api/marketplace/entitlements?entitlementNo=` 或 `buyerUserId=`
+- `GET /api/marketplace/tasks?taskNo=`
+
+返回不含姓名、手机、企业名。匿名 GET 为 401。Playwright 用这两条接口代替 `docker exec` 查库。

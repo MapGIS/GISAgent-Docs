@@ -4,11 +4,11 @@ title: 对接确认清单
 
 对应《智能体供方开通接口文档_V1.0》**第 7.1 节**。入口仍是 `POST /api/marketplace/users/provision`。七项全部通过，才具备和门户联调上线的资格。这是 GIS Agent 侧的验收指标，不是演示脚本。
 
-文件：`tests/e2e/对接确认清单.test.ts`，与 card / portal / session 同级。跑：
+文件：`tests/e2e/07-对接确认清单.test.ts`，与 card / portal / session 同级。跑：
 
 ```bash
 cd tests
-npx playwright test --project=marketplace-local e2e/对接确认清单.test.ts
+npx playwright test --project=marketplace-local e2e/07-对接确认清单.test.ts
 ```
 
 | 原文 | Playwright | 本站必须满足 |
@@ -19,7 +19,7 @@ npx playwright test --project=marketplace-local e2e/对接确认清单.test.ts
 | 4. 成功 `{"code":"0","message":"OK"}`；永久失败靠 HTTP 状态码 | **MC74** | verify 精确回执；无签名 → 401（不是 200） |
 | 5. 单次超时内返回，响应不超过 64KB | **MC75** | 5 秒内回执；体大于 64KB → 413 |
 | 6. 校时 ±5 分钟，nonce 去重 | **MC76** | 超时戳 401；同一 nonce 第二次 401 |
-| 7. 日志不含报文原文和签名头 | **MC77** | 日志没有姓名、手机、企业名 |
+| 7. 日志不含报文原文和签名头 | **MC77** | 日志只留 taskNo / type / buyerUserId；查询接口也不回姓名手机企业名 |
 
 对方平台的 DNS/TLS/SSRF 不在本清单。门户书面确认 `buyerUserId === openId` 仍是上线阻塞，见 IDENTITY-CONTRACT。
 
@@ -49,4 +49,4 @@ npx playwright test --project=marketplace-local e2e/对接确认清单.test.ts
 
 ## Playwright 案例 MC77
 
-日志只留 `taskNo` / `type` / `buyerUserId`。不得出现 `buyerName`、`buyerMobile`、`buyerEnterpriseName`。
+发一笔带独一无二姓名、手机、企业名的新购。本地 docker 日志必须出现 `type`、`taskNo`、`buyerUserId`，不得出现这三串、不得出现签名值、不得出现 `"buyerMobile"` 原文。`GET /api/marketplace/entitlements` 和 `GET /api/marketplace/tasks` 同样没有购买人姓名手机企业名。

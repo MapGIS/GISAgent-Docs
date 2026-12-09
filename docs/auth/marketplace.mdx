@@ -4,20 +4,28 @@ title: 供方开通总览
 
 本页是湖北供方开通文档的入口。文档分组和 Playwright 顶级套件一一对应。
 
-本站接口：`POST /api/marketplace/users/provision`。Swagger：运行中 GIS Agent `GET /api/docs`。
+本站接口：`POST /api/marketplace/users/provision`。核对副作用：`GET /api/marketplace/entitlements`、`GET /api/marketplace/tasks`（同一套 HMAC）。Swagger：运行中 GIS Agent `GET /api/docs`。
 
 | 文档分组 | 页面 | Playwright |
 |---|---|---|
-| 供方开通 | [鉴权](/docs/auth/marketplace-auth)、[返回码](/docs/auth/marketplace-receipts)、[六个事件](/docs/auth/marketplace-events) | 协议说明，用例分散在下列套件 |
-| 订购卡片 | [新购四种结果](/docs/auth/marketplace-outcomes) | `tests/e2e/订购卡片.test.ts` |
-| 门户开通模拟 | [门户开通模拟](/docs/auth/marketplace-portal) | `tests/e2e/门户开通模拟.test.ts` |
-| 开通到工作台 | [本站登录后工作台](/docs/auth/gisagent-session) | `tests/e2e/开通到工作台.test.ts` |
-| 示例 | [请求与签名示例](/docs/auth/marketplace-examples) | HMAC 请求与签名自测 |
-| 对接确认清单 | [验收清单](/docs/auth/marketplace-checklist) | `tests/e2e/对接确认清单.test.ts` |
-| 常见问题 | [常见问题](/docs/auth/marketplace-faq) | 开通常见问题用例 |
+| 供方开通 | [鉴权](/docs/auth/marketplace-auth)、[返回码](/docs/auth/marketplace-receipts)、[参数与事件](/docs/auth/marketplace-params)、[六个事件](/docs/auth/marketplace-events)、[幂等](/docs/auth/marketplace-idempotency) | 协议说明；参数见 `tests/e2e/01-参数与事件.test.ts`；幂等见 `tests/e2e/02-幂等.test.ts` |
+| 订购卡片 | [新购四种结果](/docs/auth/marketplace-outcomes) | `tests/e2e/03-订购卡片.test.ts` |
+| 门户开通模拟 | [门户开通模拟](/docs/auth/marketplace-portal) | `tests/e2e/04-门户开通模拟.test.ts` |
+| 开通到工作台 | [本站登录后工作台](/docs/auth/gisagent-session) | `tests/e2e/05-开通到工作台.test.ts` |
+| 示例 | [请求与签名示例](/docs/auth/marketplace-examples) | `tests/e2e/06-示例.test.ts` |
+| 对接确认清单 | [验收清单](/docs/auth/marketplace-checklist) | `tests/e2e/07-对接确认清单.test.ts` |
+| 常见问题 | [常见问题](/docs/auth/marketplace-faq) | `tests/e2e/08-常见问题.test.ts` |
 | 用户进站 | [湖北超市进站](/docs/auth/hubeiaihub) | SSO 进站，不是开通 POST |
 
-跑开通套件：
+跑开通套件。目标可以切：
+
+| 方式 | 命令 |
+|---|---|
+| 本地 Docker | `npx playwright test --project=marketplace-local --ui --ui-host=127.0.0.1 --ui-port=9325` |
+| 阿里云公网 | `npx playwright test --project=marketplace-aliyun --ui --ui-host=127.0.0.1 --ui-port=9325` |
+| 环境变量 | `E2E_TARGET=aliyun` 或 `E2E_BASE_URL=https://gisagent.mapgis.com` |
+
+`marketplace-aliyun` 指向 `https://gisagent.mapgis.com`。HMAC 仍要本站 `GISAGENT_MARKETPLACE_APP_KEY` / `GISAGENT_MARKETPLACE_APP_SECRET`。依赖本地 `docker exec` 的用例在公网上会跳过。
 
 ```bash
 cd tests

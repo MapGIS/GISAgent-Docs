@@ -2,23 +2,23 @@
 title: 请求与签名示例
 ---
 
-对应《智能体供方开通接口文档_V1.0》第 6 节。本站路径是 `POST /api/marketplace/users/provision`，不是对方示例 `/api-uaa/external/hubei/users/provision`。Playwright：`tests/e2e/原文第6节.test.ts`，与订购卡片 / 门户开通模拟 / 开通到工作台 / 对接确认清单 / 原文第8节同级。
+对应《智能体供方开通接口文档_V1.0》第 6 节。本站路径是 `POST /api/marketplace/users/provision`，不是对方示例 `/api-uaa/external/hubei/users/provision`。Playwright：`tests/e2e/06-示例.test.ts`，与订购卡片 / 门户开通模拟 / 开通到工作台 / 对接确认清单 / 常见问题同级。
 
 ```bash
 cd tests
-npx playwright test --project=marketplace-local e2e/原文第6节.test.ts
+npx playwright test --project=marketplace-local e2e/06-示例.test.ts
 ```
 
 ## Playwright 案例 MC61
 
-**6.1 请求与返回示例。** HMAC-SHA256 新购。头里的 AppKey 必须是本站 `GISAGENT_MARKETPLACE_APP_KEY`（本地实验室是 `local-hubei-lab`），不是应用名称，也不能照抄原文的 `hubei-agent-mkt`。`X-Timestamp` / `X-Nonce` / `X-Request-Id` / `X-Signature` 每次现算。
+**6.1 请求与返回示例。** HMAC-SHA256 新购。头里的 AppKey 必须是本站 `GISAGENT_MARKETPLACE_APP_KEY`（统一为 `mapgis-gisagent`），不是应用名称。`X-Timestamp` / `X-Nonce` / `X-Request-Id` / `X-Signature` 每次现算。
 
 请求体与第 4 节新购相同（测试里 `taskNo` 会换成新编号，避免撞幂等）：
 
 ```http
 POST /api/marketplace/users/provision
 Content-Type: application/json; charset=utf-8
-X-AppKey: local-hubei-lab
+X-AppKey: mapgis-gisagent
 X-Timestamp: {13位毫秒}
 X-Nonce: {一次性}
 X-Request-Id: {一次性}

@@ -2,7 +2,7 @@
 title: 常见问题
 ---
 
-对应《智能体供方开通接口文档_V1.0》第 8 节常见问题。下面每条都是 **GIS Agent 本站**怎么处理，并在 `tests/e2e/原文第8节.test.ts` 有独立 `test("MC8x ...")`，与 card / portal / session 同级。TLS / SSRF 是对方平台侧，本站测不了。
+对应《智能体供方开通接口文档_V1.0》第 8 节常见问题。下面每条都是 **GIS Agent 本站**怎么处理，并在 `tests/e2e/08-常见问题.test.ts` 有独立 `test("MC8x ...")`，与 card / portal / session 同级。TLS / SSRF 是对方平台侧，本站测不了。
 
 ## Playwright 案例 MC81
 
@@ -14,7 +14,7 @@ title: 常见问题
 
 ## Playwright 案例 MC83
 
-**8.3 签名方案标识。** 待签字符串第一段默认 `KHALA-HMAC-SHA256-V1`，和方式名 `HMAC_SHA256` 不是一回事。用错标识验签失败，本站回 401 `UNAUTHORIZED`。
+**8.3 签名方案标识。** 待签字符串第一段默认 `KHALA-HMAC-SHA256-V1`，和方式名 `HMAC_SHA256` 不是一回事。用错标识验签失败，本站回 401 `UNAUTHORIZED`。图文见 [供方开通鉴权](/docs/auth/marketplace-auth)。
 
 ## Playwright 案例 MC84
 
@@ -34,7 +34,7 @@ title: 常见问题
 
 ## Playwright 案例 MC88
 
-**8.8 清单外字段能否拒单。** 不能。同一主版本新增可选字段应忽略，照常成功。本站对未知顶层字段和 `data.unknownField` 仍回 `code=0`。
+**8.8 清单外字段能否拒单。** 不能。同一主版本新增可选字段应忽略，照常成功。本站对未知顶层字段和 `data.unknownField` 仍回 `code=0`，日志只记字段名。身份证、邮箱、银行卡按清单外同样处理（MC42G）。
 
 ## Playwright 案例 MC89
 

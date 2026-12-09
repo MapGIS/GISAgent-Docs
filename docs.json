@@ -287,6 +287,8 @@
             "openapi": "openapi/auth.json",
             "pages": [
               "POST /api/marketplace/users/provision",
+              "GET /api/marketplace/entitlements",
+              "GET /api/marketplace/tasks",
               "GET /api/auth/sso/providers",
               "GET /api/auth/sso/{provider}/start",
               "GET /api/auth/sso/{provider}/callback",
@@ -316,7 +318,9 @@
             "pages": [
               "docs/auth/marketplace-auth",
               "docs/auth/marketplace-receipts",
-              "docs/auth/marketplace-events"
+              "docs/auth/marketplace-params",
+              "docs/auth/marketplace-events",
+              "docs/auth/marketplace-idempotency"
             ]
           },
           {
