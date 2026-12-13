@@ -5,7 +5,7 @@ description: "全球开源情报（OSINT）指挥仪表盘：MapLibre 三维地�
 ---
 
 <Warning>
-**🟡 部分可用**　断网容器：部分离线
+**🟡 部分可用**　断网容器：部分离线；浏览器断网：B 主体缺失
 </Warning>
 
 **osint-command-dashboard · 全球开源情报指挥仪表盘**：全球开源情报（OSINT）指挥仪表盘：MapLibre 三维地球叠加云图、降水雷达、航班、卫星、地震、灾害、冲突事件、海底光缆等公开数据图层，含态势指数与情报流
@@ -15,12 +15,21 @@ description: "全球开源情报（OSINT）指挥仪表盘：MapLibre 三维地�
 | 来源 | 结果 | 说明 |
 | :--- | :--- | :--- |
 | 断网容器跑 SKILL.md（12-06） | 部分离线 | 12-06 修复部署后复测：10/10 数据源离线（GDACS、GDELT、SWPC、风场、核设施录制应答），67 s；夜光、雷达、地形等图层仍是公网瓦片；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：tiles.openfreemap.org(1)、services.swpc.noaa.gov(1)、api.rainviewer.com(1) |
-| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
-| 静态扫描（11-25） | L2/L4 | 底图 天地图+GIBS+RainViewer；在线数据 OpenSky/USGS/EONET/CelesTrak/GDELT/海缆；预抓 snapshot；打包机 核电/WRI 可共用；实时层快照 |
-| 离线数据目录 | 27 个文件 | 类型 bundled，fetched_at 2026-11-26T11:36:40+08:00 |
+| 浏览器断网 Playwright（12-13 r5） | B 主体缺失 | 网关 gaode_vec 底图；仍请求 矢量底图瓦片（tiles.openfreemap.org）, 空间天气产品图（services.swpc.noaa.gov）, 雷达索引（api.rainviewer.com）。用例通过，1.6 min，预览 osint-nuclear.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图+GIBS+RainViewer（2026-12-13 起底图改走内网网关 `gaode_vec`）；在线数据 OpenSky/USGS/EONET/CelesTrak/GDELT/海缆；预抓 snapshot；打包机 核电/WRI 可共用；实时层快照 |
+| 离线数据目录 | 1 个文件 | 类型 bundled，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+| 主机 | 用途 | 请求数 | 资源类型 |
+| :--- | :--- | ---: | :--- |
+| tiles.openfreemap.org | 在线矢量底图瓦片 | 1 | fetch 1 |
+| services.swpc.noaa.gov | NOAA SWPC 空间天气产品图 | 1 | fetch 1 |
+| api.rainviewer.com | RainViewer 雷达索引 | 1 | fetch 1 |
 
 ## 待补
 
 - 主体图层是公网瓦片（P3）
+- 浏览器实测：网关 gaode_vec 底图；仍请求 矢量底图瓦片（tiles.openfreemap.org）, 空间天气产品图（services.swpc.noaa.gov）, 雷达索引（api.rainviewer.com）
 
 [返回技能离线总览](/docs/skills)

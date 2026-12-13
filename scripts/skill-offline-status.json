@@ -2,7 +2,7 @@
   "generated_at": "2026-12-06T15:17:02.592Z",
   "sources": {
     "review": "175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测）",
-    "pw": "175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）；修复后单独复测的技能以复测为准（2026-12-06 晚，Open-Meteo 与样式检查修复部署后）",
+    "pw": "2026-12-13 r5 浏览器断网 Playwright（E2E_OFFLINE=1，32 个出图技能全量 + stac/海缆复测；gisagent openspec/changes/unittest/OFFLINE-32-PLAYWRIGHT-20261213-r5.md）。底图已改走 postgis-gateway gaode_vec。",
     "matrix": "静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」）",
     "data": "离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致）"
   },
@@ -197,7 +197,29 @@
         "reason": "主体图层是公网瓦片（P3）",
         "err": "页面加载时请求公网：gis.sinica.edu.tw(40)、timespace-china.fudan.edu.cn(2)"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5",
+        "cat": "B",
+        "desc": "网关 gaode_vec 底图；仍请求 历史地图瓦片（timespace-china.fudan.edu.cn）, 历史地图瓦片（gis.sinica.edu.tw）",
+        "ok": true,
+        "sec": 60,
+        "tries": 1,
+        "preview": "中国历史地图.html",
+        "blocked": {
+          "timespace-china.fudan.edu.cn": {
+            "n": 11,
+            "types": {
+              "fetch": 11
+            }
+          },
+          "gis.sinica.edu.tw": {
+            "n": 9,
+            "types": {
+              "fetch": 9
+            }
+          }
+        }
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -297,65 +319,18 @@
         "err": ""
       },
       "pw": {
-        "cat": "A",
-        "desc": "路线、途经点、海拔剖面完整，黑底无地形",
+        "run": "12-13 r5",
+        "cat": "B",
+        "desc": "网关 gaode_vec 底图；仍请求 高程瓦片（s3.amazonaws.com）",
         "ok": true,
-        "sec": 45,
+        "sec": 180,
         "tries": 1,
-        "preview": "huangshan.html",
+        "preview": "hiking.html",
         "blocked": {
           "s3.amazonaws.com": {
-            "n": 77,
+            "n": 59,
             "types": {
-              "fetch": 77
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
+              "fetch": 59
             }
           }
         }
@@ -371,7 +346,7 @@
       },
       "data": {
         "kind": "prefetch_dataset",
-        "files": 11,
+        "files": 5,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
       "rollup": "partial"
@@ -405,7 +380,16 @@
         "reason": "",
         "err": ""
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
+        "ok": true,
+        "sec": 78,
+        "tries": 1,
+        "preview": "energy.html",
+        "blocked": {}
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -620,41 +604,18 @@
         "err": "页面加载时请求公网：tilecache.rainviewer.com(40)"
       },
       "pw": {
+        "run": "12-13 r5",
         "cat": "B",
-        "desc": "黑底无雷达回波，只有时间轴和色阶（RainViewer 被拦）",
+        "desc": "网关 gaode_vec 底图；仍请求 雷达图块（tilecache.rainviewer.com）",
         "ok": true,
-        "sec": 44,
+        "sec": 96,
         "tries": 1,
         "preview": "nowcast.html",
         "blocked": {
           "tilecache.rainviewer.com": {
-            "n": 12,
+            "n": 16,
             "types": {
-              "fetch": 12
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
+              "fetch": 16
             }
           }
         }
@@ -738,56 +699,14 @@
         "err": ""
       },
       "pw": {
-        "cat": "B",
-        "desc": "列表 5349 条正常，可见地图区域看不到保护区面（可能被面板挡住或缩放太小，待核）",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 102,
+        "sec": 50,
         "tries": 1,
         "preview": "protected-area.html",
-        "blocked": {
-          "t7.tianditu.gov.cn": {
-            "n": 16,
-            "types": {
-              "fetch": 16
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -800,10 +719,10 @@
       },
       "data": {
         "kind": "prefetch_dataset",
-        "files": 9,
+        "files": 10,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "route-navigation",
@@ -968,7 +887,23 @@
         "reason": "",
         "err": "页面加载时请求公网：services.swpc.noaa.gov(10)"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5",
+        "cat": "B",
+        "desc": "网关 gaode_vec 底图；仍请求 空间天气产品图（services.swpc.noaa.gov）",
+        "ok": true,
+        "sec": 72,
+        "tries": 1,
+        "preview": "spaceweather.html",
+        "blocked": {
+          "services.swpc.noaa.gov": {
+            "n": 10,
+            "types": {
+              "fetch": 10
+            }
+          }
+        }
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -983,7 +918,7 @@
         "files": 10,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "ok"
+      "rollup": "partial"
     },
     {
       "id": "stac-browser-map",
@@ -998,50 +933,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "B",
-        "desc": "0 Item，黑底，没有影像范围框（STAC 检索是在线 POST）",
+        "run": "12-13 r5 + 复测",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求（12-13 复测通过）",
         "ok": true,
-        "sec": 71,
-        "tries": 1,
+        "sec": 66,
+        "tries": 2,
         "preview": "stac.html",
-        "blocked": {
-          "t0.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -1057,7 +956,7 @@
         "files": 1,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "fail"
+      "rollup": "ok"
     },
     {
       "id": "statistical-thematic-map",
@@ -1072,39 +971,14 @@
         "err": ""
       },
       "pw": {
-        "cat": "A",
-        "desc": "区县分级填色、3D 柱、柱状图完整",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 109,
+        "sec": 60,
         "tries": 1,
-        "preview": "wuhan-gdp-thematic.html",
-        "blocked": {
-          "t1.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 9,
-            "types": {
-              "image": 1,
-              "fetch": 8
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          }
-        }
+        "preview": "wuhan-gdp.html",
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -1117,7 +991,7 @@
       },
       "data": {
         "kind": "bundled",
-        "files": 763,
+        "files": 2,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
       "rollup": "ok"
@@ -1214,10 +1088,11 @@
         "err": ""
       },
       "pw": {
+        "run": "12-13 r5",
         "cat": "D",
-        "desc": "杭州景点米纸风格图完整，区界和景点都在",
+        "desc": "静态页（无瓦片）；页面加载无公网请求",
         "ok": true,
-        "sec": 43,
+        "sec": 66,
         "tries": 1,
         "preview": "hangzhou-tourist-attractions.html",
         "blocked": {}
@@ -1251,62 +1126,14 @@
         "err": ""
       },
       "pw": {
-        "cat": "A",
-        "desc": "台风路径点、风圈、台风列表完整，蓝底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 25,
+        "sec": 198,
         "tries": 1,
         "preview": "typhoon.html",
-        "blocked": {
-          "t5.tianditu.gov.cn": {
-            "n": 24,
-            "types": {
-              "xhr": 24
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 22,
-            "types": {
-              "xhr": 22
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 22,
-            "types": {
-              "xhr": 22
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 20,
-            "types": {
-              "xhr": 20
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 20,
-            "types": {
-              "xhr": 20
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 18,
-            "types": {
-              "xhr": 18
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 18,
-            "types": {
-              "xhr": 18
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 16,
-            "types": {
-              "xhr": 16
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -1319,7 +1146,7 @@
       },
       "data": {
         "kind": "snapshot",
-        "files": 96,
+        "files": 14,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
       "rollup": "ok"
@@ -1370,12 +1197,13 @@
         "err": ""
       },
       "pw": {
-        "cat": "C",
-        "desc": "福田 CBD 无离线建筑数据，agent 说明后停止，问是否换区域",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 61,
+        "sec": 84,
         "tries": 1,
-        "preview": null,
+        "preview": "buildings.html",
         "blocked": {}
       },
       "matrix": {
@@ -1392,7 +1220,7 @@
         "files": 4,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "china-metro-map",
@@ -1407,39 +1235,14 @@
         "err": ""
       },
       "pw": {
-        "cat": "A",
-        "desc": "13 条地铁线和站名完整，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 46,
+        "sec": 78,
         "tries": 1,
         "preview": "wuhan-metro.html",
-        "blocked": {
-          "t0.tianditu.gov.cn": {
-            "n": 35,
-            "types": {
-              "image": 1,
-              "fetch": 34
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 34,
-            "types": {
-              "fetch": 34
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 30,
-            "types": {
-              "fetch": 30
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 30,
-            "types": {
-              "fetch": 30
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -1452,7 +1255,7 @@
       },
       "data": {
         "kind": "prefetch_dataset",
-        "files": 123,
+        "files": 84,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
       "rollup": "ok"
@@ -1494,7 +1297,16 @@
         "reason": "主体图层是公网瓦片（P3）",
         "err": "页面加载时请求公网：s3.amazonaws.com(11)"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
+        "ok": true,
+        "sec": 114,
+        "tries": 1,
+        "preview": "cobalt-investment-report.html",
+        "blocked": {}
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -1509,7 +1321,7 @@
         "files": 4,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "osint-command-dashboard",
@@ -1523,7 +1335,35 @@
         "reason": "主体图层是公网瓦片（P3）",
         "err": "页面加载时请求公网：tiles.openfreemap.org(1)、services.swpc.noaa.gov(1)、api.rainviewer.com(1)"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5",
+        "cat": "B",
+        "desc": "网关 gaode_vec 底图；仍请求 矢量底图瓦片（tiles.openfreemap.org）, 空间天气产品图（services.swpc.noaa.gov）, 雷达索引（api.rainviewer.com）",
+        "ok": true,
+        "sec": 96,
+        "tries": 1,
+        "preview": "osint-nuclear.html",
+        "blocked": {
+          "tiles.openfreemap.org": {
+            "n": 1,
+            "types": {
+              "fetch": 1
+            }
+          },
+          "services.swpc.noaa.gov": {
+            "n": 1,
+            "types": {
+              "fetch": 1
+            }
+          },
+          "api.rainviewer.com": {
+            "n": 1,
+            "types": {
+              "fetch": 1
+            }
+          }
+        }
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -1535,7 +1375,7 @@
       },
       "data": {
         "kind": "bundled",
-        "files": 27,
+        "files": 1,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
       "rollup": "partial"
@@ -1553,56 +1393,14 @@
         "err": ""
       },
       "pw": {
-        "cat": "A",
-        "desc": "武汉 POI 热力和类别筛选完整，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 53,
+        "sec": 132,
         "tries": 1,
         "preview": "wuhan-poi.html",
-        "blocked": {
-          "t2.tianditu.gov.cn": {
-            "n": 11,
-            "types": {
-              "fetch": 11
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -1618,7 +1416,7 @@
         "files": 9,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "satellite-tracker-map",
@@ -1632,7 +1430,16 @@
         "reason": "",
         "err": "页面加载时不请求公网（底图除外）"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
+        "ok": true,
+        "sec": 132,
+        "tries": 1,
+        "preview": "satellite.html",
+        "blocked": {}
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -1662,68 +1469,14 @@
         "err": "页面加载时请求公网：router.project-osrm.org(1)"
       },
       "pw": {
-        "cat": "A",
-        "desc": "区县按车程分色填充带标注，榜单完整（页面内实时算路 OSRM 被拦）",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 48,
+        "sec": 138,
         "tries": 1,
         "preview": "wuhan-drive-escape.html",
-        "blocked": {
-          "t6.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "fetch": 14
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "router.project-osrm.org": {
-            "n": 11,
-            "types": {
-              "fetch": 11
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -1739,7 +1492,7 @@
         "files": 2,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "sld-utility-pipeline",
@@ -1786,7 +1539,16 @@
         "reason": "",
         "err": ""
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5 + 复测",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求（12-13 复测通过）",
+        "ok": true,
+        "sec": 246,
+        "tries": 2,
+        "preview": "cable.html",
+        "blocked": {}
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -1890,62 +1652,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "3 个物种彩色观测点和列表都在，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 60,
+        "sec": 96,
         "tries": 1,
-        "preview": "species.html",
-        "blocked": {
-          "t0.tianditu.gov.cn": {
-            "n": 9,
-            "types": {
-              "fetch": 9
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          }
-        }
+        "preview": "biodiversity.html",
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -1976,50 +1690,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "机场气泡、IATA 标注、吞吐量榜单完整，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 50,
+        "sec": 44,
         "tries": 1,
         "preview": "airport.html",
-        "blocked": {
-          "t1.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -2050,56 +1728,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "珊瑚礁面按健康度着色，列表完整，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 42,
+        "sec": 66,
         "tries": 1,
         "preview": "coral-reefs.html",
-        "blocked": {
-          "t2.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2",
@@ -2130,62 +1766,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "震中圆点和地震列表完整，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 57,
+        "sec": 66,
         "tries": 1,
         "preview": "earthquake.html",
-        "blocked": {
-          "t1.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 7,
-            "types": {
-              "fetch": 7
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -2216,62 +1804,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "44 条事件列表在，可见范围只有边缘一个点，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 45,
+        "sec": 306,
         "tries": 1,
         "preview": "eonet.html",
-        "blocked": {
-          "t7.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -2302,62 +1842,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "19 个渔区按渔获量着色，榜单完整",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 43,
+        "sec": 47,
         "tries": 1,
         "preview": "fishing-zones.html",
-        "blocked": {
-          "t1.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "fetch": 14
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2",
@@ -2388,50 +1880,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "航班图标与列表完整，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 74,
+        "sec": 102,
         "tries": 1,
         "preview": "flight-tracker.html",
-        "blocked": {
-          "t1.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -2546,62 +2002,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "菲律宾海粒子流场已画出（偏暗），黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 74,
+        "sec": 34,
         "tries": 1,
-        "preview": "current-feilvbinhai.html",
-        "blocked": {
-          "t5.tianditu.gov.cn": {
-            "n": 18,
-            "types": {
-              "xhr": 18
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 16,
-            "types": {
-              "xhr": 16
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "xhr": 12
-            }
-          }
-        }
+        "preview": "current-map.html",
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -2614,7 +2022,7 @@
       },
       "data": {
         "kind": "snapshot",
-        "files": 16,
+        "files": 2,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
       "rollup": "ok"
@@ -2632,67 +2040,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "agent 用了 SKILL.md 示例的华东区域，离线命中补录的快照，风场流动粒子、等值线、324 点统计都出来了，只缺底图",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 49,
+        "sec": 52,
         "tries": 1,
-        "preview": "wind.html",
-        "blocked": {
-          "t6.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "fetch": 12
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "fetch": 10
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        },
-        "retest": true,
-        "first": {
-          "cat": "B",
-          "desc": "停在“加载 26×19=494 点”，统计为空：agent 用了 SKILL.md 示例的华东 bbox 与全国 budget 采样，不是已录的默认区域，离线未命中；页面没提示“无离线数据”"
-        }
+        "preview": "hebei-temp.html",
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -2705,7 +2060,7 @@
       },
       "data": {
         "kind": "snapshot",
-        "files": 85,
+        "files": 4,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
       "rollup": "ok"
@@ -2722,7 +2077,16 @@
         "reason": "",
         "err": "页面加载时不请求公网（底图除外）"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
+        "ok": true,
+        "sec": 84,
+        "tries": 1,
+        "preview": "china-personal-footprint.html",
+        "blocked": {}
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -3041,62 +2405,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "303 个潮位站点和列表完整，黑底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 43,
+        "sec": 60,
         "tries": 1,
         "preview": "tide-gauge.html",
-        "blocked": {
-          "t1.tianditu.gov.cn": {
-            "n": 8,
-            "types": {
-              "fetch": 8
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -3127,12 +2443,13 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
+        "run": "12-13 r5",
         "cat": "D",
-        "desc": "五一游客数专题图完整，省界和城市标签都在",
+        "desc": "静态页（无瓦片）；页面加载无公网请求",
         "ok": true,
-        "sec": 70,
+        "sec": 198,
         "tries": 1,
-        "preview": "tourism-heatmap-2025wuyi.html",
+        "preview": "tourism-2025wuyi.html",
         "blocked": {}
       },
       "matrix": {
@@ -3164,62 +2481,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "A",
-        "desc": "地球上有雷达回波（仅部分象限）",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 46,
+        "sec": 156,
         "tries": 1,
-        "preview": "weather.html",
-        "blocked": {
-          "t2.tianditu.gov.cn": {
-            "n": 16,
-            "types": {
-              "xhr": 16
-            }
-          },
-          "t6.tianditu.gov.cn": {
-            "n": 16,
-            "types": {
-              "xhr": 16
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 16,
-            "types": {
-              "xhr": 16
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 14,
-            "types": {
-              "xhr": 14
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 12,
-            "types": {
-              "xhr": 12
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 10,
-            "types": {
-              "xhr": 10
-            }
-          }
-        }
+        "preview": "weather-zhejiang.html",
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -3577,50 +2846,14 @@
         "err": ""
       },
       "pw": {
-        "cat": "A",
-        "desc": "地震点、震级标注和图例完整，浅蓝底",
+        "run": "12-13 r5",
+        "cat": "D",
+        "desc": "网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求",
         "ok": true,
-        "sec": 188,
+        "sec": 312,
         "tries": 1,
         "preview": "realtime-alert.html",
-        "blocked": {
-          "t3.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t2.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t1.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L4",

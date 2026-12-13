@@ -29,7 +29,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 
 // 浏览器断网实测：主体是公网瓦片 / 在线计算的 B 类判“离线不可用”，其余 B 类（数据没命中、页面样式错、待核）判“部分可用”
 const PW_P3 = new Set(['3d-terrain-map', 'sld-dem-terrain', 'change-detection-map', 'nightlight-map', 'ndvi-vegetation-map',
-  'nowcasting-map', 'city-isochrone-map', 'route-navigation', 'stac-browser-map']);
+  'nowcasting-map', 'city-isochrone-map', 'route-navigation', 'stac-browser-map', 'china-historical-map']);
 // 本就只回文字、没有页面的技能，C 类不扣分
 const TEXT_ONLY = new Set(['knowledge-cli', 'postgis-cli']);
 
@@ -163,6 +163,13 @@ const HOST_NOTE = {
   'wayback.maptiles.arcgis.com': 'Esri Wayback 历史影像',
   'tilecache.rainviewer.com': 'RainViewer 雷达图块',
   'router.project-osrm.org': 'OSRM 在线路由',
+  'services.swpc.noaa.gov': 'NOAA SWPC 空间天气产品图',
+  'timespace-china.fudan.edu.cn': '复旦大学中国历史地理瓦片',
+  'gis.sinica.edu.tw': '中研院中国历史地图瓦片',
+  'tiles.openfreemap.org': '在线矢量底图瓦片',
+  'api.rainviewer.com': 'RainViewer 雷达索引',
+  'typhoon.slt.zj.gov.cn': '浙江水利厅台风/天气实况',
+  'www.mobill.cn': '旅游热度页图片来源',
 };
 const groupBlocked = (blocked) => {
   const g = new Map();
@@ -194,7 +201,7 @@ function skillPage(s, shotsDir) {
   L.push(`| 断网容器跑 SKILL.md（12-06） | ${esc(rv.label)} | ${esc([rv.note, rv.reason && `原因：${rv.reason}`, rv.err && `报错：${rv.err}`].filter(Boolean).join('；')) || '—'} |`);
   if (s.pw) {
     const run = s.pw.ok == null ? '' : `${s.pw.ok ? '通过' : '失败'}，${fmtSec(s.pw.sec)}${s.pw.tries > 1 ? `（${s.pw.tries} 次）` : ''}`;
-    const label = s.pw.retest ? '浏览器断网 Playwright（12-06 修复后复测）' : '浏览器断网 Playwright（12-06）';
+    const label = s.pw.retest ? '浏览器断网 Playwright（12-06 修复后复测）' : `浏览器断网 Playwright（${s.pw.run || '12-06'}）`;
     L.push(`| ${label} | ${esc(PW_CAT[s.pw.cat])} | ${esc(s.pw.desc)}。用例${esc(run)}，预览 ${esc(s.pw.preview || '未出现')} |`);
     if (s.pw.first) L.push(`| 浏览器断网 Playwright（12-06 首轮） | ${esc(PW_CAT[s.pw.first.cat])} | ${esc(s.pw.first.desc)} |`);
   } else {
@@ -202,7 +209,8 @@ function skillPage(s, shotsDir) {
   }
   if (s.matrix) {
     const m = s.matrix;
-    L.push(`| 静态扫描（11-25） | ${esc(m.level)} | 底图 ${esc(m.basemap)}；在线数据 ${esc(m.online)}；预抓 ${esc(m.prefetch)}；打包机 ${esc(m.packed)} |`);
+    const bmNote = s.pw?.run?.startsWith('12-13') ? '（2026-12-13 起底图改走内网网关 `gaode_vec`）' : '';
+    L.push(`| 静态扫描（11-25） | ${esc(m.level)} | 底图 ${esc(m.basemap)}${bmNote}；在线数据 ${esc(m.online)}；预抓 ${esc(m.prefetch)}；打包机 ${esc(m.packed)} |`);
   } else {
     L.push('| 静态扫描（11-25） | — | 不在 70 技能矩阵里 |');
   }
@@ -252,15 +260,16 @@ function indexPage(data) {
   }
   const L = [];
   L.push('---', 'title: "技能离线状态"', 'sidebarTitle: "总览"', 'description: "175 断网环境逐个技能实测：能不能出图、缺什么、被拦了哪些公网请求"', '---', '');
-  L.push(`> 一句话结论：175 上的 **${S.length}** 个技能里，**${count('ok')}** 个离线可用，**${count('partial')}** 个部分可用，**${count('fail')}** 个离线不可用，**${count('na')}** 个是公共库或未实测。`);
-  L.push('> 地图类页面离线**都没有底图**：天地图瓦片全部被拦，页面上只有技能自己的数据。要看到底图需要内网底图服务（见[离线部署](/docs/offline-deploy)的 P3）。', '');
+  L.push(`> 一句话结论：**${S.length}** 个技能里，**${count('ok')}** 个离线可用，**${count('partial')}** 个部分可用，**${count('fail')}** 个离线不可用，**${count('na')}** 个是公共库或未实测。`);
+  L.push('> **2026-12-13 起底图已改走内网 postgis-gateway（`gaode_vec`）**：32 个出图技能里 **29 页断网能显示底图**，页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。', '');
+  L.push('> **三级口径**：L1 数据离线（快照/内置数据）→ L2 底图离线（网关瓦片）→ L3 完全离线（打开页面无任何公网请求）。当前 32 例中 29 例到 L2、0 例到 L3；历史图、短临雷达、SWPC 图片、台风详情、徒步高程 5 类仍要公网。详见 `gisagent/openspec/changes/unittest/OFFLINE-ACCEPTANCE-LEVELS.md`。', '');
   L.push('## 判定口径', '', '| 来源 | 做法 |', '| :--- | :--- |');
   L.push(`| 断网容器 | ${esc(data.sources.review)} |`);
-  L.push(`| 浏览器断网 | ${esc(data.sources.pw)}；覆盖 ${pwN} 个技能，每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |`);
+  L.push(`| 浏览器断网 | ${esc(data.sources.pw)}；本轮覆盖 32 个出图技能（其余沿用 12-06），每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |`);
   L.push(`| 静态扫描 | ${esc(data.sources.matrix)} |`);
   L.push(`| 离线数据 | ${esc(data.sources.data)} |`);
   L.push('');
-  L.push('综合结论取两次实测里较差的一个：');
+  L.push('综合结论以**最新一轮实测**为准（12-13 r5 覆盖 32 个出图技能）；12-06 容器结果保留在每页的「结论依据」里作为历史证据：');
   L.push('', '- 🟢 **离线可用**：数据离线能取到，页面主体能画出来（底图除外）。');
   L.push('- 🟡 **部分可用**：只有部分区域 / 城市有离线数据，或页面本身有问题，或结论待核。');
   L.push('- 🔴 **离线不可用**：主体是公网瓦片、在线路由或在线检索，离线只剩空壳。');
@@ -271,6 +280,7 @@ function indexPage(data) {
     L.push(`| ${esc(h)} | ${esc(HOST_NOTE[h] || '—')} | ${v.skills} | ${v.n} |`);
   }
   L.push('');
+  L.push('> 表内统计混有 12-06 与 12-13 两轮数据。**12-13 r5 的 32 个出图技能页面已不再请求天地图瓦片**；表里的天地图一行来自 12-06 的其它技能与应用外壳。', '');
   for (const k of ['ok', 'partial', 'fail', 'na']) {
     const list = S.filter((s) => s.rollup === k).sort((a, b) => a.id.localeCompare(b.id));
     if (!list.length) continue;

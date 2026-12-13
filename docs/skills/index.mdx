@@ -4,19 +4,21 @@ sidebarTitle: "总览"
 description: "175 断网环境逐个技能实测：能不能出图、缺什么、被拦了哪些公网请求"
 ---
 
-> 一句话结论：175 上的 **77** 个技能里，**45** 个离线可用，**13** 个部分可用，**16** 个离线不可用，**3** 个是公共库或未实测。
-> 地图类页面离线**都没有底图**：天地图瓦片全部被拦，页面上只有技能自己的数据。要看到底图需要内网底图服务（见[离线部署](/docs/offline-deploy)的 P3）。
+> 一句话结论：**77** 个技能里，**50** 个离线可用，**9** 个部分可用，**15** 个离线不可用，**3** 个是公共库或未实测。
+> **2026-12-13 起底图已改走内网 postgis-gateway（`gaode_vec`）**：32 个出图技能里 **29 页断网能显示底图**，页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
+
+> **三级口径**：L1 数据离线（快照/内置数据）→ L2 底图离线（网关瓦片）→ L3 完全离线（打开页面无任何公网请求）。当前 32 例中 29 例到 L2、0 例到 L3；历史图、短临雷达、SWPC 图片、台风详情、徒步高程 5 类仍要公网。详见 `gisagent/openspec/changes/unittest/OFFLINE-ACCEPTANCE-LEVELS.md`。
 
 ## 判定口径
 
 | 来源 | 做法 |
 | :--- | :--- |
 | 断网容器 | 175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测） |
-| 浏览器断网 | 175 浏览器断网 Playwright（E2E_OFFLINE=1、真实 WebGL，2026-12-06 19:50–21:16，gisagent openspec/changes/unittest/HTTP_175-BROWSER-OFFLINE-PLAYWRIGHT-REPORT.md）；修复后单独复测的技能以复测为准（2026-12-06 晚，Open-Meteo 与样式检查修复部署后）；覆盖 51 个技能，每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
+| 浏览器断网 | 2026-12-13 r5 浏览器断网 Playwright（E2E_OFFLINE=1，32 个出图技能全量 + stac/海缆复测；gisagent openspec/changes/unittest/OFFLINE-32-PLAYWRIGHT-20261213-r5.md）。底图已改走 postgis-gateway gaode_vec。；本轮覆盖 32 个出图技能（其余沿用 12-06），每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
 | 静态扫描 | 静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」） |
 | 离线数据 | 离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致） |
 
-综合结论取两次实测里较差的一个：
+综合结论以**最新一轮实测**为准（12-13 r5 覆盖 32 个出图技能）；12-06 容器结果保留在每页的「结论依据」里作为历史证据：
 
 - 🟢 **离线可用**：数据离线能取到，页面主体能画出来（底图除外）。
 - 🟡 **部分可用**：只有部分区域 / 城市有离线数据，或页面本身有问题，或结论待核。
@@ -27,37 +29,48 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 
 | 主机 | 用途 | 涉及技能 | 请求数 |
 | :--- | :--- | ---: | ---: |
-| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 35 | 2031 |
-| s3.amazonaws.com | AWS Terrarium 高程瓦片 | 3 | 112 |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 14 | 772 |
+| s3.amazonaws.com | AWS Terrarium 高程瓦片 | 3 | 94 |
 | gibs.earthdata.nasa.gov | NASA GIBS 影像（夜光 / NDVI） | 2 | 36 |
+| services.swpc.noaa.gov | NOAA SWPC 空间天气产品图 | 2 | 11 |
 | wayback.maptiles.arcgis.com | Esri Wayback 历史影像 | 1 | 32 |
-| tilecache.rainviewer.com | RainViewer 雷达图块 | 1 | 12 |
-| router.project-osrm.org | OSRM 在线路由 | 1 | 11 |
+| tilecache.rainviewer.com | RainViewer 雷达图块 | 1 | 16 |
+| timespace-china.fudan.edu.cn | 复旦大学中国历史地理瓦片 | 1 | 11 |
+| gis.sinica.edu.tw | 中研院中国历史地图瓦片 | 1 | 9 |
+| tiles.openfreemap.org | 在线矢量底图瓦片 | 1 | 1 |
+| api.rainviewer.com | RainViewer 雷达索引 | 1 | 1 |
 
-## 🟢 离线可用（45）
+> 表内统计混有 12-06 与 12-13 两轮数据。**12-13 r5 的 32 个出图技能页面已不再请求天地图瓦片**；表里的天地图一行来自 12-06 的其它技能与应用外壳。
+
+## 🟢 离线可用（50）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
+| [3d-building-map](/docs/skills/3d-building-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [3dtiles-cli](/docs/skills/3dtiles-cli) | 离线可用 | A 可用（只缺底图） | 中环 1275 栋白模 3D 建筑完整，纯蓝背景 |
-| [biodiversity-map](/docs/skills/biodiversity-map) | 离线可用 | A 可用（只缺底图） | 3 个物种彩色观测点和列表都在，黑底 |
-| [china-airport-map](/docs/skills/china-airport-map) | 离线可用 | A 可用（只缺底图） | 机场气泡、IATA 标注、吞吐量榜单完整，黑底 |
-| [china-metro-map](/docs/skills/china-metro-map) | 离线可用 | A 可用（只缺底图） | 13 条地铁线和站名完整，黑底 |
-| [coral-reef-map](/docs/skills/coral-reef-map) | 离线可用 | A 可用（只缺底图） | 珊瑚礁面按健康度着色，列表完整，黑底 |
-| [earthquake-realtime-map](/docs/skills/earthquake-realtime-map) | 离线可用 | A 可用（只缺底图） | 震中圆点和地震列表完整，黑底 |
-| [energy-facility-map](/docs/skills/energy-facility-map) | 离线可用 | — | 12-06 修复部署后复测：WRI 全球电厂 34,936 座离线出图（脚本原先没加载 net.mjs） |
-| [eonet-event-map](/docs/skills/eonet-event-map) | 离线可用 | A 可用（只缺底图） | 44 条事件列表在，可见范围只有边缘一个点，黑底 |
-| [fishing-zone-map](/docs/skills/fishing-zone-map) | 离线可用 | A 可用（只缺底图） | 19 个渔区按渔获量着色，榜单完整 |
-| [flight-tracker-map](/docs/skills/flight-tracker-map) | 离线可用 | A 可用（只缺底图） | 航班图标与列表完整，黑底 |
+| [biodiversity-map](/docs/skills/biodiversity-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [china-airport-map](/docs/skills/china-airport-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [china-metro-map](/docs/skills/china-metro-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [cobalt-mine-map](/docs/skills/cobalt-mine-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [coral-reef-map](/docs/skills/coral-reef-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [earthquake-realtime-map](/docs/skills/earthquake-realtime-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [energy-facility-map](/docs/skills/energy-facility-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [eonet-event-map](/docs/skills/eonet-event-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [fishing-zone-map](/docs/skills/fishing-zone-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [flight-tracker-map](/docs/skills/flight-tracker-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [gaussian-earth](/docs/skills/gaussian-earth) | 离线可用 | — | --pack shanghai 内置 197 万高斯点，不联网 |
 | [geomoder-cli](/docs/skills/geomoder-cli) | 离线可用 | — | usage: geomoder_cli [-h]；&#123;version,examples,inspect,create,example,comp… |
 | [geoscan-cli](/docs/skills/geoscan-cli) | 离线可用 | — | /opt/conda/envs/postgiscli/bin/geoscan_cli |
 | [knowledge-cli](/docs/skills/knowledge-cli) | 离线可用 | C 无页面 | 文字回答（花岗岩成分、产状与用途），本就没有页面 |
-| [ocean-current-map](/docs/skills/ocean-current-map) | 离线可用 | A 可用（只缺底图） | 菲律宾海粒子流场已画出（偏暗），黑底 |
-| [openmeteo-contour-forecast-map](/docs/skills/openmeteo-contour-forecast-map) | 离线可用 | A 可用（只缺底图）（复测） | agent 用了 SKILL.md 示例的华东区域，离线命中补录的快照，风场流动粒子、等值线、324 点统计都出来了，只缺底图 |
-| [personal-footprint-map](/docs/skills/personal-footprint-map) | 离线可用 | — | 未发起专题网络请求（内置/本地数据） |
+| [ocean-current-map](/docs/skills/ocean-current-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [openmeteo-contour-forecast-map](/docs/skills/openmeteo-contour-forecast-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [personal-footprint-map](/docs/skills/personal-footprint-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [poi-heatmap-map](/docs/skills/poi-heatmap-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [postgis-cli](/docs/skills/postgis-cli) | 离线可用 | C 无页面 | 文字列出库中各 schema 空间图层与行数，本就没有页面 |
 | [postgis-service-cli](/docs/skills/postgis-service-cli) | 离线可用 | D 完整 | 内网矢量瓦片画出香港要素和地名 |
-| [satellite-tracker-map](/docs/skills/satellite-tracker-map) | 离线可用 | — | 12-06 修复部署后复测：8 组 TLE 走离线快照，0.5 s（历元 12-06，离得越久轨道越不准） |
+| [protected-area-map](/docs/skills/protected-area-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [satellite-tracker-map](/docs/skills/satellite-tracker-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [self-driving-escape-map](/docs/skills/self-driving-escape-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [self-improving-agent](/docs/skills/self-improving-agent) | 不适用 | D 完整 | 自进化 Agent 演示页完整（非地图） |
 | [shipping-ais-map](/docs/skills/shipping-ais-map) | 离线可用 | A 可用（只缺底图） | 船舶箭头和船舶列表都在，黑底 |
 | [sld-admin-boundary](/docs/skills/sld-admin-boundary) | 不适用 | A 可用（只缺底图）（复测） | 省 / 市 / 县三级边界线与注记都画出来了，没有样式报错，只缺底图 |
@@ -65,44 +78,40 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [sld-natural-resources](/docs/skills/sld-natural-resources) | 离线可用 | — | 样式 JSON 生成（33 层，含注记） |
 | [sld-poi-icons](/docs/skills/sld-poi-icons) | 不适用 | A 可用（只缺底图） | 武汉 POI 热力和类别筛选完整，黑底 |
 | [sld-public-security](/docs/skills/sld-public-security) | 离线可用 | — | 样式 JSON 生成（14 层，含注记） |
-| [sld-realtime-alert](/docs/skills/sld-realtime-alert) | 不适用 | A 可用（只缺底图） | 地震点、震级标注和图例完整，浅蓝底 |
+| [sld-realtime-alert](/docs/skills/sld-realtime-alert) | 不适用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [sld-statistical-thematic](/docs/skills/sld-statistical-thematic) | 不适用 | A 可用（只缺底图） | 区县分级填色、3D 柱、ECharts 柱图完整 |
-| [space-weather-aurora-map](/docs/skills/space-weather-aurora-map) | 离线可用 | — | 12-06 修复部署后复测：10/10 产品走离线快照（快照时间 12-06，不是实时） |
 | [spatial-analysis](/docs/skills/spatial-analysis) | 离线可用 | — | 本地计算（缓冲区），不联网 |
-| [statistical-thematic-map](/docs/skills/statistical-thematic-map) | 离线可用 | A 可用（只缺底图） | 区县分级填色、3D 柱、柱状图完整 |
+| [stac-browser-map](/docs/skills/stac-browser-map) | 离线不可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求（12-13 复测通过） |
+| [statistical-thematic-map](/docs/skills/statistical-thematic-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [storymap-template](/docs/skills/storymap-template) | 离线可用 | A 可用（只缺底图） | 封面标题和“按 Space 开始”正常，地图黑底 |
-| [submarine-cable-map](/docs/skills/submarine-cable-map) | 离线可用 | — | 12-06 修复部署后复测：735 条光缆与详情离线，0.5 s（CATALOG 原先没给详情 URL） |
-| [tide-gauge-map](/docs/skills/tide-gauge-map) | 离线可用 | A 可用（只缺底图） | 303 个潮位站点和列表完整，黑底 |
-| [tourism-heatmap](/docs/skills/tourism-heatmap) | 离线可用 | D 完整 | 五一游客数专题图完整，省界和城市标签都在 |
-| [tourist-attraction-map](/docs/skills/tourist-attraction-map) | 离线可用 | D 完整 | 杭州景点米纸风格图完整，区界和景点都在 |
-| [typhoon-track-map](/docs/skills/typhoon-track-map) | 离线可用 | A 可用（只缺底图） | 台风路径点、风圈、台风列表完整，蓝底 |
+| [submarine-cable-map](/docs/skills/submarine-cable-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求（12-13 复测通过） |
+| [tide-gauge-map](/docs/skills/tide-gauge-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [tourism-heatmap](/docs/skills/tourism-heatmap) | 离线可用 | D 完整 | 静态页（无瓦片）；页面加载无公网请求 |
+| [tourist-attraction-map](/docs/skills/tourist-attraction-map) | 离线可用 | D 完整 | 静态页（无瓦片）；页面加载无公网请求 |
+| [typhoon-track-map](/docs/skills/typhoon-track-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [ui-ux-pro-max/banner-design](/docs/skills/ui-ux-pro-max-banner-design) | 未实测 | D 完整 | Banner 设计提案页完整 |
 | [ui-ux-pro-max/brand](/docs/skills/ui-ux-pro-max-brand) | 未实测 | D 完整 | 品牌手册页完整 |
 | [ui-ux-pro-max/design](/docs/skills/ui-ux-pro-max-design) | 未实测 | A 可用（只缺底图） | UI 完整，地图有线要素（另有 line-join 样式报错） |
 | [ui-ux-pro-max/design-system](/docs/skills/ui-ux-pro-max-design-system) | 未实测 | D 完整 | 设计系统色板页完整 |
 | [ui-ux-pro-max/slides](/docs/skills/ui-ux-pro-max-slides) | 未实测 | D 完整 | 幻灯片封面完整，可翻页 |
 | [ui-ux-pro-max/ui-styling](/docs/skills/ui-ux-pro-max-ui-styling) | 未实测 | D 完整 | UI 样式规范页完整 |
-| [weather-visualization-map](/docs/skills/weather-visualization-map) | 离线可用 | A 可用（只缺底图） | 地球上有雷达回波（仅部分象限） |
+| [weather-visualization-map](/docs/skills/weather-visualization-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 
-## 🟡 部分可用（13）
+## 🟡 部分可用（9）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [3d-building-map](/docs/skills/3d-building-map) | 部分离线 | C 无页面 | 福田 CBD 无离线建筑数据，agent 说明后停止，问是否换区域 |
 | [chinese-painting-map](/docs/skills/chinese-painting-map) | 部分离线 | — | 主体图层是公网瓦片（P3） |
-| [classic-hiking-route-map](/docs/skills/classic-hiking-route-map) | 部分离线 | A 可用（只缺底图） | 路线、途经点、海拔剖面完整，黑底无地形 |
-| [cobalt-mine-map](/docs/skills/cobalt-mine-map) | 部分离线 | — | 主体图层是公网瓦片（P3） |
+| [classic-hiking-route-map](/docs/skills/classic-hiking-route-map) | 部分离线 | B 主体缺失 | 网关 gaode_vec 底图；仍请求 高程瓦片（s3.amazonaws.com） |
 | [map-poster-maker](/docs/skills/map-poster-maker) | 部分离线 | D 完整 | 香港蓝晒风格海报完整（本地矢量瓦片） |
-| [osint-command-dashboard](/docs/skills/osint-command-dashboard) | 部分离线 | — | 主体图层是公网瓦片（P3） |
-| [poi-heatmap-map](/docs/skills/poi-heatmap-map) | 部分离线 | A 可用（只缺底图） | 武汉 POI 热力和类别筛选完整，黑底 |
-| [protected-area-map](/docs/skills/protected-area-map) | 离线可用 | B 主体缺失 | 列表 5349 条正常，可见地图区域看不到保护区面（可能被面板挡住或缩放太小，待核） |
+| [osint-command-dashboard](/docs/skills/osint-command-dashboard) | 部分离线 | B 主体缺失 | 网关 gaode_vec 底图；仍请求 矢量底图瓦片（tiles.openfreemap.org）, 空间天气产品图（services.sw… |
 | [sea-level-rise-map](/docs/skills/sea-level-rise-map) | 部分离线 | A 可用（只缺底图） | 40×40 淹没网格分色完整 |
-| [self-driving-escape-map](/docs/skills/self-driving-escape-map) | 部分离线 | A 可用（只缺底图） | 区县按车程分色填充带标注，榜单完整（页面内实时算路 OSRM 被拦） |
 | [sld-utility-pipeline](/docs/skills/sld-utility-pipeline) | 离线可用 | C 无页面 | 文字说明六类管线配色，只给预览链接，没有生成页面 |
+| [space-weather-aurora-map](/docs/skills/space-weather-aurora-map) | 离线可用 | B 主体缺失 | 网关 gaode_vec 底图；仍请求 空间天气产品图（services.swpc.noaa.gov） |
 | [tianditu-geocoder](/docs/skills/tianditu-geocoder) | 部分离线 | — | 离线地理编码只覆盖预录地名 |
 | [ui-ux-pro-max/ui-ux-pro-max](/docs/skills/ui-ux-pro-max-ui-ux-pro-max) | 离线不可用 | D 完整 | GeoVista 设计方案页完整 |
 
-## 🔴 离线不可用（16）
+## 🔴 离线不可用（15）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -110,16 +119,15 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [arnis-earth](/docs/skills/arnis-earth) | 离线不可用 | — | 主体图层是公网瓦片（P3） |
 | [atlas-earth](/docs/skills/atlas-earth) | 离线不可用 | — | 主体图层是公网瓦片（P3） |
 | [change-detection-map](/docs/skills/change-detection-map) | 部分离线 | B 主体缺失 | 卷帘左右两期影像全黑，只剩日期标签和分隔条（Wayback 影像被拦） |
-| [china-historical-map](/docs/skills/china-historical-map) | 离线不可用 | — | 主体图层是公网瓦片（P3） |
+| [china-historical-map](/docs/skills/china-historical-map) | 离线不可用 | B 主体缺失 | 网关 gaode_vec 底图；仍请求 历史地图瓦片（timespace-china.fudan.edu.cn）, 历史地图瓦片（gis.s… |
 | [city-isochrone-map](/docs/skills/city-isochrone-map) | 离线不可用 | B 主体缺失 | 只有面板和黑底，无等时圈（要点起点在线计算） |
 | [diorama-city-map](/docs/skills/diorama-city-map) | 离线不可用 | — | 主体图层是公网瓦片（P3） |
 | [ndvi-vegetation-map](/docs/skills/ndvi-vegetation-map) | 离线不可用 | B 主体缺失 | 无 NDVI 色块，面板提示该日期数据缺失（GIBS 被拦） |
 | [nightlight-map](/docs/skills/nightlight-map) | 离线不可用 | B 主体缺失 | 全黑无夜光影像，只有控制面板（GIBS 被拦） |
-| [nowcasting-map](/docs/skills/nowcasting-map) | 离线不可用 | B 主体缺失 | 黑底无雷达回波，只有时间轴和色阶（RainViewer 被拦） |
+| [nowcasting-map](/docs/skills/nowcasting-map) | 离线不可用 | B 主体缺失 | 网关 gaode_vec 底图；仍请求 雷达图块（tilecache.rainviewer.com） |
 | [postgis-poi-address](/docs/skills/postgis-poi-address) | 离线不可用 | — | 部署或数据库缺件（与离线无关） |
 | [route-navigation](/docs/skills/route-navigation) | 离线不可用 | B 主体缺失 | 白底空地图，只有起终点输入框，无路线 |
 | [sld-dem-terrain](/docs/skills/sld-dem-terrain) | 不适用 | B 主体缺失 | 黑底无地形，只有一个山峰标注和控制面板（AWS 高程瓦片被拦） |
-| [stac-browser-map](/docs/skills/stac-browser-map) | 离线不可用 | B 主体缺失 | 0 Item，黑底，没有影像范围框（STAC 检索是在线 POST） |
 | [stylized-3d-city-map](/docs/skills/stylized-3d-city-map) | 离线不可用 | — | 部署或数据库缺件（与离线无关） |
 | [tianditu-1m-atlas](/docs/skills/tianditu-1m-atlas) | 离线不可用 | — | 部署或数据库缺件（与离线无关） |
 

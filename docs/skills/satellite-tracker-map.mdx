@@ -5,7 +5,7 @@ description: "全球卫星实时跟踪图：基于 CelesTrak GP 星历（无 key
 ---
 
 <Check>
-**🟢 离线可用**　断网容器：离线可用
+**🟢 离线可用**　断网容器：离线可用；浏览器断网：D 完整
 </Check>
 
 **satellite-tracker-map · 全球卫星实时跟踪**：全球卫星实时跟踪图：基于 CelesTrak GP 星历（无 key）+ satellite.js SGP4，globe 展示卫星星下点、轨道与 48 小时过境预报
@@ -15,8 +15,12 @@ description: "全球卫星实时跟踪图：基于 CelesTrak GP 星历（无 key
 | 来源 | 结果 | 说明 |
 | :--- | :--- | :--- |
 | 断网容器跑 SKILL.md（12-06） | 离线可用 | 12-06 修复部署后复测：8 组 TLE 走离线快照，0.5 s（历元 12-06，离得越久轨道越不准）；报错：页面加载时不请求公网（底图除外） |
-| 浏览器断网 Playwright（12-06） | 未覆盖 | 不在 52 个用例里 |
-| 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 CelesTrak GP；预抓 prefetch_dataset；打包机 已落：分组星历；active 403 |
+| 浏览器断网 Playwright（12-13 r5） | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求。用例通过，2.2 min，预览 satellite.html |
+| 静态扫描（11-25） | L2/L4 | 底图 天地图（2026-12-13 起底图改走内网网关 `gaode_vec`）；在线数据 CelesTrak GP；预抓 prefetch_dataset；打包机 已落：分组星历；active 403 |
 | 离线数据目录 | 15 个文件 | 类型 snapshot，fetched_at 2026-11-26T11:36:40+08:00 |
+
+## 断网时被拦的公网请求
+
+没有。页面没有向公网发请求（或没有生成页面）。
 
 [返回技能离线总览](/docs/skills)

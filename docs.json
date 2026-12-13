@@ -176,10 +176,12 @@
           {
             "group": "🟢 离线可用",
             "pages": [
+              "docs/skills/3d-building-map",
               "docs/skills/3dtiles-cli",
               "docs/skills/biodiversity-map",
               "docs/skills/china-airport-map",
               "docs/skills/china-metro-map",
+              "docs/skills/cobalt-mine-map",
               "docs/skills/coral-reef-map",
               "docs/skills/earthquake-realtime-map",
               "docs/skills/energy-facility-map",
@@ -193,9 +195,12 @@
               "docs/skills/ocean-current-map",
               "docs/skills/openmeteo-contour-forecast-map",
               "docs/skills/personal-footprint-map",
+              "docs/skills/poi-heatmap-map",
               "docs/skills/postgis-cli",
               "docs/skills/postgis-service-cli",
+              "docs/skills/protected-area-map",
               "docs/skills/satellite-tracker-map",
+              "docs/skills/self-driving-escape-map",
               "docs/skills/self-improving-agent",
               "docs/skills/shipping-ais-map",
               "docs/skills/sld-admin-boundary",
@@ -205,8 +210,8 @@
               "docs/skills/sld-public-security",
               "docs/skills/sld-realtime-alert",
               "docs/skills/sld-statistical-thematic",
-              "docs/skills/space-weather-aurora-map",
               "docs/skills/spatial-analysis",
+              "docs/skills/stac-browser-map",
               "docs/skills/statistical-thematic-map",
               "docs/skills/storymap-template",
               "docs/skills/submarine-cable-map",
@@ -226,17 +231,13 @@
           {
             "group": "🟡 部分可用",
             "pages": [
-              "docs/skills/3d-building-map",
               "docs/skills/chinese-painting-map",
               "docs/skills/classic-hiking-route-map",
-              "docs/skills/cobalt-mine-map",
               "docs/skills/map-poster-maker",
               "docs/skills/osint-command-dashboard",
-              "docs/skills/poi-heatmap-map",
-              "docs/skills/protected-area-map",
               "docs/skills/sea-level-rise-map",
-              "docs/skills/self-driving-escape-map",
               "docs/skills/sld-utility-pipeline",
+              "docs/skills/space-weather-aurora-map",
               "docs/skills/tianditu-geocoder",
               "docs/skills/ui-ux-pro-max-ui-ux-pro-max"
             ]
@@ -257,7 +258,6 @@
               "docs/skills/postgis-poi-address",
               "docs/skills/route-navigation",
               "docs/skills/sld-dem-terrain",
-              "docs/skills/stac-browser-map",
               "docs/skills/stylized-3d-city-map",
               "docs/skills/tianditu-1m-atlas"
             ]
