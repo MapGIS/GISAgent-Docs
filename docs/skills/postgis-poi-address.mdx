@@ -15,7 +15,7 @@ description: "本地 PostGIS 地名地址服务：走 search_poi 查已入库的
 | 来源 | 结果 | 说明 |
 | :--- | :--- | :--- |
 | 断网容器跑 SKILL.md（12-06） | 离线不可用 | 12-06 修复部署后复测：redact_text 报错已修，真实错误可见：175 库没有 search_poi()（地名地址库未导入）；原因：部署或数据库缺件（与离线无关） |
-| 浏览器断网 Playwright（12-14 r6） | A 可用（只缺底图） | 本地库 search_poi 查询正常；点位预览页无底图。用例通过，1.1 min，预览 huanghelou_poi.html |
+| 浏览器断网 Playwright（12-14 r7（qwen3.7-plus）） | A 可用（只缺底图） | 本地库 search_poi 查询正常；点位预览页无底图。用例通过，1.5 min，预览 huanghelou_nearby.html |
 | 静态扫描（11-25） | L2 | 底图 天地图预览；在线数据 本地 PostGIS；预抓 数据已本地；打包机 预览底图走共用瓦片 |
 | 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
 

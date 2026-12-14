@@ -361,7 +361,8 @@
           {
             "group": "用户进站",
             "pages": [
-              "docs/auth/hubeiaihub"
+              "docs/auth/hubeiaihub",
+              "docs/auth/portal-zone"
             ]
           }
         ]

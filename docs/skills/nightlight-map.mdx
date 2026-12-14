@@ -15,7 +15,7 @@ description: "夜光遥感地图（无需 key）：NASA GIBS VIIRS 夜间灯光�
 | 来源 | 结果 | 说明 |
 | :--- | :--- | :--- |
 | 断网容器跑 SKILL.md（12-06） | 离线不可用 | 主体夜光图层是 NASA GIBS 公网瓦片；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：gibs.earthdata.nasa.gov(70) |
-| 浏览器断网 Playwright（12-14 r6） | D 完整 | 网关夜光 4 期（Black Marble 2012/2016、VIIRS N20 两期）+ gaode 底图。用例通过，55 s，预览 nightlight.html |
+| 浏览器断网 Playwright（12-14 r7（qwen3.7-plus）） | D 完整 | 网关夜光 4 期（Black Marble 2012/2016、VIIRS N20 两期）+ gaode 底图。用例通过，57 s，预览 nightlight.html |
 | 静态扫描（11-25） | L2 | 底图 天地图+GIBS；在线数据 无；预抓 prefetch_tiles；打包机 未抓（瓦片） |
 | 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
 

@@ -2,7 +2,7 @@
   "generated_at": "2026-12-06T15:17:02.592Z",
   "sources": {
     "review": "175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测）",
-    "pw": "2026-12-13 r5（32 个出图技能）+ 2026-12-14 r6（10 个离线接线技能：地形/NDVI/夜光/短临/历史/路网/变化检测/地名地址/风格化/1:100 万图集）浏览器断网 Playwright（E2E_OFFLINE=1）。底图与瓦片已改走 postgis-gateway。",
+    "pw": "2026-12-13 r5（32 个出图技能）+ 12-14 r6（10 个接线技能）+ 12-14 r7（qwen3.7-plus 复测 11 例，全部通过）浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片已改走 postgis-gateway。",
     "matrix": "静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」）",
     "data": "离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致）"
   },
@@ -20,11 +20,11 @@
         "err": "页面加载时请求公网：s3.amazonaws.com(24)"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
         "desc": "网关 terrarium DEM + gaode_vec 底图；页面加载无公网请求",
         "ok": true,
-        "sec": 56,
+        "sec": 109,
         "tries": 1,
         "preview": "terrain.html",
         "blocked": {}
@@ -104,13 +104,13 @@
         "err": ""
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
-        "desc": "网关 Wayback 河北两期（2014-02 / 2026-11）；河北范围外瓦片为空",
+        "desc": "网关 Wayback 河北两期（2014-02 / 2026-11）；离线地理编码不可用，--place 走坐标",
         "ok": true,
-        "sec": 59,
+        "sec": 162,
         "tries": 1,
-        "preview": "beijing.html",
+        "preview": "shijiazhuang.html",
         "blocked": {}
       },
       "matrix": {
@@ -138,11 +138,11 @@
         "err": "页面加载时请求公网：gis.sinica.edu.tw(40)、timespace-china.fudan.edu.cn(2)"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
         "desc": "网关 11 个朝代 hist_* 瓦片；不再请求复旦/中研院",
         "ok": true,
-        "sec": 57,
+        "sec": 68,
         "tries": 1,
         "preview": "中国历史地图.html",
         "blocked": {}
@@ -176,11 +176,11 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
-        "desc": "网关 POST /isochrone（pgr_drivingDistance + 凹包）；底图 gaode_vec；等时圈不再打 Valhalla",
+        "desc": "网关 POST /isochrone（pgr_drivingDistance + 凹包）；底图 gaode_vec",
         "ok": true,
-        "sec": 102,
+        "sec": 57,
         "tries": 1,
         "preview": "wuhan-isochrone.html",
         "blocked": {}
@@ -343,11 +343,11 @@
         "err": "页面加载时请求公网：gibs.earthdata.nasa.gov(24)"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
         "desc": "网关 NDVI 三个时次（按日期就近映射）+ gaode 底图；无公网请求",
         "ok": true,
-        "sec": 51,
+        "sec": 52,
         "tries": 1,
         "preview": "ndvi.html",
         "blocked": {}
@@ -377,11 +377,11 @@
         "err": "页面加载时请求公网：gibs.earthdata.nasa.gov(70)"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
         "desc": "网关夜光 4 期（Black Marble 2012/2016、VIIRS N20 两期）+ gaode 底图",
         "ok": true,
-        "sec": 55,
+        "sec": 57,
         "tries": 1,
         "preview": "nightlight.html",
         "blocked": {}
@@ -411,11 +411,11 @@
         "err": "页面加载时请求公网：tilecache.rainviewer.com(40)"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
         "desc": "网关雷达 13 帧（rainviewer_00..12）+ gaode 底图；不再打 RainViewer",
         "ok": true,
-        "sec": 46,
+        "sec": 53,
         "tries": 1,
         "preview": "nowcast.html",
         "blocked": {}
@@ -449,13 +449,13 @@
         "err": ""
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "A",
         "desc": "本地库 search_poi 查询正常；点位预览页无底图",
         "ok": true,
-        "sec": 65,
+        "sec": 89,
         "tries": 1,
-        "preview": "huanghelou_poi.html",
+        "preview": "huanghelou_nearby.html",
         "blocked": {}
       },
       "matrix": {
@@ -546,9 +546,9 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
-        "desc": "网关 pgRouting 路线 + gaode 底图；地理编码仍走天地图（离线定位用预置/坐标）",
+        "desc": "网关 pgRouting（含全国骨架跨省）+ gaode 底图；地理编码仍走天地图",
         "ok": true,
         "sec": 51,
         "tries": 1,
@@ -781,11 +781,11 @@
         "err": ""
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
         "desc": "本地库 stylized_* LOD 矢量瓦片 + 网关字体；无公网请求",
         "ok": true,
-        "sec": 207,
+        "sec": 132,
         "tries": 1,
         "preview": "stylized-map.html",
         "blocked": {}
@@ -815,11 +815,11 @@
         "err": "页面加载时请求公网：192.168.11.71(3)"
       },
       "pw": {
-        "run": "12-14 r6",
+        "run": "12-14 r7（qwen3.7-plus）",
         "cat": "D",
         "desc": "网关 1:100 万矢量样式（tianditu_1m.*）；无公网请求",
         "ok": true,
-        "sec": 47,
+        "sec": 54,
         "tries": 1,
         "preview": "atlas.html",
         "blocked": {}

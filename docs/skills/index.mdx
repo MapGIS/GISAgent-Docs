@@ -5,7 +5,7 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 ---
 
 > 一句话结论：**76** 个技能里，**61** 个离线可用，**9** 个部分可用，**3** 个离线不可用，**3** 个是公共库或未实测。
-> **2026-12-13/14 两轮接线后，底图与专题瓦片已改走内网 postgis-gateway**：42 个出图技能里 **38 页断网能显示底图**（r5 32 例 29 页 + r6 10 例 9 页），页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
+> **2026-12-13/14 两轮接线后，底图与专题瓦片已改走内网 postgis-gateway**：42 个出图技能里 **38 页断网能显示底图**（r5 32 例 29 页 + r6 10 例 9 页；r7 用 qwen3.7-plus 复测 11 例全通过），页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
 
 > **三级口径**：L1 数据离线（快照/内置数据）→ L2 底图离线（网关瓦片）→ L3 完全离线（打开页面无任何公网请求）。当前 42 例中 38 例到 L2、0 例到 L3；历史图、短临雷达、SWPC 图片、台风详情、徒步高程 5 类仍要公网。详见 `gisagent/openspec/changes/unittest/OFFLINE-ACCEPTANCE-LEVELS.md`。
 
@@ -14,7 +14,7 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | 来源 | 做法 |
 | :--- | :--- |
 | 断网容器 | 175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测） |
-| 浏览器断网 | 2026-12-13 r5（32 个出图技能）+ 2026-12-14 r6（10 个离线接线技能：地形/NDVI/夜光/短临/历史/路网/变化检测/地名地址/风格化/1:100 万图集）浏览器断网 Playwright（E2E_OFFLINE=1）。底图与瓦片已改走 postgis-gateway。；本轮覆盖 32 个出图技能（其余沿用 12-06），每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
+| 浏览器断网 | 2026-12-13 r5（32 个出图技能）+ 12-14 r6（10 个接线技能）+ 12-14 r7（qwen3.7-plus 复测 11 例，全部通过）浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片已改走 postgis-gateway。；本轮覆盖 32 个出图技能（其余沿用 12-06），每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
 | 静态扫描 | 静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」） |
 | 离线数据 | 离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致） |
 
@@ -45,11 +45,11 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [3d-terrain-map](/docs/skills/3d-terrain-map) | 离线不可用 | D 完整 | 网关 terrarium DEM + gaode_vec 底图；页面加载无公网请求 |
 | [3dtiles-cli](/docs/skills/3dtiles-cli) | 离线可用 | A 可用（只缺底图） | 中环 1275 栋白模 3D 建筑完整，纯蓝背景 |
 | [biodiversity-map](/docs/skills/biodiversity-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
-| [change-detection-map](/docs/skills/change-detection-map) | 部分离线 | D 完整 | 网关 Wayback 河北两期（2014-02 / 2026-11）；河北范围外瓦片为空 |
+| [change-detection-map](/docs/skills/change-detection-map) | 部分离线 | D 完整 | 网关 Wayback 河北两期（2014-02 / 2026-11）；离线地理编码不可用，--place 走坐标 |
 | [china-airport-map](/docs/skills/china-airport-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [china-historical-map](/docs/skills/china-historical-map) | 离线不可用 | D 完整 | 网关 11 个朝代 hist_* 瓦片；不再请求复旦/中研院 |
 | [china-metro-map](/docs/skills/china-metro-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
-| [city-isochrone-map](/docs/skills/city-isochrone-map) | 离线不可用 | D 完整 | 网关 POST /isochrone（pgr_drivingDistance + 凹包）；底图 gaode_vec；等时圈不再打 Valha… |
+| [city-isochrone-map](/docs/skills/city-isochrone-map) | 离线不可用 | D 完整 | 网关 POST /isochrone（pgr_drivingDistance + 凹包）；底图 gaode_vec |
 | [cobalt-mine-map](/docs/skills/cobalt-mine-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [coral-reef-map](/docs/skills/coral-reef-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [earthquake-realtime-map](/docs/skills/earthquake-realtime-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
@@ -72,7 +72,7 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [postgis-poi-address](/docs/skills/postgis-poi-address) | 离线不可用 | A 可用（只缺底图） | 本地库 search_poi 查询正常；点位预览页无底图 |
 | [postgis-service-cli](/docs/skills/postgis-service-cli) | 离线可用 | D 完整 | 内网矢量瓦片画出香港要素和地名 |
 | [protected-area-map](/docs/skills/protected-area-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
-| [route-navigation](/docs/skills/route-navigation) | 离线不可用 | D 完整 | 网关 pgRouting 路线 + gaode 底图；地理编码仍走天地图（离线定位用预置/坐标） |
+| [route-navigation](/docs/skills/route-navigation) | 离线不可用 | D 完整 | 网关 pgRouting（含全国骨架跨省）+ gaode 底图；地理编码仍走天地图 |
 | [satellite-tracker-map](/docs/skills/satellite-tracker-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [self-driving-escape-map](/docs/skills/self-driving-escape-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [self-improving-agent](/docs/skills/self-improving-agent) | 不适用 | D 完整 | 自进化 Agent 演示页完整（非地图） |
