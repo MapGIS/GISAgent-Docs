@@ -4,7 +4,7 @@ sidebarTitle: "总览"
 description: "175 断网环境逐个技能实测：能不能出图、缺什么、被拦了哪些公网请求"
 ---
 
-> 一句话结论：**77** 个技能里，**50** 个离线可用，**9** 个部分可用，**15** 个离线不可用，**3** 个是公共库或未实测。
+> 一句话结论：**76** 个技能里，**50** 个离线可用，**9** 个部分可用，**14** 个离线不可用，**3** 个是公共库或未实测。
 > **2026-12-13 起底图已改走内网 postgis-gateway（`gaode_vec`）**：32 个出图技能里 **29 页断网能显示底图**，页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
 
 > **三级口径**：L1 数据离线（快照/内置数据）→ L2 底图离线（网关瓦片）→ L3 完全离线（打开页面无任何公网请求）。当前 32 例中 29 例到 L2、0 例到 L3；历史图、短临雷达、SWPC 图片、台风详情、徒步高程 5 类仍要公网。详见 `gisagent/openspec/changes/unittest/OFFLINE-ACCEPTANCE-LEVELS.md`。
@@ -29,8 +29,8 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 
 | 主机 | 用途 | 涉及技能 | 请求数 |
 | :--- | :--- | ---: | ---: |
-| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 14 | 772 |
-| s3.amazonaws.com | AWS Terrarium 高程瓦片 | 3 | 94 |
+| 天地图瓦片 t0–t7.tianditu.gov.cn | 底图（矢量 / 影像 / 注记） | 13 | 714 |
+| s3.amazonaws.com | AWS Terrarium 高程瓦片 | 2 | 69 |
 | gibs.earthdata.nasa.gov | NASA GIBS 影像（夜光 / NDVI） | 2 | 36 |
 | services.swpc.noaa.gov | NOAA SWPC 空间天气产品图 | 2 | 11 |
 | wayback.maptiles.arcgis.com | Esri Wayback 历史影像 | 1 | 32 |
@@ -111,7 +111,7 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [tianditu-geocoder](/docs/skills/tianditu-geocoder) | 部分离线 | — | 离线地理编码只覆盖预录地名 |
 | [ui-ux-pro-max/ui-ux-pro-max](/docs/skills/ui-ux-pro-max-ui-ux-pro-max) | 离线不可用 | D 完整 | GeoVista 设计方案页完整 |
 
-## 🔴 离线不可用（15）
+## 🔴 离线不可用（14）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -127,7 +127,6 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [nowcasting-map](/docs/skills/nowcasting-map) | 离线不可用 | B 主体缺失 | 网关 gaode_vec 底图；仍请求 雷达图块（tilecache.rainviewer.com） |
 | [postgis-poi-address](/docs/skills/postgis-poi-address) | 离线不可用 | — | 部署或数据库缺件（与离线无关） |
 | [route-navigation](/docs/skills/route-navigation) | 离线不可用 | B 主体缺失 | 白底空地图，只有起终点输入框，无路线 |
-| [sld-dem-terrain](/docs/skills/sld-dem-terrain) | 不适用 | B 主体缺失 | 黑底无地形，只有一个山峰标注和控制面板（AWS 高程瓦片被拦） |
 | [stylized-3d-city-map](/docs/skills/stylized-3d-city-map) | 离线不可用 | — | 部署或数据库缺件（与离线无关） |
 | [tianditu-1m-atlas](/docs/skills/tianditu-1m-atlas) | 离线不可用 | — | 部署或数据库缺件（与离线无关） |
 
