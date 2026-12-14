@@ -184,6 +184,7 @@
               "docs/skills/china-airport-map",
               "docs/skills/china-historical-map",
               "docs/skills/china-metro-map",
+              "docs/skills/city-isochrone-map",
               "docs/skills/cobalt-mine-map",
               "docs/skills/coral-reef-map",
               "docs/skills/earthquake-realtime-map",
@@ -257,7 +258,6 @@
             "pages": [
               "docs/skills/arnis-earth",
               "docs/skills/atlas-earth",
-              "docs/skills/city-isochrone-map",
               "docs/skills/diorama-city-map"
             ]
           },

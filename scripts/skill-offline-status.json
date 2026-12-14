@@ -176,50 +176,14 @@
         "err": "页面加载时不请求公网（底图除外）"
       },
       "pw": {
-        "cat": "B",
-        "desc": "只有面板和黑底，无等时圈（要点起点在线计算）",
+        "run": "12-14 r6",
+        "cat": "D",
+        "desc": "网关 POST /isochrone（pgr_drivingDistance + 凹包）；底图 gaode_vec；等时圈不再打 Valhalla",
         "ok": true,
-        "sec": 43,
+        "sec": 102,
         "tries": 1,
         "preview": "wuhan-isochrone.html",
-        "blocked": {
-          "t6.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t5.tianditu.gov.cn": {
-            "n": 6,
-            "types": {
-              "fetch": 6
-            }
-          },
-          "t7.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t4.tianditu.gov.cn": {
-            "n": 4,
-            "types": {
-              "fetch": 4
-            }
-          },
-          "t0.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          },
-          "t3.tianditu.gov.cn": {
-            "n": 2,
-            "types": {
-              "fetch": 2
-            }
-          }
-        }
+        "blocked": {}
       },
       "matrix": {
         "level": "L2/L4",
@@ -231,7 +195,7 @@
         "packed": "不爬，应自建"
       },
       "data": null,
-      "rollup": "fail"
+      "rollup": "ok"
     },
     {
       "id": "classic-hiking-route-map",
