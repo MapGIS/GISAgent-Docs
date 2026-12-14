@@ -9,6 +9,8 @@ title: 离线部署
 > 数字来自 2026-11-25 对 `skills/` 的重扫，并计入 2026-11-26 的残留修复与专题预抓落地。逐技能矩阵见本章「逐技能统计」，事实源 `openspec/changes/offline-skill-network-deps-refresh/artifacts/SKILL-MATRIX.md`。
 > 专题数据（不含瓦片）已落到打包机 `/data/dataset/gisagent`（936 文件 / 133.1 MiB / 32 技能目录），**尚未打进交付 tar**。天地图 / Terrarium / GIBS / Overture / 路由按策略不爬。
 > 逐技能**实测**状态（2026-12-06 在 175 断网环境跑 SKILL.md 与浏览器断网 Playwright，含截图）见 [技能离线](/docs/skills)。
+>
+> **2026-12-13 更新（r5 复测）**：32 个出图技能已把生成页的天地图 / CARTO / 高德公网瓦片统一改走内网 `postgis-gateway` 的 `gaode_vec`，**29/32 页断网能显示底图**，页面 HTML 里天地图引用为 0。下表 L1–L6 仍是 11-25 静态扫描口径，保留作对照；逐技能现状以 [技能离线](/docs/skills) 为准。应用外壳（首页/工作台）自己的世界底图仍走天地图，断网时首页那层是空的。
 
 离线部署时最容易踩的坑是：只盯着“数据取不到”，却发现页面连地图都渲染不出来。原因分属不同环节——页面能不能起来取决于前端库，地图有没有背景取决于底图瓦片，标注有没有文字取决于字体服务，图上有没有内容才取决于数据接口。本章按这四个环节统计，并单独列出哪些数据可以提前爬取。
 
@@ -151,6 +153,8 @@ title: 离线部署
 
 ## L2 底图瓦片需要外网（44 个）
 
+> 2026-12-13：清单里属于「32 个出图技能」的 22 个已改走网关 `gaode_vec`（网关提供河北 MBTiles，按现场区域扩图即可）；其余技能与应用外壳仍按本节处理。
+
 命中技能：`3d-building-map`、`3d-terrain-map`、`arnis-earth`、`atlas-earth`、`biodiversity-map`、`change-detection-map`、`china-airport-map`、`china-historical-map`、`china-metro-map`、`chinese-painting-map`、`city-isochrone-map`、`classic-hiking-route-map`、`cobalt-mine-map`、`coral-reef-map`、`earthquake-realtime-map`、`energy-facility-map`、`eonet-event-map`、`fishing-zone-map`、`flight-tracker-map`、`gaussian-earth`、`ndvi-vegetation-map`、`nightlight-map`、`nowcasting-map`、`ocean-current-map`、`openmeteo-contour-forecast-map`、`osint-command-dashboard`、`personal-footprint-map`、`poi-heatmap-map`、`postgis-poi-address`（预览页）、`protected-area-map`、`route-navigation`、`satellite-tracker-map`、`sea-level-rise-map`、`self-driving-escape-map`、`shipping-ais-map`、`sld-natural-resources`（intl 样例 OSM）、`space-weather-aurora-map`、`stac-browser-map`、`statistical-thematic-map`、`storymap-template`、`submarine-cable-map`、`tide-gauge-map`、`typhoon-track-map`、`weather-visualization-map`。
 
 离线表现是“图层逻辑正常、背景全空”。
@@ -167,7 +171,7 @@ title: 离线部署
 处置：
 
 1. **密钥与网络分开确认**。有外网但 key 失效，是鉴权错误；没外网，是请求根本不通。
-2. **按交付 bbox 爬一份天地图**，接到本地瓦片服务或 gateway。技能已有 `--tk`、`--gateway`、`--tileserv`。
+2. **按交付 bbox 扩网关的 `gaode_vec` 覆盖**（32 个出图技能已默认走网关）；没接网关的旧页面才需要按 bbox 爬天地图。技能已有 `--tk`、`--gateway`、`--tileserv`。
 3. **确无本地底图时改成无底图专题图**，不要留着在线瓦片地址转圈。
 
 `maplibre-common` / `cesium-common` 自身是 L6，但 `references/tianditu.md` 的示例仍是公网天地图，会带偏新页面。这两份说明已加上离线改走本地瓦片的约束。
@@ -288,13 +292,13 @@ ui-ux（7 个嵌套技能现全部无 Google Fonts 运行依赖）：`banner-des
 ## 部署检查清单
 
 1. 确认产品 `/lib/maplibre/5.24.0`、`/lib/cesium/1.122`、`/lib/fonts` 在位。页面不应再请求 unpkg 或 Google Fonts。
-2. 按现场 bbox 爬天地图，注入本地瓦片服务。底图请求应留在内网。
+2. 确认网关 `gaode_vec` 已覆盖现场区域（r5 实测 29/32 页断网有底图）；未接网关的旧页面按现场 bbox 补瓦片。
 3. 能自建的先自建：路由、`postgis-poi-address`、本地 Overpass。
 4. 专题包已在 `/data/dataset/gisagent`，随离线包分发时按技能目录拷入。瓦片和 Overture 仍按现场 bbox 另做。实时技能写截止时刻。
 5. 新生成页面不要照抄 `maplibre-common` / `cesium-common` 的公网天地图示例。
 6. 回归：逐个技能打开产物，确认无外部请求、有底图、有标注、有数据。
 
-落地顺序：机器和网络按[部署方案与前提](/docs/offline-deploy-plan)打通之后，**先处理天地图底图与可预抓数据**，不要再把 L1 前端库当第一优先级。
+落地顺序：机器和网络按[部署方案与前提](/docs/offline-deploy-plan)打通之后，**先确认网关 `gaode_vec` 的区域覆盖与可预抓数据**，再处理应用外壳底图和少量仍要公网瓦片的技能；不要再把 L1 前端库当第一优先级。
 
 ## 边界与例外
 
