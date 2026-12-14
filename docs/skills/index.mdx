@@ -4,8 +4,8 @@ sidebarTitle: "总览"
 description: "175 断网环境逐个技能实测：能不能出图、缺什么、被拦了哪些公网请求"
 ---
 
-> 一句话结论：**76** 个技能里，**61** 个离线可用，**9** 个部分可用，**3** 个离线不可用，**3** 个是公共库或未实测。
-> **2026-12-13/14 两轮接线后，底图与专题瓦片已改走内网 postgis-gateway**：42 个出图技能里 **38 页断网能显示底图**（r5 32 例 29 页 + r6 10 例 9 页；r7 用 qwen3.7-plus 复测 11 例全通过），页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
+> 一句话结论：**76** 个技能里，**63** 个离线可用，**9** 个部分可用，**1** 个离线不可用，**3** 个是公共库或未实测。
+> **2026-12-13/14 三轮接线后，底图与专题瓦片已改走内网 postgis-gateway**：浏览器断网实测的出图技能里，除 poi（无底图）和 diorama（取数失败）外都能离线出页/出底图（r5 32 例 29 页；r6 10 例 9 页；r7/r8 新接线的 3 个技能全部出页，qwen3.7-plus 复测），页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
 
 > **三级口径**：L1 数据离线（快照/内置数据）→ L2 底图离线（网关瓦片）→ L3 完全离线（打开页面无任何公网请求）。当前 42 例中 38 例到 L2、0 例到 L3；历史图、短临雷达、SWPC 图片、台风详情、徒步高程 5 类仍要公网。详见 `gisagent/openspec/changes/unittest/OFFLINE-ACCEPTANCE-LEVELS.md`。
 
@@ -37,13 +37,15 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 
 > 表内统计混有 12-06 与 12-13 两轮数据。**12-13 r5 的 32 个出图技能页面已不再请求天地图瓦片**；表里的天地图一行来自 12-06 的其它技能与应用外壳。
 
-## 🟢 离线可用（61）
+## 🟢 离线可用（63）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
 | [3d-building-map](/docs/skills/3d-building-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [3d-terrain-map](/docs/skills/3d-terrain-map) | 离线不可用 | D 完整 | 网关 terrarium DEM + gaode_vec 底图；页面加载无公网请求 |
 | [3dtiles-cli](/docs/skills/3dtiles-cli) | 离线可用 | A 可用（只缺底图） | 中环 1275 栋白模 3D 建筑完整，纯蓝背景 |
+| [arnis-earth](/docs/skills/arnis-earth) | 离线不可用 | D 完整 | 网关 Overture 河北 PMTiles（/overture/hebei）+ 本地地标定位；页面无 S3 请求 |
+| [atlas-earth](/docs/skills/atlas-earth) | 离线不可用 | D 完整 | 网关 Overture 河北 PMTiles（/overture/hebei）+ Cesium 三维场景；页面无 S3 请求 |
 | [biodiversity-map](/docs/skills/biodiversity-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [change-detection-map](/docs/skills/change-detection-map) | 部分离线 | D 完整 | 网关 Wayback 河北两期（2014-02 / 2026-11）；离线地理编码不可用，--place 走坐标 |
 | [china-airport-map](/docs/skills/china-airport-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
@@ -117,13 +119,11 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [tianditu-geocoder](/docs/skills/tianditu-geocoder) | 部分离线 | — | 离线地理编码只覆盖预录地名 |
 | [ui-ux-pro-max/ui-ux-pro-max](/docs/skills/ui-ux-pro-max-ui-ux-pro-max) | 离线不可用 | D 完整 | GeoVista 设计方案页完整 |
 
-## 🔴 离线不可用（3）
+## 🔴 离线不可用（1）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
-| [arnis-earth](/docs/skills/arnis-earth) | 离线不可用 | — | 主体图层是公网瓦片（P3） |
-| [atlas-earth](/docs/skills/atlas-earth) | 离线不可用 | — | 主体图层是公网瓦片（P3） |
-| [diorama-city-map](/docs/skills/diorama-city-map) | 离线不可用 | — | 主体图层是公网瓦片（P3） |
+| [diorama-city-map](/docs/skills/diorama-city-map) | 离线不可用 | C 无页面 | 离线取数失败：Overture/OSM 数据源不可用，脚本退出码 3；待补 diorama 数据源 |
 
 ## ⚪ 公共库 / 未实测（3）
 

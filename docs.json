@@ -179,6 +179,8 @@
               "docs/skills/3d-building-map",
               "docs/skills/3d-terrain-map",
               "docs/skills/3dtiles-cli",
+              "docs/skills/arnis-earth",
+              "docs/skills/atlas-earth",
               "docs/skills/biodiversity-map",
               "docs/skills/change-detection-map",
               "docs/skills/china-airport-map",
@@ -256,8 +258,6 @@
           {
             "group": "🔴 离线不可用",
             "pages": [
-              "docs/skills/arnis-earth",
-              "docs/skills/atlas-earth",
               "docs/skills/diorama-city-map"
             ]
           },

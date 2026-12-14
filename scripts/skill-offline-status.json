@@ -53,7 +53,16 @@
         "reason": "主体图层是公网瓦片（P3）",
         "err": "页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(36)"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-14 r8 · qwen3.7-plus",
+        "cat": "D",
+        "desc": "网关 Overture 河北 PMTiles（/overture/hebei）+ 本地地标定位；页面无 S3 请求",
+        "ok": true,
+        "sec": 55,
+        "tries": 1,
+        "preview": "arnis.html",
+        "blocked": {}
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -64,7 +73,7 @@
         "packed": "Overture 未抓"
       },
       "data": null,
-      "rollup": "fail"
+      "rollup": "ok"
     },
     {
       "id": "atlas-earth",
@@ -78,7 +87,16 @@
         "reason": "主体图层是公网瓦片（P3）",
         "err": "页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(2)"
       },
-      "pw": null,
+      "pw": {
+        "run": "12-14 r8 · qwen3.7-plus",
+        "cat": "D",
+        "desc": "网关 Overture 河北 PMTiles（/overture/hebei）+ Cesium 三维场景；页面无 S3 请求",
+        "ok": true,
+        "sec": 84,
+        "tries": 1,
+        "preview": "atlas.html",
+        "blocked": {}
+      },
       "matrix": {
         "level": "L2/L4",
         "lib": "本地",
@@ -89,7 +107,7 @@
         "packed": "Overture 未抓"
       },
       "data": null,
-      "rollup": "fail"
+      "rollup": "ok"
     },
     {
       "id": "change-detection-map",
@@ -254,7 +272,16 @@
         "reason": "主体图层是公网瓦片（P3）",
         "err": ""
       },
-      "pw": null,
+      "pw": {
+        "run": "12-14 r8 · qwen3.7-plus",
+        "cat": "C",
+        "desc": "离线取数失败：Overture/OSM 数据源不可用，脚本退出码 3；待补 diorama 数据源",
+        "ok": true,
+        "sec": 234,
+        "tries": 1,
+        "preview": null,
+        "blocked": {}
+      },
       "matrix": null,
       "data": null,
       "rollup": "fail"
