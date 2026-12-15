@@ -4,9 +4,9 @@ sidebarTitle: "diorama-city-map"
 description: "城市微缩沙盘（手绘等距风格 3D 街区，Canvas 2D）：给地点和范围（默认 400 m），用 OSM/Overture 道路、建筑、绿地生成可旋转、可切四季昼夜、有车流行人和…"
 ---
 
-<Danger>
-**🔴 离线不可用**　断网容器：离线不可用；浏览器断网：C 无页面
-</Danger>
+<Check>
+**🟢 离线可用**　断网容器：离线不可用；浏览器断网：D 完整
+</Check>
 
 **diorama-city-map · 城市微缩沙盘**：城市微缩沙盘（手绘等距风格 3D 街区，Canvas 2D）：给地点和范围（默认 400 m），用 OSM/Overture 道路、建筑、绿地生成可旋转、可切四季昼夜、有车流行人和行道树的单文件 HTML
 
@@ -15,7 +15,7 @@ description: "城市微缩沙盘（手绘等距风格 3D 街区，Canvas 2D）�
 | 来源 | 结果 | 说明 |
 | :--- | :--- | :--- |
 | 断网容器跑 SKILL.md（12-06） | 离线不可用 | 12-06 修复部署后复测：东方明珠已能离线定位；主体建筑取 Overture 公网 PMTiles，断网仍无建筑；原因：主体图层是公网瓦片（P3） |
-| 浏览器断网 Playwright（12-14 r8 · qwen3.7-plus） | C 无页面 | 离线取数失败：Overture/OSM 数据源不可用，脚本退出码 3；待补 diorama 数据源。用例通过，3.9 min，预览 未出现 |
+| 浏览器断网 Playwright（12-15 r9 · qwen3.7-plus） | D 完整 | 离线走本地 Overture（/overture/hebei，建筑 140 + 道路 65、含路名）；OSM 绿地/水系无离线数据。用例通过，1.8 min，预览 diorama.html |
 | 静态扫描（11-25） | — | 不在 70 技能矩阵里 |
 | 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
 

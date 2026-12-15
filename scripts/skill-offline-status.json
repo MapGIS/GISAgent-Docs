@@ -2,7 +2,7 @@
   "generated_at": "2026-12-06T15:17:02.592Z",
   "sources": {
     "review": "175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测）",
-    "pw": "2026-12-13 r5（32 个出图技能）+ 12-14 r6（10 个接线技能）+ 12-14 r7（qwen3.7-plus 复测 11 例，全部通过）浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片已改走 postgis-gateway。",
+    "pw": "2026-12-13 r5（32 例）+ 12-14 r6/r7（新接线）+ 12-14 r8（arnis/atlas/diorama）+ 12-15 r9（全量 44 例，43 首轮通过、stac 模型超时后复测通过；断言要求出页，并记录预览 iframe 运行时公网请求）。浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片改走 postgis-gateway。",
     "matrix": "静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」）",
     "data": "离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致）"
   },
@@ -54,11 +54,11 @@
         "err": "页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(36)"
       },
       "pw": {
-        "run": "12-14 r8 · qwen3.7-plus",
+        "run": "12-15 r9 · qwen3.7-plus",
         "cat": "D",
-        "desc": "网关 Overture 河北 PMTiles（/overture/hebei）+ 本地地标定位；页面无 S3 请求",
+        "desc": "网关 Overture 河北 PMTiles + Cesium；底图离线走网关 gaode_vec（无 arcgis 请求）",
         "ok": true,
-        "sec": 55,
+        "sec": 34,
         "tries": 1,
         "preview": "arnis.html",
         "blocked": {}
@@ -88,11 +88,11 @@
         "err": "页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(2)"
       },
       "pw": {
-        "run": "12-14 r8 · qwen3.7-plus",
+        "run": "12-15 r9 · qwen3.7-plus",
         "cat": "D",
-        "desc": "网关 Overture 河北 PMTiles（/overture/hebei）+ Cesium 三维场景；页面无 S3 请求",
+        "desc": "网关 Overture 河北 PMTiles + Cesium 三维场景；底图离线走网关 gaode_vec（无 arcgis 请求）",
         "ok": true,
-        "sec": 84,
+        "sec": 210,
         "tries": 1,
         "preview": "atlas.html",
         "blocked": {}
@@ -273,18 +273,18 @@
         "err": ""
       },
       "pw": {
-        "run": "12-14 r8 · qwen3.7-plus",
-        "cat": "C",
-        "desc": "离线取数失败：Overture/OSM 数据源不可用，脚本退出码 3；待补 diorama 数据源",
+        "run": "12-15 r9 · qwen3.7-plus",
+        "cat": "D",
+        "desc": "离线走本地 Overture（/overture/hebei，建筑 140 + 道路 65、含路名）；OSM 绿地/水系无离线数据",
         "ok": true,
-        "sec": 234,
+        "sec": 108,
         "tries": 1,
-        "preview": null,
+        "preview": "diorama.html",
         "blocked": {}
       },
       "matrix": null,
       "data": null,
-      "rollup": "fail"
+      "rollup": "ok"
     },
     {
       "id": "energy-facility-map",

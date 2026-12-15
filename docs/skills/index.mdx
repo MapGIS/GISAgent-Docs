@@ -4,8 +4,8 @@ sidebarTitle: "总览"
 description: "175 断网环境逐个技能实测：能不能出图、缺什么、被拦了哪些公网请求"
 ---
 
-> 一句话结论：**76** 个技能里，**64** 个离线可用，**8** 个部分可用，**1** 个离线不可用，**3** 个是公共库或未实测。
-> **2026-12-13/14 三轮接线后，底图与专题瓦片已改走内网 postgis-gateway**：浏览器断网实测的出图技能里，除 poi（无底图）和 diorama（取数失败）外都能离线出页/出底图（r5 32 例 29 页；r6 10 例 9 页；r7/r8 新接线的 3 个技能全部出页，qwen3.7-plus 复测），页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
+> 一句话结论：**76** 个技能里，**65** 个离线可用，**8** 个部分可用，**0** 个离线不可用，**3** 个是公共库或未实测。
+> **2026-12-13~15 接线后，底图与专题瓦片已改走内网 postgis-gateway**：浏览器断网实测的出图技能里，除 poi（无底图）外都能离线出页/出底图（r5 32 例 29 页；r6 10 例 9 页；r7/r8/r9 新接线与全量复测全部出页；r9 44 例首轮 43 通过、stac 模型超时后复测通过），页面 HTML 里天地图瓦片引用为 0。应用外壳（首页/工作台）自己的世界底图仍是天地图，断网时首页那层是空的，属产品层待办。
 
 > **三级口径**：L1 数据离线（快照/内置数据）→ L2 底图离线（网关瓦片）→ L3 完全离线（打开页面无任何公网请求）。当前 42 例中 38 例到 L2、0 例到 L3；历史图、短临雷达、SWPC 图片、台风详情、徒步高程 5 类仍要公网。详见 `gisagent/openspec/changes/unittest/OFFLINE-ACCEPTANCE-LEVELS.md`。
 
@@ -14,7 +14,7 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | 来源 | 做法 |
 | :--- | :--- |
 | 断网容器 | 175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测） |
-| 浏览器断网 | 2026-12-13 r5（32 个出图技能）+ 12-14 r6（10 个接线技能）+ 12-14 r7（qwen3.7-plus 复测 11 例，全部通过）浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片已改走 postgis-gateway。；本轮覆盖 32 个出图技能（其余沿用 12-06），每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
+| 浏览器断网 | 2026-12-13 r5（32 例）+ 12-14 r6/r7（新接线）+ 12-14 r8（arnis/atlas/diorama）+ 12-15 r9（全量 44 例，43 首轮通过、stac 模型超时后复测通过；断言要求出页，并记录预览 iframe 运行时公网请求）。浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片改走 postgis-gateway。；本轮覆盖 32 个出图技能（其余沿用 12-06），每张截图按右侧交付页归为 A 可用（只缺底图）/ B 主体缺失 / C 无页面 / D 完整 |
 | 静态扫描 | 静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」） |
 | 离线数据 | 离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致） |
 
@@ -37,15 +37,15 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 
 > 表内统计混有 12-06 与 12-13 两轮数据。**12-13 r5 的 32 个出图技能页面已不再请求天地图瓦片**；表里的天地图一行来自 12-06 的其它技能与应用外壳。
 
-## 🟢 离线可用（64）
+## 🟢 离线可用（65）
 
 | 技能 | 断网容器 | 浏览器断网 | 说明 |
 | :--- | :--- | :--- | :--- |
 | [3d-building-map](/docs/skills/3d-building-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [3d-terrain-map](/docs/skills/3d-terrain-map) | 离线不可用 | D 完整 | 网关 terrarium DEM + gaode_vec 底图；页面加载无公网请求 |
 | [3dtiles-cli](/docs/skills/3dtiles-cli) | 离线可用 | A 可用（只缺底图） | 中环 1275 栋白模 3D 建筑完整，纯蓝背景 |
-| [arnis-earth](/docs/skills/arnis-earth) | 离线不可用 | D 完整 | 网关 Overture 河北 PMTiles（/overture/hebei）+ 本地地标定位；页面无 S3 请求 |
-| [atlas-earth](/docs/skills/atlas-earth) | 离线不可用 | D 完整 | 网关 Overture 河北 PMTiles（/overture/hebei）+ Cesium 三维场景；页面无 S3 请求 |
+| [arnis-earth](/docs/skills/arnis-earth) | 离线不可用 | D 完整 | 网关 Overture 河北 PMTiles + Cesium；底图离线走网关 gaode_vec（无 arcgis 请求） |
+| [atlas-earth](/docs/skills/atlas-earth) | 离线不可用 | D 完整 | 网关 Overture 河北 PMTiles + Cesium 三维场景；底图离线走网关 gaode_vec（无 arcgis 请求） |
 | [biodiversity-map](/docs/skills/biodiversity-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [change-detection-map](/docs/skills/change-detection-map) | 部分离线 | D 完整 | 网关 Wayback 河北两期（2014-02 / 2026-11）；离线地理编码走本地 1:25 万地名库 |
 | [china-airport-map](/docs/skills/china-airport-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
@@ -54,6 +54,7 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [city-isochrone-map](/docs/skills/city-isochrone-map) | 离线不可用 | D 完整 | 网关 POST /isochrone（pgr_drivingDistance + 凹包）；底图 gaode_vec |
 | [cobalt-mine-map](/docs/skills/cobalt-mine-map) | 部分离线 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [coral-reef-map](/docs/skills/coral-reef-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
+| [diorama-city-map](/docs/skills/diorama-city-map) | 离线不可用 | D 完整 | 离线走本地 Overture（/overture/hebei，建筑 140 + 道路 65、含路名）；OSM 绿地/水系无离线数据 |
 | [earthquake-realtime-map](/docs/skills/earthquake-realtime-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [energy-facility-map](/docs/skills/energy-facility-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
 | [eonet-event-map](/docs/skills/eonet-event-map) | 离线可用 | D 完整 | 网关 gaode_vec 底图；离线快照/内置数据；页面加载无公网请求 |
@@ -118,12 +119,6 @@ description: "175 断网环境逐个技能实测：能不能出图、缺什么�
 | [sld-utility-pipeline](/docs/skills/sld-utility-pipeline) | 离线可用 | C 无页面 | 文字说明六类管线配色，只给预览链接，没有生成页面 |
 | [space-weather-aurora-map](/docs/skills/space-weather-aurora-map) | 离线可用 | B 主体缺失 | 网关 gaode_vec 底图；仍请求 空间天气产品图（services.swpc.noaa.gov） |
 | [ui-ux-pro-max/ui-ux-pro-max](/docs/skills/ui-ux-pro-max-ui-ux-pro-max) | 离线不可用 | D 完整 | GeoVista 设计方案页完整 |
-
-## 🔴 离线不可用（1）
-
-| 技能 | 断网容器 | 浏览器断网 | 说明 |
-| :--- | :--- | :--- | :--- |
-| [diorama-city-map](/docs/skills/diorama-city-map) | 离线不可用 | C 无页面 | 离线取数失败：Overture/OSM 数据源不可用，脚本退出码 3；待补 diorama 数据源 |
 
 ## ⚪ 公共库 / 未实测（3）
 

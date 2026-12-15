@@ -189,6 +189,7 @@
               "docs/skills/city-isochrone-map",
               "docs/skills/cobalt-mine-map",
               "docs/skills/coral-reef-map",
+              "docs/skills/diorama-city-map",
               "docs/skills/earthquake-realtime-map",
               "docs/skills/energy-facility-map",
               "docs/skills/eonet-event-map",
@@ -253,12 +254,6 @@
               "docs/skills/sld-utility-pipeline",
               "docs/skills/space-weather-aurora-map",
               "docs/skills/ui-ux-pro-max-ui-ux-pro-max"
-            ]
-          },
-          {
-            "group": "🔴 离线不可用",
-            "pages": [
-              "docs/skills/diorama-city-map"
             ]
           },
           {

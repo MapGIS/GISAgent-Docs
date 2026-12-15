@@ -15,7 +15,7 @@ description: "我的世界（Minecraft）风格方块城市：读 Overture 建�
 | 来源 | 结果 | 说明 |
 | :--- | :--- | :--- |
 | 断网容器跑 SKILL.md（12-06） | 离线不可用 | 只有方块地面，建筑 0：建筑取 Overture 公网 PMTiles；原因：主体图层是公网瓦片（P3）；报错：页面加载时请求公网：overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com(36) |
-| 浏览器断网 Playwright（12-14 r8 · qwen3.7-plus） | D 完整 | 网关 Overture 河北 PMTiles（/overture/hebei）+ 本地地标定位；页面无 S3 请求。用例通过，55 s，预览 arnis.html |
+| 浏览器断网 Playwright（12-15 r9 · qwen3.7-plus） | D 完整 | 网关 Overture 河北 PMTiles + Cesium；底图离线走网关 gaode_vec（无 arcgis 请求）。用例通过，34 s，预览 arnis.html |
 | 静态扫描（11-25） | L2/L4 | 底图 天地图+Overture；在线数据 Overture PMTiles；预抓 prefetch_dataset；打包机 Overture 未抓 |
 | 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
 
