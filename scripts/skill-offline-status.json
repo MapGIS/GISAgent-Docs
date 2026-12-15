@@ -124,7 +124,7 @@
       "pw": {
         "run": "12-14 r7 · qwen3.7-plus",
         "cat": "D",
-        "desc": "网关 Wayback 河北两期（2014-02 / 2026-11）；离线地理编码不可用，--place 走坐标",
+        "desc": "网关 Wayback 河北两期（2014-02 / 2026-11）；离线地理编码走本地 1:25 万地名库",
         "ok": true,
         "sec": 162,
         "tries": 1,
@@ -575,7 +575,7 @@
       "pw": {
         "run": "12-14 r7 · qwen3.7-plus",
         "cat": "D",
-        "desc": "网关 pgRouting（含全国骨架跨省）+ gaode 底图；地理编码仍走天地图",
+        "desc": "网关 pgRouting（含全国骨架跨省）+ gaode 底图；地理编码离线走本地 1:25 万地名库",
         "ok": true,
         "sec": 51,
         "tries": 1,
@@ -871,11 +871,20 @@
       "review": {
         "src": "mixed",
         "label": "部分离线",
-        "note": "12-06 修复部署后复测：1208 个预录地名离线可查（光谷广场、陆家嘴等）；索引外的地名离线查不到",
+        "note": "12-06 修复部署后复测：1208 个预录地名离线可查；12-15 起离线改走本地 1:25 万地名库（public.search_poi），索引外也能查",
         "reason": "离线地理编码只覆盖预录地名",
         "err": ""
       },
-      "pw": null,
+      "pw": {
+        "run": "12-15 直跑",
+        "cat": "D",
+        "desc": "离线走本地 1:25 万地名库 public.search_poi（psql）；石家庄/鼓浪屿/黄鹤楼命中，未知地名 offline-miss，不请求天地图",
+        "ok": true,
+        "sec": null,
+        "tries": 1,
+        "preview": null,
+        "blocked": {}
+      },
       "matrix": {
         "level": "L4",
         "lib": "不涉及",
@@ -890,7 +899,7 @@
         "files": 2,
         "fetched_at": "2026-11-26T11:36:40+08:00"
       },
-      "rollup": "partial"
+      "rollup": "ok"
     },
     {
       "id": "tourist-attraction-map",

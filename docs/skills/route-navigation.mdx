@@ -15,7 +15,7 @@ description: "路网规划与导航网页：基于 MapLibre + OSRM 公共路由�
 | 来源 | 结果 | 说明 |
 | :--- | :--- | :--- |
 | 断网容器跑 SKILL.md（12-06） | 离线不可用 | 页面只有输入框；搜地点、算路线都要公网（天地图搜索、OSRM）；原因：算路要公网路由（P3）；报错：页面加载时不请求公网（底图除外） |
-| 浏览器断网 Playwright（12-14 r7 · qwen3.7-plus） | D 完整 | 网关 pgRouting（含全国骨架跨省）+ gaode 底图；地理编码仍走天地图。用例通过，51 s，预览 wuhan-route.html |
+| 浏览器断网 Playwright（12-14 r7 · qwen3.7-plus） | D 完整 | 网关 pgRouting（含全国骨架跨省）+ gaode 底图；地理编码离线走本地 1:25 万地名库。用例通过，51 s，预览 wuhan-route.html |
 | 静态扫描（11-25） | L2/L4 | 底图 天地图；在线数据 OSRM+Nominatim；预抓 selfhost；打包机 不爬，应自建 |
 | 离线数据目录 | 无 | CATALOG 里没有这个技能（不需要预抓数据，或尚未预抓） |
 

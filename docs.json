@@ -228,6 +228,7 @@
               "docs/skills/stylized-3d-city-map",
               "docs/skills/submarine-cable-map",
               "docs/skills/tianditu-1m-atlas",
+              "docs/skills/tianditu-geocoder",
               "docs/skills/tide-gauge-map",
               "docs/skills/tourism-heatmap",
               "docs/skills/tourist-attraction-map",
@@ -251,7 +252,6 @@
               "docs/skills/sea-level-rise-map",
               "docs/skills/sld-utility-pipeline",
               "docs/skills/space-weather-aurora-map",
-              "docs/skills/tianditu-geocoder",
               "docs/skills/ui-ux-pro-max-ui-ux-pro-max"
             ]
           },
