@@ -356,8 +356,7 @@
           {
             "group": "用户进站",
             "pages": [
-              "docs/auth/hubeiaihub",
-              "docs/auth/portal-zone"
+              "docs/auth/hubeiaihub"
             ]
           }
         ]
@@ -377,8 +376,5 @@
       "vscode"
     ]
   },
-  "footer": {},
-  "openapi": [
-    "openapi/auth.json"
-  ]
+  "footer": {}
 }
