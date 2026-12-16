@@ -1,6 +1,6 @@
 ---
 title: 添加自定义 MCP
-description: 在 GIS Agent（含离线部署）中新增一个自定义 MCP（Model Context Protocol）服务的教程：remote HTTP 与 local/stdio 两种形态、镜像内置、端口预留、opencode.json 与各 CLI settings.json 登记、secret 卫生、离线部署、L1 热更新与验证。
+description: 在 GIS Agent（含离线部署）中新增一个自定义 MCP（Model Context Protocol）服务的教程：remote HTTP 与 local/stdio 两种形态、传输协议要求（Streamable HTTP）、镜像内置、端口预留、opencode.json 与各 CLI 登记、secret 卫生、离线部署、L1 热更新与验证。
 ---
 
 # 如何添加一个自定义 MCP 服务
@@ -24,6 +24,28 @@ GIS Agent 支持两种 MCP，按需选一种：
 > 下面以内置的 `knowledgecli`（remote）作为参照实现讲解。你新增自己的 MCP 时，把 `knowledgecli`
 > 换成你自己的 id（如 `hello`）、把服务与端口换成你自己的即可。
 
+## 传输协议要求（remote HTTP 必读）
+
+`agent-opencode` 镜像里的 OpenCode 是 **2.x（当前锁定 2.4.4）**，它连接 remote MCP **只用
+Streamable HTTP**：直接 `POST /mcp` 发 JSON-RPC，不会先 `GET /mcp` 建 SSE 流。所以你的服务必须能
+响应**不带 `sessionId` 的 `POST /mcp`**。
+
+- 只实现了旧 SSE（`GET /mcp` 建流 → `POST /mcp?sessionId=…`）的服务，在 OpenCode 里会显示
+  `failed`，错误形如 `Error POSTing to endpoint: {"error":"unknown_session"} (HTTP 404)`。
+- Claude Code 的 HTTP 客户端在 Streamable 失败后会**自动回退到 SSE**，所以"Claude 能连上"
+  **不能**证明 OpenCode 也能连上，必须单独核对。
+- 需要支持龙芯（loong64）时，**不要**用 SDK 的 `StreamableHTTPServerTransport`：它依赖
+  `@hono/node-server`，在 loong64 的 Node 20.15 上运行会崩溃。模板工程和内置 knowledge-mcp
+  都是手写 JSON-RPC 派发（`initialize` / `ping` / `tools/list` / `tools/call`），同时保留旧 SSE
+  兼容。
+- 自检（从 gisagent 容器网络，返回 `200` 且正文是 `initialize` 的 JSON-RPC 结果即合格）：
+
+  ```bash
+  docker exec mapgis-ai-gisagent sh -lc 'curl -s -w "\nhttp_code=%{http_code}\n" -X POST http://hello-mcp:18090/mcp \
+    -H "content-type: application/json" -H "accept: application/json, text/event-stream" \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{},\"clientInfo\":{\"name\":\"probe\",\"version\":\"0\"}}}"'
+  ```
+
 ## 关键约束（离线部署）
 
 - **镜像必须内置**：remote MCP 的服务镜像要加入 `package.sh` 的镜像清单，被 `docker save` 导出、
@@ -34,9 +56,9 @@ GIS Agent 支持两种 MCP，按需选一种：
 - **secret 卫生**：MCP 若需鉴权 key，一律走 `config/local/secrets/<ENV_KEY>`（file 后端）或 ASE，
   在配置里用 `${env.X}` 引用，**绝不写死**进目录 / 镜像 / 文档；并纳入 `verify-no-secret-literals.sh`
   扫描。
-- **多 CLI 对齐**：Agent 侧除了 OpenCode，还有 `.claude` / `.qwen` / `.qoder` 各自的
-  `settings.json`。新 MCP 需在 `opencode.json` 与各 CLI 的 `mcpServers` 里都登记，指向同一服务，
-  否则换 Agent 内核时工具不一致。
+- **多 CLI 对齐**：Agent 侧除了 OpenCode，还有 Claude / Qwen / Qoder，它们**不读**
+  `OPENCODE_CONFIG_CONTENT`，各有自己的 MCP 配置位置（见第 5 步）。只在 `opencode.json` 登记，
+  换 Agent 内核时就没有这个工具。
 
 ## MCP 生效链路（一条）
 
@@ -47,7 +69,7 @@ MCP 服务（remote 镜像 / stdio npm 包）
             └─ config/opencode/opencode.json  mcp.<id>
                  └─ rewrite_staged_agent_model_config → OPENCODE_CONFIG_CONTENT.mcp
                       └─ ACP 运行实例实时读取（对话内可见该 MCP 的工具）
-            └─ 各 CLI settings.json 的 mcpServers 指向同一服务（.claude/.qwen/.qoder）
+            └─ Claude：~/.claude.json 的 mcpServers；Qwen / Qoder：各自 settings.json（见第 5 步）
 ```
 
 要点：任何 `opencode.json` 的 `mcp` 变更，只有被 `rewrite_staged_agent_model_config` 同步进
@@ -69,8 +91,11 @@ MCP 服务（remote 镜像 / stdio npm 包）
 > **模板工程**：官方在 `gisagent/custom/mcp/hello-mcp/` 提供了一个**最小但完整的 remote HTTP MCP
 > 模板工程**（Node.js + `@modelcontextprotocol/sdk`、`/health` + `/mcp`、内部端口 `18090`），
 > 包含 `package.json`、`package-lock.json`、`tsconfig.json`、`src/index.ts`、`Dockerfile`、`README.md`。
-> 你可以直接复制
-> 这个目录改造成自己的 MCP 服务。
+> `/mcp` 同时支持 Streamable HTTP（裸 `POST /mcp`，OpenCode 2.x 用这种）与旧 SSE，满足上文
+> "传输协议要求"。你可以直接复制这个目录改造成自己的 MCP 服务。
+>
+> 2026-12-16 以前的模板只支持旧 SSE，在 OpenCode 2.4.4 里连不上；从旧模板复制出去的服务需要按
+> 新版 `src/index.ts` 补上 `POST /mcp` 的处理。
 
 ### 1. 备好 MCP 服务镜像
 
@@ -129,11 +154,52 @@ MCP 服务（remote 镜像 / stdio npm 包）
 
 `url` 用**服务名 + 内部端口**（Docker 内网解析），不是 `localhost`。
 
-### 5. 对齐各 CLI 的 `mcpServers`
+### 5. 对齐其它 CLI 的 MCP 配置
 
-在 `package.sh` 重写 `.claude` / `.qwen` / `.qoder` 的 `settings.json` 的段落里，为 `hello`
-增加同名 server，指向同一内部 URL（照 `knowledgecli` 现有写法复制一份）。这样换用 Claude / Qwen /
-Qoder 内核时也能看到该工具。
+OpenCode 以外的内核不读 `OPENCODE_CONFIG_CONTENT`，要分别登记：
+
+- **Claude**：Claude Code 只从 `~/.claude.json`（或项目内 `.mcp.json`）读 `mcpServers`，
+  **不读** `settings.json` 里的 `mcpServers`。`package.sh` 里写死了 knowledge 的 Claude 配置，
+  名字是 `knowledge`（不是 `knowledgecli`），`type` 为 `http`：
+  - bundle 根目录 `.claude.json` 由 `package.sh` 用 heredoc 直接生成；
+  - `config/.claude/settings.json` 由 `rewrite_staged_claude_settings_from_env` /
+    `update_claude_settings_file` 重写，其中还有一行 `servers.pop("hello", None)`。
+
+  所以只改 `config/.claude/settings.json` 会在打包时被覆盖，名字叫 `hello` 的条目还会被删掉。
+  要加新 MCP，需要改 `package.sh` 里这几处，按 knowledge 的写法加一项。
+
+  部署后，bundle 的 `.claude.json` 会进入 Claude 的种子卷 `gisagent-agent-claude-home`。gisagent
+  每次拉起 Claude 会话时，会把种子 `.claude.json` 的 `mcpServers` 合并进该用户 home 里的
+  `~/.claude.json`：同名条目以种子为准，用户自己加的条目和文件里的其它字段保留。所以新用户和老用户
+  都会在**下一次新建会话**时拿到新 MCP；从种子里删掉的条目不会自动从老用户 home 里删除。
+- **Qwen / Qoder**：当前离线包里 `.qwen/settings.json`、`.qoder-cn/settings.json` 都**没有**
+  `mcpServers`（连 knowledge 也没有），`package.sh` 也不会写。需要时在仓库
+  `config/.qwen/settings.json`、`config/.qoder/settings.json` 按各 CLI 自己的格式加，
+  加完要在对应内核里单独核对（这两条尚未实测）。
+
+<Warning>
+  旧版 gisagent 镜像（含 20261215 离线包）有一个问题：通过 Web UI 发起的 **Claude 会话加载不到任何
+  MCP**，包括内置 knowledge。原因是会话容器启动时，agent-claude 的 entrypoint 先创建了空的
+  `~/.claude.json`，随后 gisagent 用 `cp -an` 拷贝种子 home，而 `cp -an` 不覆盖已有文件，种子里带
+  `mcpServers` 的 `.claude.json` 就被挡掉了。新版 gisagent 在拷贝之后增加了上面说的 `mcpServers`
+  合并（2026-12-16 起，代码见 `src/acp/home-seed.ts`）。现场仍是旧镜像时，升级 gisagent 镜像即可，
+  无需改 agent 镜像或用户数据；升级前请以 OpenCode 内核验收 MCP。
+</Warning>
+
+Claude 会话实际加载了哪些 MCP，可以按会话容器的方式核对（种子卷只读挂载，home 用临时目录）：
+
+```bash
+docker run --rm --network gisagent-network --user 1001:1001 \
+  --mount type=volume,src=gisagent-agent-claude-home,dst=/opt/runtime-seed/home,readonly \
+  --tmpfs /home/agent:uid=1001,gid=1001 --tmpfs /tmp agent-claude:latest sh -lc '
+    cp -an /opt/runtime-seed/home/. ~/ 2>/dev/null
+    node -e "const f=require(\"fs\"),s=JSON.parse(f.readFileSync(\"/opt/runtime-seed/home/.claude.json\",\"utf8\")),p=process.env.HOME+\"/.claude.json\",h=JSON.parse(f.readFileSync(p,\"utf8\"));h.mcpServers={...h.mcpServers,...s.mcpServers};f.writeFileSync(p,JSON.stringify(h))"
+    timeout 60 claude mcp list' 2>/dev/null
+# 期望每个 MCP 一行 "<名字>: <url> (HTTP) - ✔ Connected"
+```
+
+这条命令用 `node -e` 手工做了新版 gisagent 启动时的合并，所以检查的是**种子卷配置 + MCP 服务**是否
+正确，与现场 gisagent 是新是旧无关。
 
 ### 6. 打包并生效
 
@@ -166,11 +232,20 @@ stdio 形态无需内网端口，也就不涉及端口预留冲突，但同样�
 若目标机已在运行、只想挂一个 remote MCP 验证或增量上线，**不需要走 `package.sh` 全量重打包**。
 但先要认清生效载体，避免改错文件：
 
-- 运行实例（含 Web UI 每会话拉起的临时 ACP 容器）真正读取的是 gisagent 挂载的
-  **profile** `config/local/agent.local-*.json`（`${GISAGENT_AGENT_CONFIG}`，默认
-  `agent.local-qwen-fable.json`）里 `runtime.env.OPENCODE_CONFIG_CONTENT` 的 `mcp` 段。
+- 运行实例（含 Web UI 每会话拉起的临时 ACP 容器）真正读取的，是 gisagent 挂载成
+  `/workspace/config/agent.json` 的那个**载体文件**里 `agent-opencode` 块的
+  `runtime.env.OPENCODE_CONFIG_CONTENT` 的 `mcp` 段。Compose 写法是
+  `${GISAGENT_AGENT_CONFIG:-./config/agent.json}`：`.env` 没设 `GISAGENT_AGENT_CONFIG` 时就是
+  bundle 的 `config/agent.json`（20261215 离线包即如此），设了才是 `config/local/agent.local-*.json`。
+  **先查清再改**：
+
+  ```bash
+  docker inspect mapgis-ai-gisagent \
+    --format '{{range .Mounts}}{{if eq .Destination "/workspace/config/agent.json"}}{{.Source}}{{end}}{{end}}'
+  ```
+
 - bundle 的 `config/opencode/opencode.json` 是**打包期源文件**，经
-  `rewrite_staged_agent_model_config` 同步进上面的 profile；只改它、不热更也不重启，
+  `rewrite_staged_agent_model_config` 同步进载体文件；只改它、不热更也不重启，
   对正在运行的会话**无效**。
 - 变更后必须**新建会话**验证（旧会话缓存工具快照）。
 
@@ -190,10 +265,11 @@ docker compose up -d hello-mcp
 # 2) 从 gisagent 容器网络确认服务可达（端口换成你的；gisagent 镜像里有 curl，没有 wget）
 docker exec mapgis-ai-gisagent sh -lc 'curl -s -o /dev/null -w "http_code=%{http_code}\n" http://hello-mcp:18090/health'
 
-# 3) 备份后，在挂载 profile config/local/agent.local-*.json 的
+# 3) 备份后，在上面 docker inspect 查到的载体文件里，
 #    runtime.env.OPENCODE_CONFIG_CONTENT（一段内嵌 JSON 字符串）的 mcp 里
 #    增加一项：{"hello": {"type": "remote", "url": "http://hello-mcp:18090/mcp", "enabled": true}}
-#    agent-opencode 与 agent-claude 两个块都要加
+#    agent-opencode 块是 OpenCode 实际读的；agent-claude 块 Claude 并不读
+#    （打包时也会被 opencode.json 的 mcp 覆盖），为了两块一致可以一起加
 
 # 4) 只定向重启生效的两个服务，不动其它容器
 docker compose restart gisagent agent-opencode
@@ -204,11 +280,12 @@ docker compose restart gisagent agent-opencode
 `docker-hot-update` 框架把更新分为 L0~L3：**L0** 免重启刷卷（用于 SKILL 同步），**L1** 配置
 热更（MCP 注册就是这一层），**L2** 单镜像热更，**L3** 全量 bundle 冷更。
 
-开发机改好 profile 后打包（`scripts/package-hotfix.sh`）：
+开发机改好载体文件后打包（`scripts/package-hotfix.sh`）。`--config` 要写**目标机实际挂载的那个
+文件**（见上文 `docker inspect`），下例按 `.env` 未设 `GISAGENT_AGENT_CONFIG` 的情况写：
 
 ```bash
 bash scripts/package-hotfix.sh --layer L1 \
-  --config config/local/agent.local-qwen-fable.json:config/local/agent.local-qwen-fable.json \
+  --config config/agent.json:config/agent.json \
   --restart gisagent,agent-opencode \
   --http-check http://<GISAgent主机>:17076/gis/:200
 # 产物: dist/hotfix/gisagent-hotfix-L1-<日期>-<序号>.tar.gz
@@ -227,51 +304,68 @@ bash scripts/hot-update.sh \
 执行器流程：解包校验 → preflight → 备份 → 定向 apply → 健康闸门（`/gis/` 返回 200 才算过），
 失败**自动回滚**；历史记录在 `<栈目录>/.hotfix-backups/hotfix-history.log`。
 
-**撤销热加**：把还原后的 profile 再打一个 L1"还原包"，按同链路 apply 即可（实测清理即此法，
+**撤销热加**：把还原后的载体文件再打一个 L1"还原包"，按同链路 apply 即可（实测清理即此法，
 还原后生效副本回到 `mcp=[hello, knowledgecli]`）。
 
 **若热加的是一个全新 MCP 服务镜像**（不只是注册）：起镜像属 L2（`docker load` 版本化 tag +
 定向 recreate，镜像需已随 bundle 交付或人工 `docker save/scp` 传输）；base 镜像链变化
 （如 `postgiscli`）则必须回 L3 全量。
 
-> 正式交付边界：热更加完别忘了把同一 MCP 登记回仓库 `config/opencode/opencode.json` 与各
-> CLI `settings.json` 的 `mcpServers`，以下一次 `package.sh` 全量包为准——打包门禁会校验
-> 注册面一致性，热更只解决"当场生效"。
+> 正式交付边界：热更加完别忘了把同一 MCP 登记回仓库 `config/opencode/opencode.json`，并按第 5 步
+> 对齐其它 CLI，以下一次 `package.sh` 全量包为准——热更只解决"当场生效"。
 
 ## 验证结果
 
-- **本机快速验证**（看运行实例到底加载了哪些 MCP）：
+- **服务健康**（从 gisagent 容器网络）：`curl -s -o /dev/null -w "%{http_code}\n" http://<mcp服务名>:<内部端口>/health`
+  返回 `200`（gisagent 镜像里有 `curl`，没有 `wget`）。再按上文"传输协议要求"用 `POST /mcp`
+  自检一次。
+- **OpenCode 会话实际加载了哪些 MCP**：按 Web UI 会话容器的方式起一个临时 OpenCode（同镜像、同网络、
+  同一份 `OPENCODE_CONFIG_CONTENT`，取自 gisagent 实际挂载的载体文件），在 bundle 目录执行：
 
   ```bash
-  docker exec agent-opencode sh -lc 'cd /workspace && opencode mcp list'
+  OCC="$(docker exec mapgis-ai-gisagent cat /workspace/config/agent.json \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin)["agent-opencode"]["runtime"]["env"]["OPENCODE_CONFIG_CONTENT"])')"
+  docker run --rm --network gisagent-network --user 1001:1001 \
+    --mount type=volume,src=gisagent-skillpacks,dst=/workspace/skills,readonly \
+    --mount type=volume,src=gisagent-skillpacks-ui-ux,dst=/workspace/skills/ui-ux-pro-max,readonly \
+    --tmpfs /home/agent:uid=1001,gid=1001 --tmpfs /tmp \
+    -e OPENCODE_CONFIG_CONTENT="$OCC" agent-opencode:latest sh -lc '
+      opencode service start >/dev/null 2>&1 & sleep 5
+      opencode api GET /api/skill >/dev/null 2>&1; opencode api GET /api/mcp >/dev/null 2>&1; sleep 15
+      opencode api GET /api/skill | python3 -c "import json,sys; d=json.load(sys.stdin)[\"data\"]; print(\"skills:\", len(d)); print(\" \".join(sorted(s[\"name\"] for s in d)))"
+      opencode api GET /api/mcp   | python3 -c "import json,sys; [print(\"mcp:\", m[\"name\"], m[\"status\"][\"status\"], m[\"status\"].get(\"error\", \"\")) for m in json.load(sys.stdin)[\"data\"]]"
+    ' 2>/dev/null
   ```
 
-  每个服务会带 `connected` / 失败状态。注意 `opencode` 读的是**运行实例当前生效的配置**：聊天 ACP
-  的 `mcp` 来自 `OPENCODE_CONFIG_CONTENT`（由 gisagent 从挂载目录注入，会与全局
-  `~/.config/opencode/opencode.json` 合并）。因此只改仓库 `config/opencode/opencode.json` 不会立刻
-  反映到这条命令——要么"重新打包 → 重启 gisagent → 重建运行实例"，要么按上文
-  "已部署环境就地热加"直接改挂载 profile 并定向重启；只想快速核对，可临时
-  `OPENCODE_CONFIG_CONTENT='{...}' opencode mcp list` 或直接改容器内生效配置。
-
-- **服务健康**（从 gisagent 容器网络）：`curl -s -o /dev/null -w "%{http_code}\n" http://<mcp服务名>:<内部端口>/health`
-  返回 `200`（gisagent 镜像里有 `curl`，没有 `wget`）。
+  期望每个 MCP 一行 `mcp: <id> connected`。说明：
+  - OpenCode 2.x 按目录**懒加载**：第一次查询只触发加载、必定返回空列表，所以上面先"预热"查一次，
+    等 15 秒再查。
+  - **不要用 `opencode mcp list`**：在 2.4.4 里它会回答 `No MCP servers configured`，即使服务端
+    已有 MCP 处于 connected。
+  - 长运行的 `agent-opencode` 容器不是 Web UI 会话用的容器，`docker exec agent-opencode ...`
+    看到的配置不代表会话。
 - **对话可见**：**新建会话**（旧会话缓存工具快照），向 Agent 询问它有哪些工具或直接触发该 MCP 能力。
 
 ## 常见问题
 
 **服务起了，但 Agent 里看不到工具？**
-确认 `opencode.json` 的 `mcp.<id>` 已登记，并且已进入生效载体 `OPENCODE_CONFIG_CONTENT`——
-要么经 `package.sh` 同步进 profile，要么按"已部署环境就地热加"直接改挂载 profile；
-再确认已"重启 gisagent（+ agent-opencode）→ 新建会话"。只改仓库源文件而不热更/重打包，
-运行实例读不到。
+先用上文"验证结果"里的命令看状态：
+- 没有这一行：`mcp.<id>` 没进生效载体。确认已登记进 gisagent 实际挂载的载体文件
+  （`docker inspect` 查），并已"重启 gisagent（+ agent-opencode）→ 新建会话"。只改仓库源文件而
+  不热更 / 重打包，运行实例读不到。
+- 显示 `failed` 且报 `Error POSTing to endpoint ... (HTTP 404)`：服务只实现了旧 SSE，按
+  "传输协议要求"补上 `POST /mcp`。
 
-**`opencode mcp list` 显示 connected，但 Web UI 聊天里 Agent 说工具不存在？**
-这是最常见的原因：Web UI 每个会话启动**临时容器**（`gisagent-agent-opencode-<user>-<session>-<hash>`），
-不是长运行的 `agent-opencode` 容器。临时容器的 `OPENCODE_CONFIG_CONTENT` 来自 gisagent 挂载的
-`config/local/agent.local-*.json`（→ `/workspace/config/agent.json`），**不是**仓库的
-`config/opencode/opencode.json`。如果 `agent.local-*.json` 里的 `OPENCODE_CONFIG_CONTENT` 没有
-包含你的 MCP，Web UI 会话就看不到工具。
-**开发机修复**：更新 `config/local/agent.local-*.json` 的 `OPENCODE_CONFIG_CONTENT`（加入新 MCP），
+**`opencode mcp list` 说 `No MCP servers configured`？**
+这条命令在 OpenCode 2.4.4 里不可靠，即使服务端已有 MCP 处于 connected 也会这么说。改用上文
+"验证结果"里的 `opencode api GET /api/mcp`。
+
+**容器里核对通过，但 Web UI 聊天里 Agent 说工具不存在？**
+Web UI 每个会话启动**临时容器**（`gisagent-agent-opencode-<user>-<session>-<hash>`），不是长运行
+的 `agent-opencode` 容器。临时容器的 `OPENCODE_CONFIG_CONTENT` 来自 gisagent 挂载成
+`/workspace/config/agent.json` 的载体文件，**不是**仓库的 `config/opencode/opencode.json`，
+也不一定是 `config/local/agent.local-*.json`（取决于 `.env` 的 `GISAGENT_AGENT_CONFIG`）。
+**修复**：用 `docker inspect` 查出载体文件，在它的 `OPENCODE_CONFIG_CONTENT` 里加入新 MCP，
 然后 `docker compose restart gisagent`，再新建会话。**不需要 `package.sh`**
 （`package.sh` 仅用于离线 bundle 交付打包）。
 
@@ -286,7 +380,8 @@ unhealthy，检查 healthcheck 命令用的工具在镜像里是否存在——�
 没有 `curl`，healthcheck 要用 `wget`。
 
 **换了 Claude / Qwen 内核后工具没了？**
-只在 `opencode.json` 登记不够，还要在各 CLI 的 `settings.json` `mcpServers` 里对齐同一服务。
+只在 `opencode.json` 登记不够，还要按第 5 步对齐其它 CLI。Claude 会话连 knowledge 都没有时，多半是
+现场 gisagent 还是旧镜像（见第 5 步的提示），升级 gisagent 镜像后新建会话即可。
 
 **MCP 需要密钥？**
 走 `config/local/secrets/<ENV_KEY>` 或 ASE，用 `${env.X}` 引用，绝不写死；纳入

@@ -46,11 +46,22 @@ description: 一句话说明这个技能做什么、以及用户提到哪些关�
 | 目标 | 靠什么生效 | 前置条件 |
 | --- | --- | --- |
 | ① 技能市场可见 | 技能文件同步进运行卷 `/workspace/skills`（系统递归扫描 `SKILL.md`） | 已登录 + 授权包含 `skills_basic` 模块 |
-| ② Agent 对话可调用 | 在**生效载体**的 `skills.paths` 登记该目录：打包路径是 `config/opencode/opencode.json`（经 `package.sh` 同步进 profile），热更路径是直接改挂载 profile `config/local/agent.local-*.json` | 重启 gisagent（+ agent-opencode）+ 新建会话 |
+| ② Agent 对话可调用（OpenCode） | 在**生效载体**的 `skills.paths` 登记该目录：打包路径是 `config/opencode/opencode.json`（经 `package.sh` 同步进载体），热更路径是直接改 gisagent 挂载成 `/workspace/config/agent.json` 的载体文件（见下方说明） | 重启 gisagent（+ agent-opencode）+ 新建会话 |
+| ② Agent 对话可调用（Claude / Qwen / Qoder） | **无需登记**：会话容器启动时，entrypoint 把 `/workspace/skills` 下三层以内的所有 `SKILL.md` 软链到 `~/.claude/skills`、`~/.qwen/skills`、`~/.qoder-cn/skills` | 新建会话 |
 
 一句话结论：
 
-> **只要文件进了卷，技能市场就能看到；要让 Agent 在对话里真正用上它，还需要登记 `skills.paths`。**
+> **只要文件进了卷，技能市场就能看到，Claude / Qwen / Qoder 新会话也能用；OpenCode（默认内核）
+> 还需要登记 `skills.paths`。**
+
+**载体文件是哪一个**：Compose 把 `${GISAGENT_AGENT_CONFIG:-./config/agent.json}` 挂成 gisagent 的
+`/workspace/config/agent.json`。`.env` 没设 `GISAGENT_AGENT_CONFIG` 时就是 bundle 的
+`config/agent.json`（20261215 离线包即如此），设了才是 `config/local/agent.local-*.json`。改之前先查：
+
+```bash
+docker inspect mapgis-ai-gisagent \
+  --format '{{range .Mounts}}{{if eq .Destination "/workspace/config/agent.json"}}{{.Source}}{{end}}{{end}}'
+```
 
 ## 步骤一：在开发机（仓库）里创建技能
 
@@ -85,8 +96,10 @@ description: 一句话说明这个技能做什么、以及用户提到哪些关�
 给 Agent 看的正文：何时使用、具体步骤、输出约定、边界。
 ```
 
-- `name`：技能唯一标识，也是技能市场卡片的标题。用小写字母、数字、连字符。
+- `name`：技能唯一标识，也是技能市场卡片的标题。用小写字母、数字、连字符。**在整个 `skillpacks/`
+  里不能重名**（含各技能包的子目录）：重名时技能市场会出现两张同名卡片，而各 Agent 只保留其中一份。
 - `description`：Agent 判断"什么时候该用这个技能"的依据，务必写清**用途 + 触发场景**。
+  **写成一行**：技能市场按行解析 frontmatter，YAML 多行写法（`>` / `|`）会让卡片只显示一个符号。
 - 正文：写给 Agent 的操作指引，越具体越稳定。技能可以引用同目录下的脚本、模板等文件。
 
 > **参考实现**：`skillpacks/mapgis-custom-skill/` 是另一个常驻参考（纯 `SKILL.md` 无脚本版本），
@@ -109,30 +122,50 @@ description: 一句话说明这个技能做什么、以及用户提到哪些关�
 ```
 
 > 路径是**容器内路径**，固定以 `/workspace/skills/<技能目录名>` 开头，目录名要和第 1 步一致。
-> 如果只需要技能市场显示、不需要对话调用，这一步可以省略。
+> 如果只需要技能市场显示、或只用 Claude / Qwen / Qoder 内核，这一步可以省略；但 `package.sh`
+> 的打包门禁 `verify_skill_registration` 要求 `skillpacks/` 下每个顶层目录都已登记，走全量打包时
+> 仍需登记。
 
-### 3. 本机快速验证（可选，免重打包）
+### 3. 快速验证 OpenCode 能否加载（可选，免重打包）
+
+`agent-opencode` 镜像里的 OpenCode 是 2.x（当前 2.4.4），**旧教程里的 `opencode debug skill` 已经
+不存在**。改为按 Web UI 会话容器的方式起一个临时 OpenCode（同镜像、同网络、同一份
+`OPENCODE_CONFIG_CONTENT`，取自 gisagent 实际挂载的载体文件），在 bundle 目录执行：
 
 ```bash
-docker exec agent-opencode sh -lc 'cd /workspace && opencode debug skill'
+OCC="$(docker exec mapgis-ai-gisagent cat /workspace/config/agent.json \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["agent-opencode"]["runtime"]["env"]["OPENCODE_CONFIG_CONTENT"])')"
+# 想在改文件之前先试登记效果，取消下一行注释，把路径换成你的技能目录
+# OCC="$(python3 -c 'import json,sys; o=json.loads(sys.argv[1]); o["skills"]["paths"].append("/workspace/skills/hello-gis"); print(json.dumps(o))' "$OCC")"
+docker run --rm --network gisagent-network --user 1001:1001 \
+  --mount type=volume,src=gisagent-skillpacks,dst=/workspace/skills,readonly \
+  --mount type=volume,src=gisagent-skillpacks-ui-ux,dst=/workspace/skills/ui-ux-pro-max,readonly \
+  --tmpfs /home/agent:uid=1001,gid=1001 --tmpfs /tmp \
+  -e OPENCODE_CONFIG_CONTENT="$OCC" agent-opencode:latest sh -lc '
+    opencode service start >/dev/null 2>&1 & sleep 5
+    opencode api GET /api/skill >/dev/null 2>&1; opencode api GET /api/mcp >/dev/null 2>&1; sleep 15
+    opencode api GET /api/skill | python3 -c "import json,sys; d=json.load(sys.stdin)[\"data\"]; print(\"skills:\", len(d)); print(\" \".join(sorted(s[\"name\"] for s in d)))"
+    opencode api GET /api/mcp   | python3 -c "import json,sys; [print(\"mcp:\", m[\"name\"], m[\"status\"][\"status\"], m[\"status\"].get(\"error\", \"\")) for m in json.load(sys.stdin)[\"data\"]]"
+  ' 2>/dev/null
 ```
 
-在输出里能看到你的技能 `name` 与 `location`，说明 agent 侧已发现它。
+输出的技能名里有你的 `name`，说明 OpenCode 会话能加载它。说明：
 
-关于"读的是哪份配置"（重要，实测确认）：`opencode debug skill` 与 `opencode mcp list` 读的是
-**运行容器里当前生效的 opencode 配置**——容器内全局 `~/.config/opencode/opencode.json`，并与
-`OPENCODE_CONFIG_CONTENT` 合并；它**不直接读仓库的 `config/opencode/opencode.json`**。
+- OpenCode 2.x 按目录**懒加载**：第一次查询只触发加载、必定返回空列表，所以上面先"预热"查一次，
+  等 15 秒再查。
+- 列表里会多出 OpenCode 自带的 `OpenCode`、`Report`、`Browser` 三项。
+- 长运行的 `agent-opencode` 容器不是 Web UI 会话用的容器，`docker exec agent-opencode ...`
+  看到的配置不代表会话。
 
-- 第 2 步改仓库文件是**交付路径**：要经"重新打包 → 重启 gisagent → 重建运行实例"才进聊天。
-- 想**免重打包**快速核对，把技能目录临时加进容器生效的 `skills.paths`，再验证：
+Claude / Qwen / Qoder 不需要登记，确认软链即可（以 Claude 为例）：
 
-  ```bash
-  docker exec agent-opencode python3 -c 'import json,io; p="/home/agent/.config/opencode/opencode.json"; d=json.load(open(p)); ps=d.setdefault("skills",{}).setdefault("paths",[]); [ps.append("/workspace/skills/hello-gis") for x in [0] if "/workspace/skills/hello-gis" not in ps]; json.dump(d,open(p,"w"))'
-  docker exec agent-opencode sh -lc 'cd /workspace && opencode debug skill'
-  ```
-
-  验证后可把这条临时路径从容器配置里删掉；正式生效仍以改仓库 `config/opencode/opencode.json`
-  并重打包为准。
+```bash
+docker run --rm --user 1001:1001 \
+  --mount type=volume,src=gisagent-skillpacks,dst=/workspace/skills,readonly \
+  --tmpfs /home/agent:uid=1001,gid=1001 --tmpfs /tmp \
+  agent-claude:latest sh -lc 'readlink ~/.claude/skills/hello-gis' 2>/dev/null
+# 期望输出：/workspace/skills/hello-gis
+```
 
 ## 步骤二：部署到目标机
 
@@ -214,18 +247,19 @@ docker compose run --rm skillpacks-sync
 docker exec mapgis-ai-gisagent sh -lc 'ls -l /workspace/skills/hello-gis/SKILL.md'
 ```
 
-到这里，**刷新一次技能市场页面就能看到新技能**（链路①完成）。
+到这里，**刷新一次技能市场页面就能看到新技能**（链路①完成），Claude / Qwen / Qoder 内核的新会话
+也已能用上它。
 
-若还要让 Agent 在对话里用上它（链路②），继续第 4 步登记 `skills.paths`。注意**改对载体**：
-运行实例（含 Web UI 临时容器）读的是挂载 profile `config/local/agent.local-*.json` 里
-`OPENCODE_CONFIG_CONTENT` 的 `skills.paths`，不是 bundle 的 `config/opencode/opencode.json`
-（后者是打包期源文件）：
+若默认的 OpenCode 内核也要在对话里用上它，继续第 4 步登记 `skills.paths`。注意**改对载体**：
+运行实例（含 Web UI 临时容器）读的是 gisagent 挂载成 `/workspace/config/agent.json` 的载体文件里
+`OPENCODE_CONFIG_CONTENT` 的 `skills.paths`（用前文"载体文件是哪一个"的 `docker inspect` 查），
+不是 bundle 的 `config/opencode/opencode.json`（后者是打包期源文件）：
 
 ```bash
-# 4) 备份后，编辑 config/local/agent.local-*.json（${GISAGENT_AGENT_CONFIG} 指向的活跃
-#    profile），在其 runtime.env.OPENCODE_CONFIG_CONTENT（内嵌 JSON 字符串）的
+# 4) 备份后，编辑 docker inspect 查到的载体文件（.env 未设 GISAGENT_AGENT_CONFIG 时
+#    就是 config/agent.json），在其 runtime.env.OPENCODE_CONFIG_CONTENT（内嵌 JSON 字符串）的
 #    skills.paths 数组追加 "/workspace/skills/hello-gis"；
-#    agent-opencode 与 agent-claude 两个块都要加。
+#    agent-opencode 与 agent-claude 两个块都要加（Claude 并不读，但打包门禁会逐块比对）。
 #    同时把同一条路径补进 config/opencode/opencode.json，避免下次重打包丢失。
 
 # 5) 定向重启生效服务，不动其它容器
@@ -238,14 +272,15 @@ docker compose restart gisagent agent-opencode
 ### 方式 C：热更包（L0+L1，带备份与健康闸门，推荐现场增量）
 
 上面的方式 B 手工步骤，对应 `docker-hot-update` 框架的两层：**L0** 刷卷（免重启，等价
-`skillpacks-sync`），**L1** 配置热更（profile 的 `skills.paths` + 定向 restart）。用框架脚本
-可以把"改哪份载体、漏没漏重启"这类人为事故变成自动化：
+`skillpacks-sync`），**L1** 配置热更（载体文件的 `skills.paths` + 定向 restart）。用框架脚本
+可以把"漏没漏重启"这类人为事故变成自动化；`--config` 仍要写**目标机实际挂载的那个文件**，下例按
+`.env` 未设 `GISAGENT_AGENT_CONFIG` 的情况写：
 
 ```bash
-# 开发机：技能目录 + 改好的 profile 打进一个 L0 包 + 一个 L1 包
+# 开发机：技能目录 + 改好的载体文件打进一个 L0 包 + 一个 L1 包
 bash scripts/package-hotfix.sh --layer L0 --skills hello-gis
 bash scripts/package-hotfix.sh --layer L1 \
-  --config config/local/agent.local-qwen-fable.json:config/local/agent.local-qwen-fable.json \
+  --config config/agent.json:config/agent.json \
   --restart gisagent,agent-opencode \
   --http-check http://<GISAgent主机>:17076/gis/:200
 
@@ -257,7 +292,7 @@ bash scripts/hot-update.sh --package gisagent-hotfix-L1-<日期>-<序号>.tar.gz
 ```
 
 执行器自带 preflight → 备份 → 定向 apply → 健康闸门（失败**自动回滚**），历史在
-`<栈目录>/.hotfix-backups/hotfix-history.log`。撤销热加同样是"还原 profile / 卷内容后再打
+`<栈目录>/.hotfix-backups/hotfix-history.log`。撤销热加同样是"还原载体文件 / 卷内容后再打
 一个还原包"。该链路 2026-09-23 已在本机栈用临时技能完成"应用 → Web UI 新会话验收 →
 同链路清理"闭环（新会话实测 `Loaded skill: hotfix-demo-skill`，验收后已移除）。
 新版 bundle 已内置 `scripts/hot-update.sh`（`package.sh` 自 2026-09-23 起同步拷贝）；
@@ -273,6 +308,7 @@ bash scripts/hot-update.sh --package gisagent-hotfix-L1-<日期>-<序号>.tar.gz
   ```bash
   docker exec mapgis-ai-gisagent sh -lc 'ls /workspace/skills'
   ```
+- **OpenCode 能否加载**：用步骤一第 3 步的临时 OpenCode 命令，输出的技能名里应有你的 `name`。
 - **Agent 调用**：新建会话，用 `description` 里的触发场景提问，确认 Agent 能加载并执行。
 
 ## 常见问题
@@ -282,20 +318,25 @@ bash scripts/hot-update.sh --package gisagent-hotfix-L1-<日期>-<序号>.tar.gz
 授权模块，未授权时返回空列表且不报错。请检查目标机授权是否包含"技能"能力。
 
 **市场能看到，但对话里 Agent 不用它？**
-说明只完成了链路①。请确认已在 `skills.paths` 登记、并按"重启 gisagent → 重建运行实例 → 新建
-会话"的顺序生效；用新会话再试。
+用的是 OpenCode 内核时，说明只完成了链路①：请确认已在载体文件的 `skills.paths` 登记、并按
+"重启 gisagent → 重建运行实例 → 新建会话"的顺序生效；用新会话再试。Claude / Qwen / Qoder 内核
+不需要登记，新建会话即可；仍不用时先检查 `description` 是否写清了触发场景。
 
 **改了 `opencode.json` 但没生效？**
 运行配置由打包阶段的同步逻辑从 `opencode.json` 生成到 `OPENCODE_CONFIG_CONTENT`，必须重新打包
-（方式 A），或在目标机直接改挂载 profile 并定向重启（方式 B），或走 L0+L1 热更包（方式 C）才会
+（方式 A），或在目标机直接改载体文件并定向重启（方式 B），或走 L0+L1 热更包（方式 C）才会
 被读到。
 
-**`opencode debug skill` 能看到技能，但 Web UI 聊天里 Agent 不用它？**
-Web UI 每个会话启动**临时容器**，其 `OPENCODE_CONFIG_CONTENT` 来自 gisagent 挂载的
-`config/local/agent.local-*.json`（→ `/workspace/config/agent.json`），**不是**仓库的
-`config/opencode/opencode.json`。开发机修复：更新 `agent.local-*.json` 的
-`OPENCODE_CONFIG_CONTENT`（加入新技能路径），然后 `docker compose restart gisagent`，
-再新建会话。
+**改了 `config/local/agent.local-*.json` 但没生效？**
+多半是改错了载体：`.env` 没设 `GISAGENT_AGENT_CONFIG` 时，gisagent 挂载的是 `config/agent.json`，
+`config/local/` 下的文件不会被读。用前文的 `docker inspect` 命令确认后再改。
+
+**临时 OpenCode 命令能看到技能，但 Web UI 聊天里 Agent 不用它？**
+确认用的是**新会话**（旧会话缓存技能快照；gisagent 每次新建会话都会重新读取载体文件），仍不生效
+再按"定向重启 gisagent（+ agent-opencode）→ 新建会话"处理。
+
+**找不到 `opencode debug skill` 命令？**
+OpenCode 2.x 已移除这个子命令，改用步骤一第 3 步的 `opencode api GET /api/skill` 方式核对。
 
 **技能需要联网（调用公网 API）？**
 纯离线 / 局域网环境下不可用。此类依赖需在离线部署手册里明确标注，不能默认算作离线可用能力。
