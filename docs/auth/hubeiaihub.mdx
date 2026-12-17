@@ -4,27 +4,15 @@ title: 湖北超市进站
 
 这是 GIS Agent 给**湖北智能体超市用户进本站**准备的路由，不是通用 SSO 产品，也不是 GitLab / OIDC。
 
-超市开通通知走 `POST /api/marketplace/users/provision`（服务端）。回执见 [开通返回码](/docs/auth/marketplace-receipts)。人从市场卡片点进来，走下面这组路径。两条线能对上的前提：开通里的 `buyerUserId` 等于本站从门户用户信息读到的 `openId`。
+超市开通通知走 `POST /api/marketplace/users/provision`（服务端）。回执见 [开通返回码](/docs/auth/marketplace-receipts)。人从市场卡片点「前往使用」进来，走下面这组路径。
 
 代码里路径仍带 `/api/auth/sso/hubeiaihub/`，那是历史前缀。文档和验收按「湖北超市进站」理解，不要写成「配置 SSO」。
 
-## 本站路径
+开通里的 `buyerUserId` 是门户用户名（例如 `wendy0022`）。本站身份键是门户 `openId`；认领权益时用 `username` 兜底对齐 `buyerUserId`。
 
-| 本站路径 | 方法 | 谁调用 | 本站做什么 |
-|---|---|---|---|
-| `/gis/login?sso=hubeiaihub&baseCode=` | GET | 浏览器（市场「打开 GIS Agent」） | 清掉地址栏里的码，改 POST consume |
-| `/api/auth/sso/hubeiaihub/consume` | POST | 本站前端 | 用一次性 `baseCode` 向已配置 origin 换用户，读 `openId` |
-| `/api/auth/sso/hubeiaihub/enter` | GET | 本站内部跳板 | 清掉旧会话后再去门户授权。超市 accessUrl 不要填这一条 |
-| `/api/auth/sso/hubeiaihub/start` | GET | 本站登录页按钮 | 把浏览器送到门户授权页（不主动清旧会话） |
-| `/api/auth/sso/hubeiaihub/callback` | GET | 门户回跳 | 验 `state` 与 scene Cookie，写会话或进绑定页 |
-| `/api/auth/sso/hubeiaihub/status` | GET | 本站前端 | 查当前进站 scene |
-| `/api/auth/sso/hubeiaihub/bind` | POST | 本站前端 | 把 `openId` 绑到已有本站账号，再认领 pending 权益 |
-| `/api/auth/sso/hubeiaihub/unbind` | POST | 已登录用户 | 解绑该门户身份 |
-| `/api/auth/sso/providers` | GET | 登录页 | 只返回**已启用**的进站渠道；生产默认不应出现 GitLab |
+## 人怎么进来
 
-## 市场外链
-
-超市「前往使用」的 accessUrl 就填产品首页：
+超市「前往使用」的 accessUrl 就填产品首页，不必改门户：
 
 ```text
 https://gisagent.mapgis.com/gis/
@@ -32,39 +20,130 @@ https://gisagent.mapgis.com/gis/
 
 不要填 `/api/auth/sso/hubeiaihub/enter?...`。那是本站内部跳板，不是给人看的地址。
 
-人从超市点过来时，浏览器会带湖北超市的 Referer。本站认出后，自己清掉旧会话（避免还是 admin），再去门户授权。有一次性码时仍用下面这条。
+### Playwright 案例 P20：超市点前往使用
 
-若门户发一次性码，浏览器打开：
+按顺序：武汉智能体超市 → MapGIS Agent 卡片 → 右侧「前往使用」。
+
+![P20 超市卡片](/docs/auth-assets/p20/01-marketplace.png)
+
+![P20 前往使用](/docs/auth-assets/p20/02-use-button.png)
+
+门户返回 `accessUrl = https://gisagent.mapgis.com/gis/`。本站认跨站导航（`Sec-Fetch-Site: cross-site`）和湖北 Referer。
+
+## 无会话才 hop
+
+### Playwright 案例 P16 / P21
+
+没有 `gisagent_session` 时，`GET /gis/` 302 到 `GET /api/auth/sso/hubeiaihub/enter?redirect=/gis/`，再去门户授权。
+
+![P16 无会话 hop](/docs/auth-assets/p16/01-no-session-enter.png)
+
+地址栏直接打开 `/gis/`、没有跨站头，不会误跳。
+
+### Playwright 案例 P15 / P22
+
+已经登录时，从超市再进 `/gis/` 留在工作台，不再跳 `/enter`。
+
+![P15 已有会话留下](/docs/auth-assets/p15/01-keep-session.png)
+
+`GET /api/auth/sso/hubeiaihub/enter` 本身不再清掉本站会话。换门户账号靠新的 callback 覆盖 Cookie。
+
+## 授权必须用本站应用
+
+生产走门户 access-guide 6.2：
 
 ```text
-{本站}/gis/login?sso=hubeiaihub&baseCode={一次性码}&redirect=/gis/
+GET https://www.hubeiaihub.com/hbAiIntegrated/oauth/authorize
+  ?client_id=ZD_AGENT
+  &redirect_uri=https://gisagent.mapgis.com/api/auth/sso/hubeiaihub/callback
+  &response_type=code
+  &scope=all
+  &state={本站 scene}
 ```
 
-本站 `POST /api/auth/sso/hubeiaihub/consume`。假码、用过的码 → 非 2xx。
+`state` 必须原样回到 callback。没有 `gisagent_sso_login` Cookie 的 callback，本站不写会话。
+
+### Playwright 案例 P20 / P23：正确 Location
+
+![P20 正确授权](/docs/auth-assets/p20/03-enter-ok.png)
+
+### Playwright 案例 P24：错误的 PortalHbAi
+
+`PortalHbAi` 是门户自己的客户端。用它时，已登录用户的 `code` 会被送回：
+
+```text
+https://www.hubeiaihub.com/?code=...&state=...
+```
+
+本站 `/api/auth/sso/hubeiaihub/callback` 一次都收不到，页面看起来像「点了前往使用又回到门户首页」。
+
+![P24 码被门户吃掉](/docs/auth-assets/p20/04-wrong-portal-home.png)
+
+本站 `GET /api/auth/sso/hubeiaihub/start` 与 `/enter` 一样，必须跳到上面这条授权地址，而不是门户 JSON 接口，也不是 `PortalHbAi`。
+
+## 回跳进工作台
+
+### Playwright 案例 P17 / P25
+
+```text
+GET {本站}/api/auth/sso/hubeiaihub/callback?code={码}&state={原样}
+```
+
+`openId` 已绑定或 JIT 开户后，写 `gisagent_session`，303 到 `/gis/`，并认领该用户名下 pending 权益。不要停在绑定页。
+
+![P17 callback 进工作台](/docs/auth-assets/p17/01-callback-workbench.png)
 
 | 本站已有状态 | 本站结果 |
 |---|---|
 | 该 `openId` 已绑定且用户可用 | 写会话，认领 pending 权益 |
-| 未绑定 | 登录页绑定已有本站账号，成功后再认领 |
+| 未绑定且允许 JIT | 按门户用户名开户并绑定 `openId` |
+| 未绑定且不允许 JIT | 登录页绑定已有本站账号，成功后再认领 |
 | 当前已登录，却要绑另一个人的身份 | 必须确认，不能静默绑定 |
 
-## 登录页按钮
+## 本站路径
 
-本站 `GET /api/auth/sso/hubeiaihub/start` 把人送到配置的授权地址。回跳必须是：
+| 本站路径 | 方法 | 谁调用 | 本站做什么 |
+|---|---|---|---|
+| `/gis/` | GET | 超市「前往使用」 | 未登录则 hop 到 enter；已登录留在工作台 |
+| `/api/auth/sso/hubeiaihub/enter` | GET | 本站内部跳板 | 拉起门户授权。超市 accessUrl 不要填这一条 |
+| `/api/auth/sso/hubeiaihub/start` | GET | 本站登录页按钮 | 把浏览器送到同一授权页 |
+| `/api/auth/sso/hubeiaihub/callback` | GET | 门户回跳 | 验 `state` 与 scene Cookie，写会话 |
+| `/api/auth/sso/hubeiaihub/consume` | POST | 本站前端 | 用 `code` / `ticket` 换用户 |
+| `/api/auth/sso/hubeiaihub/status` | GET | 本站前端 | 查当前进站 scene |
+| `/api/auth/sso/hubeiaihub/bind` | POST | 本站前端 | 把 `openId` 绑到已有本站账号，再认领 pending 权益 |
+| `/api/auth/sso/hubeiaihub/unbind` | POST | 已登录用户 | 解绑该门户身份 |
+| `/api/auth/sso/providers` | GET | 登录页 | 只返回**已启用**的进站渠道；生产默认不应出现 GitLab |
+
+阿里云要打开该进站渠道，登录页 `/api/auth/sso/providers` 不能是空数组。供方开通已打开时，新版本启动会自动打开湖北进站；也可在 `/manager/` 用户设置里手动打开。
+
+## ticket（门户嵌入时）
+
+若门户打开本站时在 URL 里带 60 秒一次性 `ticket`：
 
 ```text
-{本站}/api/auth/sso/hubeiaihub/callback?code={码}&state={原样}
+{本站}/gis/login?sso=hubeiaihub&ticket={票据}&redirect=/gis/
 ```
 
-`state` 必须原样。没有 `gisagent_sso_login` Cookie 的 callback，本站不写会话。
+本站 `POST /api/auth/sso/hubeiaihub/consume`。运行环境需要 `GISAGENT_SSO_HUBEIAIHUB_APP_CODE`。假票、过期票 → 非 2xx。当前超市「前往使用」走的是 `/gis/` + OAuth，不是 ticket。
 
 ## 不要和开通接口、其它登录搞混
 
 | | 开通接口 | 湖北超市进站 | GitLab 等 |
 |---|---|---|---|
 | 谁打过来 | 超市**服务端** | **用户浏览器** | 用户浏览器 |
-| 本站验什么 | HMAC / 请求头 | `baseCode` 或授权码 + scene Cookie | OIDC `code` |
+| 本站验什么 | HMAC / 请求头 | 授权码 + scene Cookie，或 `ticket` | OIDC `code` |
 | 成功长什么样 | `{"code":"0","message":"OK"}` | 进工作台或 `status=authenticated` | 另渠道，生产登录页默认关闭 |
-| 路径 | `/api/marketplace/users/provision` | `/api/auth/sso/hubeiaihub/...` | `/api/auth/sso/gitlab/...` |
+| 路径 | `/api/marketplace/users/provision` | `/api/auth/sso/hubeiaihub/...` | `/api/auth/sso/{其它渠道}/...` |
 
 不要把 GitLab origin 填进 `GISAGENT_SSO_HUBEIAIHUB_ORIGIN`。完整字段见 OpenAPI 里 provider = `hubeiaihub` 的那组 path。
+
+
+## 首页专区卡片
+
+超市首页「时空地理专区」拉本站公开作品：
+
+```text
+GET /api/portal/zone/geo/items?limit=4&sort=popular
+```
+
+不需要登录。卡片跳转用返回里的 `openUrl` / `remixUrl`。详见 [时空地理专区](/docs/auth/portal-zone)。

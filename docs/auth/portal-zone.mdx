@@ -1,0 +1,48 @@
+---
+title: 时空地理专区
+---
+
+门户超市首页的「时空地理专区」向 GIS Agent 拉公开作品卡片。这是本站给门户的只读接口，不走登录 Cookie。
+
+```http
+GET /api/portal/zone/geo/items?limit=4&sort=popular
+```
+
+成功 `200`：
+
+```json
+{
+  "code": "0",
+  "message": "OK",
+  "items": [
+    {
+      "id": "community-item-id",
+      "title": "上海陆家嘴 3D 建筑 · 3D Building Map",
+      "description": "作者暂未填写描述",
+      "prompt": "制作上海陆家嘴 3D 建筑白模地图…",
+      "coverUrl": "https://gisagent.mapgis.com/community-assets/…/cover.png",
+      "mapType": "地图制图",
+      "skillName": "cesium-common",
+      "ownerUsername": "riyiyi123",
+      "viewCount": 18,
+      "favoriteCount": 2,
+      "remixCount": 1,
+      "openUrl": "https://gisagent.mapgis.com/gis/community?item=community-item-id",
+      "remixUrl": "https://gisagent.mapgis.com/gis/community?item=community-item-id&remix=1"
+    }
+  ]
+}
+```
+
+只含 `status=published` 且 `visibility=public` 的社区作品。不含 `sourceSessionId`、`artifactFiles`、私有稿。
+
+| 按钮 | 本站地址 |
+|---|---|
+| 打开地图 | `openUrl` → `/gis/community?item={id}`。公开作品未登录可看预览。 |
+| 做同款 | `remixUrl`。未登录走湖北进站 `enter`，登录后 remix。 |
+
+### Playwright 案例 P30：未登录拉专区
+
+不带 Cookie 打 `GET /api/portal/zone/geo/items`，HTTP 200 且 `code` 为 `"0"`。
+
+节点测试 Z1–Z3 覆盖：公开条目出现、草稿/私有不出现、字段白名单。
