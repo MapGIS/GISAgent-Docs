@@ -28,6 +28,8 @@ GIS Agent 不负责收款、扣款、建订阅。超市若把开通模式设为�
 | `/api/auth/sso/:provider/bind` | POST | scene Cookie + 本站账号 | 把外部身份绑到已有用户 |
 | `/api/admin/extensions` | GET / POST | 管理员 Cookie | [管理租户授权、扩展版本和变更记录](/docs/auth/extensions) |
 | `/api/skills` | GET | 登录 Cookie、技能模块授权 | [读取当前账号可用的技能](/docs/auth/extensions) |
+| `/api/new-session-controls` | GET / PUT | 会话 Cookie | 读取首页可选的模式和模型，保存新对话偏好 |
+| `/api/admin/model-switch` | GET / POST | 管理员 Cookie | [按内核切换和验证默认模型](/docs/auth/model-switch) |
 | `/api/marketplace/users/provision` | POST | 开通 HMAC / 请求头 / NONE | 记权益、续费、回收；不走登录 Cookie |
 | `/api/marketplace/entitlements` | GET | 开通 HMAC（空 body） | 按 entitlementNo / buyerUserId 查权益，无 PII |
 | `/api/marketplace/tasks` | GET | 开通 HMAC（空 body） | 查 taskNo 成功缓存 |
@@ -35,6 +37,12 @@ GIS Agent 不负责收款、扣款、建订阅。超市若把开通模式设为�
 | 其它 `/api/*` | * | 会话 Cookie | 未登录 401 |
 
 浏览器匿名 POST 开通地址应当失败。不要把 `/api/marketplace/users/provision` 配成谁都能打。
+
+## 首页的新对话选项
+
+登录后，GIS Agent 通过 `GET /api/new-session-controls` 读取当前账号所绑定 Agent 的模式和模型。OpenCode 优先使用当前部署配置。Claude、Qoder 和 Qwen Code 优先使用管理后台最近检测到的模型目录，没有目录时沿用该账号在同一内核最近一次会话的模型列表。两者都不可用时，首页暂不显示模型菜单。
+
+在首页选择模型后，GIS Agent 通过 `PUT /api/new-session-controls` 保存 `modelId`，用于下一次新建对话。选择模式时提交 `modeId`。提交列表以外的选项会收到 HTTP 400，未登录时两个请求都返回 HTTP 401。
 
 ## 下一页
 

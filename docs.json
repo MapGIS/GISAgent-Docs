@@ -274,6 +274,7 @@
             "pages": [
               "docs/auth/routes",
               "docs/auth/extensions",
+              "docs/auth/model-switch",
               "docs/auth/contract"
             ]
           },
@@ -281,6 +282,8 @@
             "group": "接口契约",
             "openapi": "openapi/auth.json",
             "pages": [
+              "GET /api/admin/model-switch",
+              "POST /api/admin/model-switch",
               "POST /api/marketplace/users/provision",
               "GET /api/marketplace/entitlements",
               "GET /api/marketplace/tasks",
