@@ -14,7 +14,7 @@ MCP（Model Context Protocol）给 Agent 挂载"工具 / 数据源"。本教程�
 
 ## 推荐方式，使用扩展清单打包
 
-如果服务已经部署，可以在[扩展管理](/docs/auth/extensions)上传同一份清单，登记到新启动的 OpenCode 和 Claude 容器。需要新增服务容器和离线镜像时，使用下面的打包流程。
+如果服务已经部署，可以在[扩展管理](/docs/auth/extensions)上传同一份清单，指定可用租户并固定服务清单版本。OpenCode 和 Claude 在下一轮对话时按账号加载。需要新增服务容器和离线镜像时，使用下面的打包流程。
 
 全栈仓库支持 `./package.sh --extensions`。每个远程 Streamable HTTP MCP 只需一份 `extensions/<目录>/extension.yaml`。打包器自动生成 OpenCode 通用配置、各模型配置中的内联 JSON、Claude 的 `.claude.json` 种子和 settings 副本。声明 deployment 时还会增加 Compose 服务和离线镜像，不需要再按下文手改脚本。
 
