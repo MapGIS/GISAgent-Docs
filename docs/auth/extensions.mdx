@@ -1,0 +1,56 @@
+---
+title: "管理自定义 Skill 和 MCP"
+description: "从 GIS Agent 管理后台安装、检测、启停、升级、回滚和卸载站点扩展。"
+---
+
+管理员登录 GIS Agent 后，打开 **后台管理 → 扩展管理**（`/manager/extensions`）。自定义扩展对站点用户生效。普通用户在工作台技能市场中可以看到已启用的技能，仍需具备相应授权。
+
+![示例站点已安装 GIS 问候技能与 MCP 服务](/docs/auth-assets/ex1/extensions.png)
+
+<Tip>
+  用户的多个会话可能共用一个 Agent 容器。市场会立即更新，正在运行的 Agent 保持原配置。等待它空闲退出，或确认任务结束后在系统设置里停止该用户的运行时。下一次启动容器时加载最新配置。
+</Tip>
+
+## 安装和更新
+
+1. 在「自定义」选择「安装扩展」。Skill 选择包含 `extension.yaml`、`SKILL.md` 和所需脚本的目录。MCP 选择已部署的服务所对应的 `extension.yaml`。可直接使用[技能示例](/docs/custom-skill-tutorial)和[MCP 示例](/docs/custom-mcp-tutorial)。
+2. 确认预览的类型、ID、版本、依赖、内核和服务地址。只安装可信来源且已审核的内容。新安装的扩展默认启用。
+3. 点击「检测」。Skill 检查入口、文件摘要和依赖。运行时命令在启动 Agent 时检查，缺少命令会记录警告。MCP 检查服务握手，服务支持工具时读取首批工具列表。检测不会执行工具。
+4. 升级使用相同 ID 和更高的三段数字版本，例如从 1.0.0 升至 1.1.0。升级保留启停状态，「回滚」可切换到上一个版本。
+5. 停用前先处理依赖此扩展的技能。卸载移除登记和回滚记录，保留已有容器可能仍在使用的技能目录。MCP 的外部服务独立运行。
+
+「随包提供」显示当前基础技能和预设的 MCP 名称，使用离线包更新。后台不会替换这些条目，也不会拉取镜像或执行清单中的部署操作。Claude 用户已有的同名个人配置保留优先权，请为站点扩展分配独立名称。
+
+离线包为同一服务指定不同内核名称时，后台只列出清单 ID。以知识库为例，技能在 `dependencies.mcp` 中填写 `knowledgecli`，Claude 使用别名 `knowledge`。这两个名称都由离线包保留，重复安装会收到 HTTP 409。技能需要的 MCP 必须同时提供给 OpenCode 和 Claude。
+
+## 上传约定
+
+- Web 安装使用 `gisagent/v1`，支持 Skill 和 Streamable HTTP MCPServer。Skill 的 `metadata.id` 与 `SKILL.md` 的 name 必须一致。未使用清单的旧技能仍可以按原方式随包交付。
+- 每次仅一个扩展。上传最多 64 个 UTF-8 文本文件，整个 JSON 请求不超过 1 MiB。路径相对扩展目录，不能包含隐藏目录、上级路径或嵌套扩展。请移除凭据、私钥与不需要的文件。
+- 当前自动加载覆盖采用 Docker 用户容器的 OpenCode、Claude。Skill 可声明 `dependencies.skills`、`dependencies.mcp` 和 `dependencies.runtime`。自定义 MCP 作为技能依赖时必须在两个内核上都启用。
+- 后台检测默认允许 Docker 网络中的 `*-mcp` 和 `*-mcp-http` 单标签服务。检测其他服务前，在 GIS Agent 服务端设置 `GISAGENT_EXTENSION_MCP_ORIGINS`，填入逗号分隔的可信源，例如 `https://tools.example.org`。检测使用管理服务的网络，Agent 容器还须能访问同一地址。
+
+## 管理接口
+
+浏览器使用管理员登录会话访问 `GET /api/admin/extensions`，返回修订号 `revision`、自定义登记 `items` 和随包信息 `builtin`。写入使用 `POST /api/admin/extensions`，请求类型为 `application/json`。每次请求携带最近读到的 revision。
+
+| action | 其他字段 | 结果 |
+| --- | --- | --- |
+| preview | files | 解析上传内容，返回预览，不写入 |
+| install | files | 安装并启用 |
+| upgrade | kind、id、files | 保留前一个版本 |
+| enable、disable | kind、id | 启用或停用 |
+| check | kind、id | 检测，返回 message |
+| rollback、remove | kind、id | 回滚或卸载 |
+
+files 是对象数组，每项提供 `path` 和 `content`。例如检测已安装的 hello 服务时可以提交以下请求体。请用当前修订号替换示例中的 3。
+
+```json
+{"action":"check","revision":3,"kind":"MCPServer","id":"hello"}
+```
+
+出现 HTTP 409 时先刷新，核对版本、名称冲突和依赖关系。HTTP 403 表示权限不足、需要修改密码或未开放该地址的连接检测。HTTP 502 表示服务握手或工具列表读取失败。详细字段见本站 [OpenAPI](/docs/auth/contract)。
+
+## 持久化
+
+登记表位于 GIS Agent 数据目录的 `extensions/registry.json`。技能文件按内容摘要存储在工作区卷的 `.gisagent-extensions/` 下，启动时仅将已启用的技能目录只读挂载给用户。备份、迁移时同时保留登记表和技能文件。

@@ -26,6 +26,7 @@ GIS Agent 不负责收款、扣款、建订阅。超市若把开通模式设为�
 | `/api/auth/sso/:provider/callback` | GET | scene Cookie | 授权码换身份、写会话或进绑定页 |
 | `/api/auth/sso/:provider/consume` | POST | 授权码或 `ticket` | 湖北超市进站换用户 |
 | `/api/auth/sso/:provider/bind` | POST | scene Cookie + 本站账号 | 把外部身份绑到已有用户 |
+| `/api/admin/extensions` | GET / POST | 管理员 Cookie | [管理站点 Skill 和 MCP 扩展](/docs/auth/extensions) |
 | `/api/marketplace/users/provision` | POST | 开通 HMAC / 请求头 / NONE | 记权益、续费、回收；不走登录 Cookie |
 | `/api/marketplace/entitlements` | GET | 开通 HMAC（空 body） | 按 entitlementNo / buyerUserId 查权益，无 PII |
 | `/api/marketplace/tasks` | GET | 开通 HMAC（空 body） | 查 taskNo 成功缓存 |

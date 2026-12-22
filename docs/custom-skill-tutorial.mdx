@@ -11,6 +11,43 @@ Agent 调用。适用于本机开发环境，也适用于**离线 / 内网部署
 阅读对象：需要给 GIS Agent 扩展新能力（新技能）的实施或开发人员。你不需要改任何构建脚本，
 绝大多数情况下只是"放一个文件夹 + 跑一条同步命令"。
 
+## 用清单注册技能
+
+已部署的站点也可以在[扩展管理](/docs/auth/extensions)直接上传技能目录，预览后启用、升级或回滚。随包提供的基础技能继续使用下面的离线流程。
+
+全栈仓库的 `package.sh --extensions` 可以自动登记技能。已有 `SKILL.md` 直接兼容。希望指定市场展示名、版本或依赖时，在技能目录增加 `extension.yaml`。例如 `skillpacks/hello-gis/extension.yaml` 可以写成下面这样。
+
+```yaml
+apiVersion: gisagent/v1
+kind: Skill
+metadata:
+  id: hello-gis
+  name: GIS 问候
+  version: 1.0.0
+spec:
+  entry: SKILL.md
+  dependencies:
+    runtime: [bash]
+```
+
+`metadata.id` 必须与 `SKILL.md` 的 name 一致。市场显示 `metadata.name`，调用时仍用原来的技能名。可在 dependencies 里声明 `skills: [另一个技能的ID]` 和 `mcp: [hello]`。MCP 依赖使用清单 ID，并要求 OpenCode 和 Claude 都已登记。运行依赖填写可执行文件名，容器自检时检查。
+
+在完整的全栈工作区执行以下命令。示例假设 `gisagent/` 是该目录的子仓库。第一次复制前请确认目标目录不存在。
+
+```bash
+test ! -e skillpacks/hello-gis && cp -R gisagent/custom/skill/hello-gis skillpacks/hello-gis
+python3 scripts/extension_manager.py plan --root .
+./package.sh --extensions --dry-run
+```
+
+打包机需要 Python 3 和 PyYAML。plan 只读，正式生成在公开技能过滤完成之后执行。技能支持 `skillpacks/技能名` 和 `skillpacks/包名/技能名` 两种层级。技能重名会阻止打包。历史上的两份 cesium-common 通过 `extensions/preferences.yaml` 的 `prefer` 指定使用 `mapviz-skills/cesium-common`。另一份入口只在暂存区改名为 `SKILL.md.inactive`，原目录和资源保留。
+
+市场从挂载目录读取 `_lib/skills.v1.json`。如果该文件不存在、版本未知或入口内容改变，市场会继续按实际文件展示。不要把技能放入 GIS Agent 产品镜像。
+
+<Warning>
+  扩展模式生成的通用包不携带站点密钥文件。正式打包、目标机配置和容器验收见[添加自定义 MCP](/docs/custom-mcp-tutorial)。下文手动登记步骤适用于未启用该模式的项目。
+</Warning>
+
 ## 先理解：一个技能是什么
 
 一个技能（SKILL）就是仓库 `skillpacks/` 下的一个目录，目录里至少有一个 `SKILL.md`：

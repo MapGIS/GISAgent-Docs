@@ -273,6 +273,7 @@
             "group": "本站约定",
             "pages": [
               "docs/auth/routes",
+              "docs/auth/extensions",
               "docs/auth/contract"
             ]
           },
