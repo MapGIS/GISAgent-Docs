@@ -10,6 +10,8 @@ title: 湖北超市进站
 
 开通里的 `buyerUserId` 是门户用户名（例如 `wendy0022`）。本站身份键是门户 `openId`；认领权益时用 `username` 兜底对齐 `buyerUserId`。
 
+门户第一次自动开户，会计入后台邀请码 `HUBEI`（备注：湖北省人工智能公共服务平台）。管理员在 `/manager/invite-codes` 看人数和使用名单。这条码系统保留，不能删、不能禁用。Playwright 案例 U15 / U16 / CS12。
+
 ## 人怎么进来
 
 超市「前往使用」的 accessUrl 就填产品首页，不必改门户：
@@ -35,6 +37,27 @@ https://gisagent.mapgis.com/gis/
 ### Playwright 案例 P16 / P21
 
 没有 `gisagent_session` 时，`GET /gis/` 302 到 `GET /api/auth/sso/hubeiaihub/enter?redirect=/gis/`，再去门户授权。
+
+超市案例卡片也可以直接打开作品：
+
+```text
+https://gisagent.mapgis.com/gis/community?item={作品id}
+```
+
+同样认跨站导航和湖北 Referer。未登录时 302 到 enter，`redirect` 带回原作品地址（含 `item`），登录成功后回到该作品，而不是工作台。本站点自己打开同一条链接、没有跨站头时仍是访客预览，不 hop。卡片 URL 不要加 `from=hubei`。
+
+### Playwright 案例 I12 / I13 / CS8
+
+I12：无会话 + 湖北 Referer 打开 `/gis/community?item=` → 302 enter，Location 里带原 item。
+I13：已有 `gisagent_session` 时，同一条作品链接不 hop。
+CS8：门户跨站进作品无会话应 hop；地址栏直开不 hop。
+CS9：本站自己打开作品，仍显示「登录后点赞 / 登录后做同款」。
+CS10：本站已登录后再打开作品，不得再出现「登录后点赞」。
+CS11：带湖北 Referer 打开作品，不得停在访客点赞，应 hop 进站。
+
+### Playwright 案例 P26 / P2 / P3 / I17
+
+进站是单向的：只从湖北超市进本站。本站 `/gis/login` 不出现「湖北省人工智能公共服务平台账号登录」，也不 hop 到 `/enter`。微信扫码只走本站微信登录。
 
 ![P16 无会话 hop](/docs/auth-assets/p16/01-no-session-enter.png)
 
@@ -105,8 +128,9 @@ GET {本站}/api/auth/sso/hubeiaihub/callback?code={码}&state={原样}
 | 本站路径 | 方法 | 谁调用 | 本站做什么 |
 |---|---|---|---|
 | `/gis/` | GET | 超市「前往使用」 | 未登录则 hop 到 enter；已登录留在工作台 |
+| `/gis/community?item=` | GET | 超市案例卡片 | 未登录跨站则 hop 到 enter，redirect 带回作品；已登录或本站直开不 hop |
 | `/api/auth/sso/hubeiaihub/enter` | GET | 本站内部跳板 | 拉起门户授权。超市 accessUrl 不要填这一条 |
-| `/api/auth/sso/hubeiaihub/start` | GET | 本站登录页按钮 | 把浏览器送到同一授权页 |
+| `/api/auth/sso/hubeiaihub/start` | GET | 不给登录页用 | 进站单向，登录页不展示该按钮，也不请求 start。微信扫码走本站微信 |
 | `/api/auth/sso/hubeiaihub/callback` | GET | 门户回跳 | 验 `state` 与 scene Cookie，写会话 |
 | `/api/auth/sso/hubeiaihub/consume` | POST | 本站前端 | 用 `code` / `ticket` 换用户 |
 | `/api/auth/sso/hubeiaihub/status` | GET | 本站前端 | 查当前进站 scene |
