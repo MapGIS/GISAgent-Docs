@@ -1,9 +1,11 @@
 ---
 title: "按内核切换默认模型"
-description: "在 GIS Agent 后台分别管理 OpenCode、Qoder、Claude 和 Qwen Code 的默认模型。"
+description: "通过独立的 CC Switch Web 管理 GIS Agent 四种内核的默认模型。"
 ---
 
-登录管理员账号，进入 **后台管理 → 模型切换**（`/manager/model-switch`）。在顶部选择内核，每个内核独立保存默认模型。个人偏好优先于站点设置，已有对话保留原选择。
+从 CC Switch 离线包目录运行 `bin/cc-switch-web start`，在 Docker 主机上打开 [CC Switch Web](http://127.0.0.1:17077/manager/model-switch)。通过可信 HTTPS 反向代理访问时使用站点分配的独立域名。使用 GIS Agent 管理员账号登录后，在顶部选择内核。个人偏好优先于站点设置，已有对话保留原选择。
+
+页面由 CC Switch 容器提供。GIS Agent 提供身份验证、模型管理 API 和内核运行环境。运行 `bin/cc-switch-web check` 可以检查页面和主站连接，`bin/cc-switch-web stop` 只停止独立页面。
 
 | 内核 | 模型来源 | 生效方式 |
 | --- | --- | --- |
