@@ -1,9 +1,9 @@
 ---
-title: "公共知识库 PDF 入库和检索"
-description: "在 GIS Agent 管理后台检查分片方式、索引状态和 PDF 页码，使用 Playwright 验证检索结果。"
+title: "公共知识库 PDF、Markdown 和 TXT 入库与检索"
+description: "在 GIS Agent 管理后台确认语义分片和入库状态，用 Playwright 核对 PDF 页码、Markdown 标题和纯文本的检索结果。"
 ---
 
-管理员在 **知识库 → 公共入库** 选择共享知识库，选择可复制文字的 PDF，点击 **批量上传并入库**。新文档生效后，所有用户都能检索它。若站点选用公网上的模型，抽取的文字会发送给相应服务。请使用获准处理这些资料的模型。
+管理员在 **知识库 → 公共入库** 选择共享知识库，添加可复制文字的 PDF、Markdown（`.md`）或纯文本（`.txt`），点击 **批量上传并入库**。新文档生效后，所有用户都能检索它。若站点选用公网上的模型，抽取的文字会发送给相应服务。请使用获准处理这些资料的模型。
 
 ## 判断一次入库是否成功
 
@@ -18,13 +18,21 @@ description: "在 GIS Agent 管理后台检查分片方式、索引状态和 PDF
 
 ## 在本地 Docker 站复验
 
-Playwright 案例 KB1 使用随工程提供的两页中文模拟记录。第一页的地籍复核与声学监测合计超过单片上限，第二页含公交站点检查表。它从管理页面上传 PDF，要求任务消息确认 OpenCode ACP 语义分片，检查页面中的任务和文档，再通过容器内的 MCP `search_knowledge` 检查五次首位命中。两个同页主题应返回不同片段，表格查询还要保留云栖站的 14 毫米高差。
+三个 Playwright 案例分别从管理页面上传工程内的模拟记录。每个案例都要求新建任务，核对页面中的生效状态和 OpenCode ACP 分片消息，随后在容器内只读检查 SQLite 中的文档及片段，并通过 MCP `search_knowledge` 核对每次查询的首位结果。
+
+| 案例 | 样本 | 需要核对的结果 |
+| --- | --- | --- |
+| KB1 | 两页 PDF | 5 次查询均定位到正确页码。第一页的地籍复核与声学监测分属不同片段，第二页表格保留云栖站的 14 毫米高差。 |
+| KB2 | Markdown | “海岸联合巡查”下的潮沟盐度和航标灯巡检命中不同片段，并保留同一二级标题。第三次查询命中另一节的陶片拼接记录。 |
+| KB3 | 无标题 TXT 长文 | 索桥巡检和种子保存分别命中不同片段，返回相应的工单或批次编号。 |
+
+Markdown 与 TXT 没有页码。测试按顺序拼接数据库中的片段，忽略空白后与上传原文比对，检查是否有遗漏或改写。
 
 使用隔离站并确认该站已启用可用于自动化测试的 OpenCode 模型。测试使用站点现有配置。请勿使用生产数据目录。
 
 1. 在 GIS Agent 的 `tests` 目录安装 Playwright 依赖和 Chromium。也可以用 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 指定已安装的浏览器。
 2. 通过测试环境注入 `GISAGENT_ADMIN_USERNAME` 和 `GISAGENT_ADMIN_PASSWORD`，不要把凭证写入测试文件。
-3. 设置下表变量，在 `tests` 目录运行 `npm run test:knowledge:pdf`。
+3. 设置下表变量，在 `tests` 目录运行 `npm run test:knowledge`。仅验证 PDF 时沿用 `npm run test:knowledge:pdf`。单独验证 Markdown 或 TXT 时可运行 `npm run test:knowledge -- --grep KB2` 或 `npm run test:knowledge -- --grep KB3`。
 
 | 变量 | 说明 |
 | --- | --- |
@@ -33,4 +41,4 @@ Playwright 案例 KB1 使用随工程提供的两页中文模拟记录。第一�
 | `GISAGENT_KB_COMPOSE_DIR` | 同一测试站的 Compose 工程目录。容器服务名为 `knowledge-mcp-http`，无需暴露 MCP 端口。 |
 | `GISAGENT_KB_WSL` | 仅在 Windows 通过 WSL 调用 Docker 时填写发行版名。此时 Compose 目录使用 WSL 内路径。 |
 
-查看 Playwright 附件 `knowledge-pdf.json` 可核对任务编号、文档编号、片段和页码。回退到规则、复用旧文档、正文截断或索引失败都会使本次语义分片验收失败。
+查看 Playwright 附件 `knowledge-pdf.json`、`knowledge-md.json` 和 `knowledge-txt.json` 可核对任务编号、文档编号、分片方式和检索结果。回退到规则、复用旧文档、正文截断或索引失败都会使本次语义分片验收失败。
