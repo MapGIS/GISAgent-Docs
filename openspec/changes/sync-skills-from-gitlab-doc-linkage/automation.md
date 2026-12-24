@@ -23,6 +23,9 @@
 
 1. `/home/maptex/Code/xcsmartdatabase/doc/update.md`
 2. `/home/maptex/Code/xcsmartdatabase/doc/docs/skills-detailed-update-log.mdx`
+3. `/home/maptex/Code/xcsmartdatabase/doc/docs/gisagent-release-notes.mdx`
+
+打包时会由 `gisagent/scripts/release_version.py` 自动调用本生成器；`gisagent/scripts/build-docker.sh`、`package-aliyun.sh` 与父仓库 `package.sh` 都会联动。父仓库 `scripts/build-agents.sh` 构建 CLI 组件后通过 `scripts/packaging/sync-release-docs.sh` 触发同一生成器。技能更新日志会列出 `known-skills.manifest` 的全部技能；`clis/` 段会列出参与 `build-agents.sh` 的 CLI 索引。CLI 自身版本不因构建而递增。
 
 ## 执行命令
 

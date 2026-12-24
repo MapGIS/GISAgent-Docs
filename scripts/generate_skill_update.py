@@ -2,17 +2,26 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
+import re
 import subprocess
-from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
 
-WORKSPACE_ROOT = Path("/home/maptex/Code/xcsmartdatabase")
+_WORKSPACE_ENV = os.environ.get("GISAGENT_WORKSPACE_ROOT")
+WORKSPACE_ROOT = (
+    Path(_WORKSPACE_ENV).expanduser().resolve()
+    if _WORKSPACE_ENV
+    else Path(__file__).resolve().parents[2]
+)
 DOC_ROOT = WORKSPACE_ROOT / "doc"
 CLIS_ROOT = WORKSPACE_ROOT / "clis"
 GISAGENT_ROOT = WORKSPACE_ROOT / "gisagent"
+GISAGENT_PACKAGE_JSON = GISAGENT_ROOT / "package.json"
+GISAGENT_CHANGELOG = GISAGENT_ROOT / "CHANGELOG.md"
 SKILLS_ROOT = WORKSPACE_ROOT / "skills"
 SKILLS_MANIFEST = (
     WORKSPACE_ROOT
@@ -22,8 +31,98 @@ SKILLS_MANIFEST = (
     / "known-skills.manifest"
 )
 
+BUILD_AGENTS_CLIS = (
+    # 与 scripts/build-agents.sh 的 CLI_COMPONENTS 保持一致；
+    # (仓库名, build-agents.sh 组件, 版本文件)
+    ("postgiscli", "postgiscli", "pyproject.toml"),
+    ("postgis_service_cli", "postgis-gateway", "postgis_service_cli/Cargo.toml"),
+    ("knowledge_cli", "knowledge-mcp-http", "mcp/knowledge-mcp/package.json"),
+    ("3dtiles_cli", "3dtiles_cli / 内嵌 postgiscli", "pyproject.toml"),
+    ("geomoder_cli", "geomoder_cli / 内嵌 postgiscli", "pyproject.toml"),
+    ("geoscan_cli", "内嵌 postgiscli", "pyproject.toml"),
+)
+
 UPDATE_MD = DOC_ROOT / "update.md"
 UPDATE_MDX = DOC_ROOT / "docs" / "skills-detailed-update-log.mdx"
+RELEASE_NOTES_MDX = DOC_ROOT / "docs" / "gisagent-release-notes.mdx"
+
+
+def load_gisagent_version() -> str:
+    try:
+        data = json.loads(GISAGENT_PACKAGE_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "未知"
+    version = str(data.get("version", "")).strip()
+    return version or "未知"
+
+
+def load_gisagent_changelog() -> str:
+    try:
+        return GISAGENT_CHANGELOG.read_text(encoding="utf-8").replace("\r\n", "\n")
+    except OSError:
+        return ""
+
+
+def changelog_body(changelog: str) -> str:
+    lines = changelog.splitlines()
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines and lines[0].startswith("# "):
+        lines.pop(0)
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    return "\n".join(lines).rstrip()
+
+
+def render_release_notes_mdx(version: str, changelog: str) -> str:
+    body = changelog_body(changelog)
+    if not body:
+        body = "当前没有可用的 GISAgent 版本记录。"
+    lines = [
+        "---",
+        "title: GISAgent 版本更新记录",
+        f'description: "GISAgent 当前版本 {version}；由 gisagent/CHANGELOG.md 自动生成。"',
+        "---",
+        "",
+        "> 本页由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 自动生成。",
+        "> 每次打包递增版本号时同步刷新；技能侧逐提交记录见 [技能详细更新日志](/docs/skills-detailed-update-log)。",
+        "",
+        f"- 当前版本：`{version}`",
+        f"- 版本事实源：`{GISAGENT_CHANGELOG}`",
+        "",
+        body,
+        "",
+    ]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_skill_index(skills_data: dict[str, list[Commit]]) -> list[str]:
+    manifest = sorted(load_skill_manifest())
+    if not manifest:
+        return []
+    rows = []
+    for name in manifest:
+        commits = skills_data.get(name, [])
+        if commits:
+            rows.append((0, latest_commit_date(commits), name, len(commits)))
+        else:
+            rows.append((1, "", name, 0))
+    rows.sort(key=lambda row: (row[0], -int(row[1].replace("-", "")) if row[1] else 0, row[2]))
+    lines = [
+        "### 全部技能更新索引",
+        "",
+        f"- subgroup 清单共 `{len(manifest)}` 个技能，以下全部列出；逐提交明细见各技能小节。",
+        "",
+        "| 技能 | 本轮提交 | 最近更新 | 更新日志 |",
+        "| --- | ---: | --- | --- |",
+    ]
+    for _, latest, name, count in rows:
+        if count:
+            lines.append(f"| `{name}` | {count} | {latest} | 见下文 |")
+        else:
+            lines.append(f"| `{name}` | 0 | — | 本轮无新增 |")
+    lines.append("")
+    return lines
 
 
 @dataclass
@@ -163,6 +262,42 @@ def top_repo_names(data: dict[str, list[Commit]], limit: int = 3) -> str:
     return "、".join(name for name, _ in ordered[:limit])
 
 
+def load_cli_version(repo_name: str, relative_path: str) -> str:
+    path = CLIS_ROOT / repo_name / relative_path
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return "未知"
+    if path.suffix == ".json":
+        try:
+            data = json.loads(text)
+        except ValueError:
+            return "未知"
+        return str(data.get("version") or "未知")
+    match = re.search(r'(?m)^version\s*=\s*"([^"]+)"', text)
+    return match.group(1) if match else "未知"
+
+
+def render_cli_index(data: dict[str, list[Commit]]) -> list[str]:
+    lines = [
+        "### 参与 scripts/build-agents.sh 构建的 CLI",
+        "",
+        "- 这些 CLI 由 `scripts/build-agents.sh` 参与构建；构建完成会刷新本页。",
+        "- 文档联动只同步更新日志，不修改各 CLI 自身的版本号。",
+        "",
+        "| CLI 仓库 | 构建组件 | 当前版本 | 本轮提交 | 最近更新 |",
+        "| --- | --- | --- | ---: | --- |",
+    ]
+    for repo_name, component, version_file in BUILD_AGENTS_CLIS:
+        commits = data.get(repo_name, [])
+        latest = latest_commit_date(commits) if commits else "—"
+        lines.append(
+            f"| `{repo_name}` | {component} | `{load_cli_version(repo_name, version_file)}` | {len(commits)} | {latest} |"
+        )
+    lines.append("")
+    return lines
+
+
 def render_commit_bullets(commits: list[Commit]) -> list[str]:
     return [f"- `{c.commit_date}` `{c.short_hash}` {c.subject}" for c in commits]
 
@@ -183,9 +318,11 @@ def render_clis_section(data: dict[str, list[Commit]], since: str, until: str) -
                 "- 截至当前，本轮无新增条目",
                 "",
                 "本轮无新增条目。",
+                "",
             ]
         )
-        return "\n".join(lines)
+        lines.extend(render_cli_index(data))
+        return "\n".join(lines).rstrip()
 
     lines.extend(
         [
@@ -195,6 +332,7 @@ def render_clis_section(data: dict[str, list[Commit]], since: str, until: str) -
             "",
         ]
     )
+    lines.extend(render_cli_index(data))
     for repo_name, commits in sorted(data.items(), key=lambda item: latest_commit_date(item[1]), reverse=True):
         lines.append(f"### `{repo_name}`")
         lines.append("")
@@ -234,9 +372,11 @@ def render_skills_section(
                 "- 截至当前，本轮无新增条目",
                 "",
                 "本轮无新增条目。",
+                "",
             ]
         )
-        return "\n".join(lines)
+        lines.extend(render_skill_index(skills_data))
+        return "\n".join(lines).rstrip()
 
     lines.extend(
         [
@@ -250,6 +390,7 @@ def render_skills_section(
         listed = "、".join(f"`{name}`" for name in local_only)
         lines.append(f"- 不在 subgroup 清单内的本地缓存目录（不计入统计，不参与 `skillpacks/mapviz-skills/` 提升）：{listed}")
     lines.append("")
+    lines.extend(render_skill_index(skills_data))
     for repo_name, commits in sorted(skills_data.items(), key=lambda item: latest_commit_date(item[1]), reverse=True):
         lines.append(f"### `{repo_name}`")
         lines.append("")
@@ -329,6 +470,7 @@ def render_update_md(
     gisagent_commits: list[Commit],
     skills_data: dict[str, list[Commit]],
     local_only: list[str],
+    gisagent_version: str,
 ) -> str:
     sections = [
         "# 统一更新日志",
@@ -337,6 +479,7 @@ def render_update_md(
         "",
         f"- 汇总日期：{date.today().isoformat()}",
         f"- 状态截止：{until}",
+        f"- 当前 GISAgent 版本：`{gisagent_version}`",
         "- 来源文件：",
         f"  - `{CLIS_ROOT}` 下各子仓库 Git log",
         f"  - `{GISAGENT_ROOT}` Git log",
@@ -351,6 +494,11 @@ def render_update_md(
     sections.extend(render_overview(clis_data, gisagent_commits, skills_data))
     sections.extend(
         [
+            "",
+            "## GISAgent 版本",
+            "",
+            f"- 当前版本：`{gisagent_version}`",
+            f"- 版本更新记录：文档站 `/docs/gisagent-release-notes`（源文件 `{RELEASE_NOTES_MDX}`）。",
             "",
             "---",
             "",
@@ -373,8 +521,9 @@ def render_update_mdx(
     gisagent_commits: list[Commit],
     skills_data: dict[str, list[Commit]],
     local_only: list[str],
+    gisagent_version: str,
 ) -> str:
-    body = render_update_md(since, until, clis_data, gisagent_commits, skills_data, local_only)
+    body = render_update_md(since, until, clis_data, gisagent_commits, skills_data, local_only, gisagent_version)
     body_lines = body.splitlines()
     # Drop the leading H1 in MDX body to avoid duplicate heading under frontmatter title.
     if body_lines and body_lines[0].startswith("# "):
@@ -382,35 +531,56 @@ def render_update_mdx(
     frontmatter = [
         "---",
         "title: 技能详细更新日志",
-        f'description: 基于固定 Git 来源自动汇总 {since} 至 {until} 的技能迭代与工程更新。',
+        f'description: 基于固定 Git 来源自动汇总 {since} 至 {until} 的技能迭代与工程更新；当前 GISAgent {gisagent_version}。',
         "---",
         "",
         "> 本页由 `doc/scripts/generate_skill_update.py` 自动生成。",
-        "> 最近一周新增／改名／内容更新的技能见 [本周新增技能](/docs/skills-new-this-week)。",
+        "> GISAgent 版本记录见 [GISAgent 版本更新记录](/docs/gisagent-release-notes)；最近一周新增／改名／内容更新的技能见 [本周新增技能](/docs/skills-new-this-week)。",
         "",
     ]
     return "\n".join(frontmatter + body_lines).rstrip() + "\n"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate doc/update.md and docs/skills-detailed-update-log.mdx from fixed git sources.")
+    parser = argparse.ArgumentParser(
+        description="Generate doc/update.md, docs/skills-detailed-update-log.mdx and docs/gisagent-release-notes.mdx from fixed git sources."
+    )
     parser.add_argument("--since", default="2026-06-10", help="inclusive git log lower bound")
     parser.add_argument("--until", default=date.today().isoformat(), help="inclusive git log upper bound")
     args = parser.parse_args()
 
+    gisagent_version = load_gisagent_version()
+    changelog = load_gisagent_changelog()
     clis_data = load_clis_commits(args.since, args.until)
     gisagent_commits = git_log(GISAGENT_ROOT, args.since, args.until)
     skills_data = load_skills_commits(args.since, args.until)
     _, local_only = discover_skill_repos()
 
     UPDATE_MD.write_text(
-        render_update_md(args.since, args.until, clis_data, gisagent_commits, skills_data, local_only),
+        render_update_md(
+            args.since,
+            args.until,
+            clis_data,
+            gisagent_commits,
+            skills_data,
+            local_only,
+            gisagent_version,
+        ),
         encoding="utf-8",
     )
     UPDATE_MDX.write_text(
-        render_update_mdx(args.since, args.until, clis_data, gisagent_commits, skills_data, local_only),
+        render_update_mdx(
+            args.since,
+            args.until,
+            clis_data,
+            gisagent_commits,
+            skills_data,
+            local_only,
+            gisagent_version,
+        ),
         encoding="utf-8",
     )
+    RELEASE_NOTES_MDX.write_text(render_release_notes_mdx(gisagent_version, changelog), encoding="utf-8")
 
 
 if __name__ == "__main__":

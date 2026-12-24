@@ -47,6 +47,7 @@
           {
             "group": "更新日志",
             "pages": [
+              "docs/gisagent-release-notes",
               "docs/skills-detailed-update-log",
               "docs/skills-new-this-week"
             ]

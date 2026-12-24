@@ -1,0 +1,684 @@
+---
+title: GISAgent 版本更新记录
+description: "GISAgent 当前版本 1.8.0；由 gisagent/CHANGELOG.md 自动生成。"
+---
+
+> 本页由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 自动生成。
+> 每次打包递增版本号时同步刷新；技能侧逐提交记录见 [技能详细更新日志](/docs/skills-detailed-update-log)。
+
+- 当前版本：`1.8.0`
+- 版本事实源：`/home/maptex/Code/xcsmartdatabase/gisagent/CHANGELOG.md`
+
+GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线里程碑，1.8.0 起按实际打包发布维护。下表保留各版本摘要，各版本详细提交见下方版本小节。
+
+| 版本 | 月份 | 代表功能与提交 |
+| --- | --- | --- |
+| 1.0.0 | 2026-04 | GIS 默认入口、会话持久化（`bb3f8d6`、`1bc02e8`） |
+| 1.1.0 | 2026-05 | 会话重连、按用户分配 Agent（`402c7a3`、`66984c3`） |
+| 1.2.0 | 2026-06 | 技能中心、用户独立容器（`5ccc250`、`3a9b283`） |
+| 1.3.0 | 2026-07 | 会话文件归档、授权控制台（`a2d95fe`、`04a339e`） |
+| 1.4.0 | 2026-08 | 邀请码限额、会话模式与模型偏好（`2a34a27`、`fa1627c`） |
+| 1.5.0 | 2026-09 | 自定义技能与 MCP、可替换首页（`e9aebeb`、`6cf221e`） |
+| 1.6.0 | 2026-10 | 微信网页登录、手机号注册（`b0fc1df`、`e0aba44`） |
+| 1.7.0 | 2026-11 | 模型连接、积分与会员（`34311b4`、`c13c564`、`750d7f0`） |
+| 1.8.0 | 2026-12 | 外部单点登录、公共知识库管理、跨会话记忆（`1ecb7e2`、`cc50142`、`23097f5`） |
+
+后续发布由 `scripts/release_version.py` 维护根目录 `package.json` 的补丁版本、对应锁文件、更新记录与文档站更新日志，构建时间戳由 `scripts/build-version.mjs` 生成。
+
+## 1.8.0
+
+- 发布日期：2026-12-22
+- 版本说明：外部单点登录、公共知识库管理、跨会话记忆。统一使用 GISAgent 产品版本与构建时间戳。
+
+<details>
+<summary>1.7.0 → 1.8.0 提交详情（299 条）</summary>
+
+- `2026-11-16` `1c86528` feat: 完善积分签到会员体验并重构积分中心
+- `2026-11-16` `3ba8a12` feat: 将后台首页重构为运营工作台
+- `2026-11-16` `7eadde0` style: 积分会员弹层改走主题变量适配深色模式
+- `2026-11-16` `7284444` feat: 下调积分发放默认值并迁移旧配置
+- `2026-11-16` `40486a5` feat(manager): add knowledge base view and public ingest tab
+- `2026-11-16` `f659166` feat:add agent env
+- `2026-11-17` `16eaf4f` docs: 按线上实测下调积分发放默认值
+- `2026-11-17` `dbb622c` Revert "feat(manager): add knowledge base view and public ingest tab"
+- `2026-11-17` `8ae3244` docs: 归档阿里云积分试运行分析
+- `2026-11-17` `805c92c` feat: 归一化 Qwen/MIMO 残缺 usage 并归档口径
+- `2026-11-17` `28134c2` config: sync agent runtime presets (redact local license)
+- `2026-11-17` `3dbb60c` feat: 将 Qwen/MIMO 积分口径对齐火山未缓存 input
+- `2026-11-18` `4163a77` Revert "feat: 将 Qwen/MIMO 积分口径对齐火山未缓存 input"
+- `2026-11-18` `8658fec` Revert "config: sync agent runtime presets (redact local license)"
+- `2026-11-18` `2a6838e` Revert "feat: 归一化 Qwen/MIMO 残缺 usage 并归档口径"
+- `2026-11-18` `35a6c69` Revert "docs: 归档阿里云积分试运行分析"
+- `2026-11-17` `ee5bde2` feat: 会话列表展示生成中与完成状态
+- `2026-11-18` `cb46c6b` feat: 采集 ACP usage_update 费用并修正取消轮次全 0 计量
+- `2026-11-18` `be72b2b` feat: 恢复积分发放额为注册 500、签到 50、Pro 6000
+- `2026-11-18` `0b9c8fb` feat: 修复站点可发现性（robots/sitemap/首页元数据/软 404）
+- `2026-11-18` `8579c71` feat(points): 按 agent 取整轮 usage，补 Tokens/成本/次均列并修复取消轮计费
+- `2026-11-18` `96f5b0b` feat:add arm64 env & agent config
+- `2026-11-18` `f195685` chore: 移除未接线的 opencode 读库计量模块
+- `2026-11-18` `238854f` feat: 产品名修正为「MapGIS Agent 全时空智能体」，侧栏改用短名
+- `2026-11-19` `956859b` fix(gis): 移动端登录页露出底部注册入口
+- `2026-11-19` `9bb05f3` fix(gis): 恢复移动端微信登录二维码原始裁切
+- `2026-11-19` `f847c7c` feat: 按官方价计费并上调会员与发放额
+- `2026-11-19` `f2dce3b` feat:add geo-discoverablity-p0
+- `2026-11-19` `a381b7a` feat: 支持 seo/ 下任意静态文件在站点根级访问（站点验证文件）
+- `2026-11-20` `09dd44a` feat(points): 空回复不计费并在切模型前压缩上下文
+- `2026-11-20` `6b47913` chore(seo): 更新站点验证文件，新增搜狗，弃用旧百度文件
+- `2026-11-20` `ccd5a78` chore(seo): 更新搜狗站点验证文件
+- `2026-11-22` `92b09f2` feat:update wechat qr code
+- `2026-11-23` `8008b69` fix(gis): 会话处理中禁止切换模式与模型
+- `2026-11-23` `c85a49f` fix(points): 修复默认规则被自动补回、Claude 角色按真实模型计费与倍数显示
+- `2026-11-23` `21f53d7` fix(gis): 会员权益对比表头补免费版列，修复列错位
+- `2026-11-23` `f0ab6f6` fix(gis): 刷新时不再先闪出 SEO 静态页
+- `2026-11-23` `e08dd30` fix(seo): 文档站删除 remote-sensing 页面，同步 sitemap 与首页内链
+- `2026-11-24` `5e92850` fix(gis): 账户菜单积分与会员入口补齐图标
+- `2026-11-24` `6a5c88a` fix: 手机号注册不再带上邮箱，后台支持按手机号搜索
+- `2026-11-24` `25fe42d` fix(gis): 积分不足时撤回乐观消息并支持横幅内签到
+- `2026-11-24` `1e69141` test: 补充模式/模型切换 Playwright 用例
+- `2026-11-26` `9187b01` fix(gis): 删除做同款提示词后不再携带社区参考
+- `2026-11-26` `02262b2` fix(gis): 修复账户面板内积分与会员弹层被误关
+- `2026-11-26` `1a23cba` fix(gis): 首页按真实模型名显示 Claude/Qoder 倍数
+- `2026-11-26` `f8500a5` feat(seo): 首页补充 og:image 与 twitter 卡片
+- `2026-11-26` `0f78723` fix(seo): /gis 下资源型路径不再回落 index.html，未命中直接 404
+- `2026-11-26` `9bdc433` fix(gis): 按 Codex 折叠对话执行过程
+- `2026-11-26` `24da9c2` chore(agent): 启用 Qoder token usage 上报，Claude 默认模型固定 DeepSeek
+- `2026-11-27` `49f9cf3` fix(points): Qoder usage 的 input 已包含 cache_read，归一化后再计费
+- `2026-11-27` `0f771da` refactor(points): usage input/cache 归一化改为 Agent 配置项
+- `2026-11-27` `ca454b1` fix(gis): HTTP 环境下社区复制链接可用
+- `2026-11-27` `016cac0` fix(gis): Fable 现为 Kimi，模型选择器不再隐藏
+- `2026-11-27` `64da6e5` fix(gis): 完善 Codex 式思考与工具步骤折叠
+- `2026-11-27` `bc1800d` feat(points): Qoder 优先按 credits 计费（1 credit=5 分），无 credits 再回退 token
+- `2026-11-27` `e36253c` fix(agent): 非法 mount 不再清空注册表，并移除 hello-mcp
+- `2026-11-29` `28dd5cd` feat:add point error & agent.json
+- `2026-11-29` `f5d43ac` feat:update qr code
+- `2026-11-30` `bce9232` feat(points): 计量 v2，credit 优先、usage 归一化，修复积分计算 bug
+- `2026-11-30` `055d068` chore(lib): 同步 arnis、atlas 最新构建产物
+- `2026-12-01` `28549f3` feat(points): 优化积分管理界面，修复审查发现的计费与稳定性问题
+- `2026-12-01` `c12e66e` feat(points): 按 Agent 上报的真实模型计价，Qoder 开启 token 上报
+- `2026-12-02` `a815791` fix(runtime): 会话沙箱默认 8g 内存硬上限
+- `2026-12-03` `4030e90` feat(gis-home): 应用案例新增“城市微缩沙盘”（diorama-city-map）
+- `2026-12-03` `7b6eb87` fix(gis): 签到领取与会员订单弹窗放到顶层，Esc 只关弹窗
+- `2026-12-03` `488a4c5` feat:add meoery limit test
+- `2026-12-03` `e548975` fix(points): Claude 角色 id 优先按会话展示名匹配价格
+- `2026-12-04` `8309a14` chore(lib): 同步 atlas 最新构建产物与 KTX2 贴图
+- `2026-12-04` `530972b` Revert "chore(lib): 同步 atlas 最新构建产物与 KTX2 贴图"
+- `2026-12-04` `3e57ea3` fix(web): /lib 只对带版本目录或 hash 文件名的产物长期缓存
+- `2026-12-04` `4951b19` chore(lib): 重新同步 atlas 构建产物（修复卡死）与 KTX2 贴图
+- `2026-12-04` `c912ea6` chore(lib): 同步 atlas 构建产物（瓦片构建提速、宽窄路交接渐变）
+- `2026-12-04` `169db5f` chore(lib): 同步 atlas 构建产物（道路路口高度衔接、瓦片构建再提速）
+- `2026-12-04` `111f4d6` feat(gis): 认识产品改为配置式静态画册路由
+- `2026-12-04` `106ec45` Add offline skill-data contract tests for compose, package, and resolver.
+- `2026-12-05` `b95925b` feat(home): 优化双时相和空间站过境案例提示词；新增技能效率报告
+- `2026-12-05` `f6d1598` docs: 效率报告补充案例 6、14、39、41 重跑结果
+- `2026-12-05` `da58936` docs: 效率报告补充案例 10 夜光对比重跑结果
+- `2026-12-05` `16aa261` docs: 效率报告补充案例 45 地图故事重跑结果
+- `2026-12-05` `eb5199e` test(e2e): cap map wait and record local/aliyun playwright reports
+- `2026-12-05` `c621777` feat(auth): add external website SSO with Khala adapter
+- `2026-12-05` `e8437d5` test(cc-switch): 四平台交付回归脚本与测试记录
+- `2026-12-05` `e7d5533` test(cc-switch): --remote 支持 user@host 与 SSH_ASKPASS；补三台实跑结果
+- `2026-12-05` `4359290` atlas: 高架层次与桥下物件整理、校园操场
+- `2026-12-05` `e0878d0` 报告补第二批技能优化（4.9）：天气、地名纠偏、历史地图、方块城市等 10 个案例重跑，黄鹤楼定位修正，description 压缩
+- `2026-12-06` `4036eef` 报告：第三批 7 个案例复测与 biodiversity-map 修复（4.10）
+- `2026-12-06` `f34c928` 报告：4.10 补其余 5 个技能修复结果
+- `2026-12-06` `3ac271c` skills 编写准则与 skills-lint 移入 docs/skill-dev，新增 G1–G6 调用效率规则；更新效率报告
+- `2026-12-06` `91a62b6` 效率报告：P3 完成（29 个技能补齐 G 规则）及核对中修掉的问题
+- `2026-12-06` `2bbcb5b` 首页航班卡片改为美国本土（OpenSky 国内内陆无数据），描述去掉未实现的焦点视图；报告记录覆盖实测
+- `2026-12-06` `aaad8a9` 首页地图海报案例改为北京（空间库无苏州数据）；报告记录海报优化与 postgis-cli 技能缺失
+- `2026-12-06` `d716d1c` feat(sso): 外部站 SSO 身份显示名与绑定管理增强
+- `2026-12-06` `d4f9338` 案例 49 提示词改为北京；报告补 postgis 技能优化结果
+- `2026-12-06` `f6d8683` 报告：补 postgis 技能后续（进仓库、重装、字体规则、精简、案例 50 复测 26 积分）；还原 puppeteer 残留
+- `2026-12-06` `5c7e830` 首页 AIS 卡片改为“全球航运 AIS 示意”（样本数据非实时）；报告记录 AIS 与机场 2025 数据更新
+- `2026-12-06` `f553aee` 报告：diorama 武康路案例 39 积分/4 次 → 25 积分/1 次
+- `2026-12-06` `72f7b83` 报告：案例 14 等值线平滑与加载速度优化，首页重跑 1 条命令 / 24 积分
+- `2026-12-06` `cc03b8b` 报告：案例 14 限流处理与合并后重跑结果
+- `2026-12-06` `45a0e0f` 报告：案例 15 海温陆地遮罩与默认网格，65 s → 4 s
+- `2026-12-06` `be36e80` 首页新增“15 分钟社区生活圈”案例（community-life-circle-map，望京街道）
+- `2026-12-06` `ac2c355` 更新 atlas 三维城市渲染：按 OSM 标签细化地面与街道设施
+- `2026-12-06` `447115b` Add offline regression test for net.mjs keyed lookups and internal hosts
+- `2026-12-06` `62f1768` Cover Tianditu offline lookups and exact-only recorded answers in net-offline test
+- `2026-12-06` `086c742` net-offline test: national Overpass query must not use a city snapshot
+- `2026-12-06` `1ee11de` net-offline test: hiking query keeps its own snapshot over a national one
+- `2026-12-06` `d5d3182` test(e2e): stop screenshot waits from timing out finished cases; record 175 run
+- `2026-12-06` `00c58b4` feat:add wechat qr code
+- `2026-12-06` `399a818` 首页新增“零售选址与商圈分析”案例（retail-site-selection-map，望京咖啡店三候选点）
+- `2026-12-06` `e185821` report: 175 rerun after the offline deploy, 8/8 previously failing cases pass
+- `2026-12-06` `ec9c576` feat(home): 首页新增“城市内涝淹没模拟”案例
+- `2026-12-06` `927a03a` report: full per-skill time table with rerun column and totals
+- `2026-12-06` `ccda127` feat(home): 首页新增“地形分析：坡度坡向视域”案例
+- `2026-12-06` `433b901` e2e: browser offline mode, real WebGL, wait for the preview
+- `2026-12-06` `fa425ab` 首页新增流域水文分析案例
+- `2026-12-06` `0a1bd52` report: 175 browser-offline Playwright screenshots (first 14 cases)
+- `2026-12-06` `401e8d5` 修复 atlas 步行广场与公园草坪重叠闪烁（如武汉首义广场）
+- `2026-12-06` `97a2896` report: 175 browser-offline Playwright run, 52 screenshots and verdicts
+- `2026-12-06` `c15f33d` 首页新增消防站覆盖与选址案例
+- `2026-12-06` `06e7bc5` atlas 夜景：路灯打在外墙上的光只照到底层并按楼拉开强弱，低层街区不再整片暖黄
+- `2026-12-06` `8c2e13a` test(e2e): 补 6 个新技能集成测试，默认地区用武汉
+- `2026-12-06` `fb55af0` report: 175 browser-offline retest after the Open-Meteo and style fixes
+- `2026-12-06` `2d86a60` report: Hong Kong upload case renders offline after the check-style fix
+- `2026-12-07` `b0e9e1c` fix(gis): 正式站「认识产品」恢复 WorkBuddy 外链
+- `2026-12-07` `4cd8616` feat(home): 新增路网空间句法案例卡片
+- `2026-12-07` `82c5c21` atlas：拖动时最低渲染分辨率从 0.5 抬到 0.69，减轻拖动中的锯齿和闪烁
+- `2026-12-07` `2a8443b` feat(home): 全部案例中新增案例排最前（latest 序号，越新越靠前）
+- `2026-12-07` `a7f0b36` feat(home): 新增人口密度三维六边形案例卡片
+- `2026-12-07` `6865377` atlas 玻璃幕墙白天：朝下的反射映出街面、行道树和下方屋顶，俯视时玻璃塔不再近乎全黑
+- `2026-12-07` `82bf517` fix(home): 新增案例放在所属分类靠前位置，去掉 latest 置顶
+- `2026-12-07` `bee4561` feat(home): 新增空气质量实时与预报案例卡片
+- `2026-12-07` `9c18929` docs(openspec): record session runtime CPU saturation incident
+- `2026-12-07` `7cc612f` fix(community): 发布时复制 .gz/.bin/.spz/.pbf 等技能产物，并提示未带上的文件
+- `2026-12-07` `a02910e` feat(home): 新增地质灾害易发性案例卡片
+- `2026-12-07` `62e7fa4` fix(community): 发布不再加载超大 tool_calls，502 不再把 nginx HTML 铺进弹窗
+- `2026-12-07` `a17fc72` config: 纳入 opencode 全局指令 AGENTS.md，禁止浏览器自验并限制单轮工具调用
+- `2026-12-07` `c92257a` Track agent runtime configs and the global test flow.
+- `2026-12-07` `8c937fe` docs(config): sync qoder AGENTS.md rules; gate offline-data rule
+- `2026-12-07` `908cad9` atlas：拖动降档时画布平滑放大，消除方块锯齿
+- `2026-12-07` `ed367cd` atlas：高分屏按物理像素出图，拖动时不再降到 CSS 分辨率以下
+- `2026-12-07` `b6cff77` config: enable opencode web search and context compaction
+- `2026-12-07` `f27f162` feat(home): 新增建筑日照与阴影案例卡片
+- `2026-12-07` `08ea613` atlas：广州塔等电视塔画成白色钢网格，远处玻璃楼提亮
+- `2026-12-07` `f39d872` atlas: tower looks from Overture part data, tinted glass curtain walls
+- `2026-12-07` `c6cad93` atlas: infer roof colour/shape from labelled neighbours, same-named buildings match
+- `2026-12-07` `30f7317` config: fill OpenCode context limits from vendor docs
+- `2026-12-07` `68ae653` feat:add wuhan e2e test
+- `2026-12-07` `0ef5e19` fix(runtime): 限制超大 assistant 输出并加会话护栏，避免主站 CPU 打满
+- `2026-12-07` `54f8ced` fix(runtime): 输出上限改为增量计字节，修掉护栏自身的 O(n²) CPU 热点
+- `2026-12-07` `75149b3` test(e2e): 4 用户同时 Qwen3.7 Plus 并发测试，验证主站在并发流式输出下可探活
+- `2026-12-07` `37706d9` test(e2e): 修正 4 用户并发用例，本机 Qwen3.7 Plus 实跑通过
+- `2026-11-16` `0973013` feat(manager): add knowledge base view and public ingest tab
+- `2026-11-17` `0e2e126` feat(manager): move knowledge admin APIs into gisagent
+- `2026-12-07` `5026c61` fix(gis): 认识产品默认走站内画册 /brochure/
+- `2026-12-07` `3bf3f1e` fix(runtime): 会话上限只限制正在生成的对话；补齐 skills/ 集成测试
+- `2026-12-07` `12a84d3` chore(config): keep only the four Docker agent presets
+- `2026-12-08` `f20bf0c` fix(config): remove invalid OpenCode thinking overrides
+- `2026-12-08` `68bbe93` atlas-earth: regenerate explore case thumbnails with the current renderer
+- `2026-12-08` `9cdd620` home: refresh Atlas Earth showcase images with the current renderer
+- `2026-12-08` `74af21e` config: cap model context at 200k so long sessions compact early
+- `2026-12-08` `05d39e3` atlas: layers API (data vs effect layers), drop legacy query params
+- `2026-12-08` `2903f9e` home: 新增屋顶光伏潜力案例，案例分类加“城市规划”
+- `2026-12-08` `83df18d` atlas: remove legacy render branches; re-shoot explore scene images without haze
+- `2026-12-08` `f67e003` Restore gis/src/lib/theme files moved by mistake in 83df18d
+- `2026-12-08` `80d11cf` Add 地铁站 TOD 开发强度 homepage card (tod-station-map)
+- `2026-12-08` `132d045` theme: 抽出共享令牌 theme/，前后台令牌统一；修复主色对比度与后台表格横向滚动
+- `2026-12-08` `1bbf533` home: 补上 tod-station-map 卡片缺失的 todStationIcon 常量
+- `2026-12-08` `85fefbe` theme: 默认浅色/深色主题对比度与状态色合规修复
+- `2026-12-08` `3ace9bf` fix(config): default OpenCode to Volces coding endpoint
+- `2026-12-08` `7deb291` fix(web): 流式回复收尾拼接改为线性，草稿落盘降频减负
+- `2026-12-08` `3182714` theme: 浅色加深底色让卡片浮起、深色改海图蓝、主色蓝加青
+- `2026-12-08` `03c9829` gis: 聊天页按主流对话产品重排
+- `2026-12-08` `3ce270c` gis: 聊天页加重新生成、编辑后重发与可访问性
+- `2026-12-08` `1ecb7e2` feat: add marketplace pending/claim and external SSO
+- `2026-12-08` `17dbdb8` fix: define missing TOD station icon so GIS frontend typecheck passes
+- `2026-12-08` `9d79776` theme: 字号刻度统一为 --fs-*，后台加面包屑、表头吸顶与 KPI 环比
+- `2026-12-08` `8209511` perf(web): 修复 ACP 事件到浏览器热路径的 5 处高影响性能问题
+- `2026-12-08` `0a69d0d` test: add Playwright portal simulation for marketplace events
+- `2026-12-08` `ad8340c` perf(web): 文件列表回填只做一次、管理后台索引、SSE 背压、原生 CRC32
+- `2026-12-08` `90ce19e` gis: 生成步骤改为业务说法，聊天区取消限宽
+- `2026-12-08` `b33c34e` test: add Playwright card states for six marketplace events
+- `2026-12-08` `ccb1974` gis: 搜索、技能、社区页细化
+- `2026-12-08` `38a8672` Home showcase: replace atlas images with haze-free shots
+- `2026-12-08` `e26253a` gis: 积分、会员中心与登录注册页细化
+- `2026-12-08` `bb4e608` gis: 霓夜聊天页去卡片化，用户气泡改淡色描边
+- `2026-12-08` `a15d381` theme: 霓夜首页卡片加深底板，社区筛选只保留分类一处高亮
+- `2026-12-08` `1e73dae` docs: require OpenAPI, tests, and docs for Playwright API cases
+- `2026-12-08` `b88d2d3` web-ui: 后台页面统一 1180 宽，表格操作列单行不折行
+- `2026-12-08` `50b93cd` test: add marketplace session chain and receipt-code contract
+- `2026-12-08` `2c7b8ea` test: add session instances for six marketplace events
+- `2026-12-08` `8a792c8` fix: cap assistant drafts at 1MB and honor license runtime limits
+- `2026-12-08` `e7ddec5` fix: drop duplicate todStationIcon after main merge
+- `2026-12-08` `1a5a75c` test: split marketplace Playwright into Chinese top-level suites
+- `2026-12-08` `ca8bae1` test: add protocol section 6 request and signature examples
+- `2026-12-09` `60bfa54` feat(config): limit OpenCode model picker to eight approved models
+- `2026-12-09` `a5c3ebd` feat(config): finalize eight-model OpenCode picker
+- `2026-12-09` `1c716f9` feat(marketplace): unify app key and ship SSO/provision tests
+- `2026-12-09` `4023272` chore(marketplace): keep local AppSecret copy out of git and images
+- `2026-12-09` `2ca8c07` fix(upload): 上传文件返回 Agent 容器里能打开的路径
+- `2026-12-09` `b5de489` fix(opencode): 禁用 question 工具，提问改为写在回复正文里
+- `2026-12-09` `b3a0d9b` feat(sso): enter Hubei marketplace without keeping the old session
+- `2026-12-09` `ac499c0` Add 城市热岛与地表温度 homepage card (urban-heat-island-map)
+- `2026-12-09` `b4eaca4` Add 公交覆盖与路网密度 homepage card (transit-road-coverage-map)
+- `2026-12-09` `2de9638` Add 城市扩张时序 homepage card (urban-expansion-map)
+- `2026-12-09` `365726c` fix(sso): redirect Hubei enter to browser login page
+- `2026-12-09` `f75a7ba` fix(sso): force cross-site /gis/ entry and real Hubei login page
+- `2026-12-09` `00a74ab` fix(sso): parse nested Hubei openId and complete entry flow
+- `2026-12-09` `90d9802` fix(sso): include redirect_uri in Hubei browser fallback
+- `2026-12-09` `9b1defa` fix(sso): drop redirect_uri from Hubei browser fallback
+- `2026-12-10` `0b4b7f5` feat(sso): support Hubei access-guide ticket exchange
+- `2026-12-10` `3ddc2aa` docs(openspec): record portal app-management and OAuth2 prerequisites
+- `2026-12-10` `007965f` feat(sso): add Hubei access-guide OAuth2 protocol
+- `2026-12-10` `707c146` docs(openspec): record Hubei test app token auth failure
+- `2026-12-10` `ad14b74` fix(sso): use portal username as Hubei OAuth2 subject
+- `2026-12-10` `18576f3` feat(sso): enable JIT for Hubei OAuth2 portal login
+- `2026-12-10` `1a1d983` fix(auth): grant register bonus on SSO login
+- `2026-12-10` `9eabaf4` fix(auth): preserve SSO session when entering from portal
+- `2026-12-10` `c3dd034` fix(auth): let authenticated cross-site /gis/ requests enter
+- `2026-12-10` `4f697a7` fix(sso): allow Hubei JIT without portal email
+- `2026-12-10` `ab74238` fix(auth): allow portal account switch on SSO enter
+- `2026-12-10` `3b32eb6` fix(web): disable GIS index caching to avoid stale SSO loop
+- `2026-12-10` `3710f49` fix(gis): check session before portal auto-enter redirect
+- `2026-12-10` `6c5ad11` test(e2e): add portal OAuth flow simulation
+- `2026-12-10` `26732e8` fix(auth): key Hubei identities by openId with username claim fallback
+- `2026-12-10` `5e1053e` docs(openspec): align identity contract with openId key
+- `2026-12-10` `c9d5d38` test(sso): pin real Hubei enter redirect and default to hubei-uaa
+- `2026-12-10` `468a7c8` 首页新增土壤侵蚀评估案例
+- `2026-12-10` `66ba35c` fix(points): 模型名含角色后缀时按最具体的价目规则匹配
+- `2026-12-10` `e5d7112` fix(points): 展示名去掉括号角色后缀再匹配价目，角色 id 不再回退旗舰价
+- `2026-12-10` `ddb4b33` fix(points): 前端倍率标签与价目提示对齐后端「最长通配规则优先」
+- `2026-12-10` `7b3a5d8` gis-home: 首页分类标签栏支持滚轮横滑与悬停箭头
+- `2026-12-10` `32e5f21` atlas: cap shadow coverage, merge far trees into one draw call per group
+- `2026-12-10` `da19d8a` atlas: glass reflections follow what the data shows outside each wall
+- `2026-12-10` `07541e7` docs(openspec): add Hubei wujie micro-app change for confirmation
+- `2026-12-10` `6a2db67` test(sso): 补齐湖北进站契约与 Playwright 流程
+- `2026-12-11` `640c996` gis-home: 首页应用案例按分类往下排
+- `2026-12-11` `dc05b68` fix(web): 首页新对话模型列表改读当前 OpenCode 配置
+- `2026-12-11` `0df19ae` fix(agent): use floating geoscan license in session env
+- `2026-12-11` `a1f9741` fix(agent): resolve ${NAME} from secret files when process env is empty
+- `2026-12-11` `0e1ec8b` refactor(web): 抽出新对话模型选择，spawn 前重读 agent.json
+- `2026-12-12` `8832872` chore(atlas): 同步 atlas 构建（建筑调色板、夜景街灯光连片）
+- `2026-12-13` `ae7e365` fix(license-console): encode Content-Disposition for non-ASCII filenames
+- `2026-12-13` `ed17010` test(offline-32): r3 核实 + r4 复测，底图离线改写与海流全球网格
+- `2026-12-13` `cd450c2` docs(offline-32): 三级离线验收口径 + 分支合并 runbook
+- `2026-12-13` `a3458e4` docs(offline): 离线专题数据指引对齐 r4（全球海流网格 / 保护区合并快照 / 徒步时间预算）
+- `2026-12-13` `79bcb43` docs(offline-32): 记录 32 个技能仓的合并结果与冲突处理方式
+- `2026-12-13` `7a44705` test(offline-32): r5 合并后验收 31/32 + 2 条复测，29 页网关底图
+- `2026-12-13` `3622ace` docs(offline-32): r5 报告补打包产物与包内核对
+- `2026-12-14` `c173712` gis: 对话输入框窄时工具栏按钮不再重叠
+- `2026-12-14` `ffc2cee` web-ui: 后台页头、表格、提示条等公共样式合并到 styles/admin.css
+- `2026-12-14` `dac39ae` test(offline-10): 12-14 接线技能断网用例（10 例）
+- `2026-12-14` `dad4fa5` test(offline-10): 加 city-isochrone-map 用例（网关 isochrone 实测通过）
+- `2026-12-14` `f0240ba` chore(config): switch OpenCode/Claude to Volces plan key/base
+- `2026-12-14` `666c740` test(e2e): add Hubei marketplace homepage prototype with SSO demo
+- `2026-12-14` `1a70685` feat(community): 后台「社区管理」案例集与卡片接口
+- `2026-12-14` `ff1089b` feat:update qr code
+- `2026-12-14` `c10ca6c` test(offline-10): 超时可配 + change-detection 提示补地点
+- `2026-12-14` `640b1fb` gis: 对话回复里的链接在新窗口打开，不再覆盖当前对话页
+- `2026-12-14` `e42c4e9` test(e2e): dock portal prototype to community showcases
+- `2026-12-14` `8eed465` feat:add e2e test for offline skills
+- `2026-12-15` `ad026e7` 首页新增以图搜地案例
+- `2026-12-15` `ac4a906` Atlas: clear haze near the camera and stop loading buildings far beyond full detail
+- `2026-12-15` `df4d026` 首页新增国土空间双评价案例
+- `2026-12-15` `1ea0288` test(offline-all): 审计按产物复核 + 断言必须出页
+- `2026-12-15` `a154d67` Add Atlas Roam free-roam city case to the home page
+- `2026-12-15` `2ab7143` Atlas Roam: drone light show writes Chinese text
+- `2026-12-15` `67bc34d` 首页案例：湖泊水体变迁（water-change-map）
+- `2026-12-15` `9d8cb79` test(offline-all): 记录预览 iframe 的运行时公网请求（L3 证据）
+- `2026-12-15` `32b5507` test(offline-all): r9 全量 44 例（43 首轮 + stac 复测）+ 运行时请求只认预览 iframe
+- `2026-12-15` `1b8c376` fix(community): send unpaid remix to marketplace product page
+- `2026-12-16` `b1bd2d4` 对话步骤显示真实技能名，不再显示技能包目录或「匹配分析技能」
+- `2026-12-16` `e1ddc6d` gis: 新人积分欢迎弹窗标题改为「欢迎加入 MapGIS Agent」
+- `2026-12-16` `607b082` gis: 新人积分欢迎弹窗调整排版，按钮与正文拉开间距并撑满整行
+- `2026-12-16` `cc50142` feat(knowledge-admin): 后台公共知识库文档管理（停用、删除、编辑、新版本替换、重建索引）
+- `2026-12-16` `7a3260c` feat(knowledge-admin): 上传归属选择、改归属、后台知识源管理（第二阶段）
+- `2026-12-16` `23097f5` feat(memory): 跨会话用户经验记忆自动附到提示词
+- `2026-12-16` `9339647` fix(hello-mcp): 模板支持 Streamable HTTP（裸 POST /mcp），OpenCode 2.x 可连接
+- `2026-12-16` `763f1e7` fix(acp): Claude 会话合并种子 .claude.json 的 mcpServers，Web UI 里能加载 MCP
+- `2026-12-16` `89a95ac` feat(knowledge-admin): 后台公共上传支持图片、CSV、TXT
+- `2026-12-17` `8c82259` feat:add e2e test for skill
+- `2026-12-17` `09554af` gis-home: 首页案例加「历史叙事」（figure-trajectory-map）
+- `2026-12-18` `e4331bb` gis-home: 首页案例加「真实城市三维沙盘」（city-sandbox-map）
+- `2026-12-18` `2f7e606` fix(community): keep remix on GIS instead of bouncing to the marketplace
+- `2026-12-20` `68d2c71` feat:add wechat qr
+- `2026-12-21` `1c18a48` fix(auth): preserve existing admin password across restarts
+- `2026-12-21` `3efed6e` fix(marketplace): map portal free/max plans and repair free users
+- `2026-12-21` `2afc9f4` docs(openspec): record portal entitlement plan API findings
+- `2026-12-21` `ecdb5a7` feat(points): 签到奖励按会员区分：免费 80 / Pro 120 / Max 160
+- `2026-12-22` `4522f7a` fix(sso): use production Hubei provider name 中地智能体
+- `2026-12-22` `b209bd0` fix(sso): keep Hubei provider display name; app name is 中地智能体
+- `2026-12-22` `36a43fc` gis-home: 首页案例加「生态系统碳储量与变化」（carbon-storage-map）
+- `2026-12-22` `ab6284b` 首页应用案例新增 CityWalk 城市漫步，更新杭州旅游景点分布示例
+- `2026-12-22` `b127aee` gis-home: 首页案例加「风光资源评估与电站选址」（wind-solar-siting-map）
+- `2026-12-22` `049fe4f` gis-home: 首页案例加「干旱监测（SPI / SPEI）」，示例采用湖北省 2026 年 10 月
+- `2026-12-22` `5081c79` feat(release): GISAgent 1.8.0 使用独立版本号和构建时间戳
+- `2026-12-22` `f3d1a1f` feat(extensions): 统一管理 Skill 和 MCP 并接入 Claude 与 OpenCode 用户容器
+- `2026-12-22` `7cbcffb` feat(extensions): 支持按租户授权 Skill 和 MCP、版本固定与变更审计
+- `2026-12-22` `2a7800c` wip: 保存 main 分支本地未提交改动（SSO、版本显示与构建脚本）
+- `2026-12-22` `b4c5066` feat(model-switch): 后台支持四内核模型切换与真实新会话集成验收
+- `2026-12-22` `194719e` fix(manager): 后台版本标签使用 GISAgent 版本和统一构建时间
+
+</details>
+
+## 1.7.0
+
+- 发布日期：2026-11-16
+- 版本说明：模型连接、积分与会员。
+
+<details>
+<summary>1.6.0 → 1.7.0 提交详情（39 条）</summary>
+
+- `2026-10-30` `aeb1704` feat: 首页案例与典型应用改版、墨刊/霓夜主题、静态路径解码修复
+- `2026-10-30` `3bc33ed` perf(skills): 技能市场加速——剪枝扫描、缓存与前端先显示后刷新
+- `2026-10-30` `ee8254e` feat(lib): 新增本地 MapLibre 字形 PBF（lib/fonts）
+- `2026-10-30` `0766ff7` fix(gis): teleport neon sidebar session menu and restyle it
+- `2026-10-30` `fb9ce33` feat:add unit test && download img suffix
+- `2026-11-03` `be5f41f` chore(lib): 更新 Atlas Earth / Arnis 构建产物
+- `2026-11-03` `455da32` perf+feat(gis): 页面切换与社区加速、浅色/深色主题对照霓夜提升
+- `2026-11-03` `71a1594` chore(showcase): 移除代码未引用的 28 张旧案例图
+- `2026-11-03` `987aa17` chore(lib): 更新 Atlas Earth / Arnis 构建产物
+- `2026-11-03` `5a4228f` feat(gis): 新对话可选模式/模型，聊天页与新对话页选择器统一到输入框工具栏
+- `2026-11-04` `7ef451d` feat(gis-home): 首页背景改为中国真实地形三维 + 矢量等高线
+- `2026-11-03` `a31a927` test(e2e): 新增 4 个 agent 的用户级用例
+- `2026-11-03` `a3ab9ec` test(e2e): 补齐换 agent 的重启要求与最终实测结果
+- `2026-11-03` `d1c9a0d` fix(session): 建会话后按 runtime.user 对齐目录属主
+- `2026-11-03` `ffcace6` test(e2e): 新增 hello-gis 技能链路用例 + suite:skills 入口
+- `2026-11-04` `f3400ab` feat:add wechat qr
+- `2026-11-08` `34311b4` feat(provider-connections): add connection catalog with spawn-time materialization
+- `2026-11-08` `8de62b6` feat(web-ui): add the 模型连接 page with drag-to-bind
+- `2026-11-08` `cee7af7` feat(gis-home): make the new-chat picker follow the bound connection catalog
+- `2026-11-08` `0d2b337` test(docs): add the 32-cell agent x provider connection matrix
+- `2026-11-09` `2d4a9da` revert: undo commits after 7ef451d and keep wechat assets
+- `2026-11-09` `2212d08` feat: split model titles by slash and allow .hdb downloads
+- `2026-11-12` `9766e63` fix: persist Agent env edits from the manager UI
+- `2026-11-12` `6e2612f` docs: redraw points-module prototype around personal settings
+- `2026-11-08` `37248a1` test(e2e): 支持龙芯（loong64）环境
+- `2026-11-09` `9fc3b39` feat:update qr code
+- `2026-11-10` `025233c` fix(e2e): 助手气泡选择器兼容流式渲染（.message-assistant 容器）
+- `2026-11-12` `90f764e` feat:add wechat qr & test
+- `2026-11-13` `711f41d` feat(gis-home): 将首页文案改为全时空智能体
+- `2026-11-13` `0eebaf2` fix: 窄屏收紧首页与对话输入栏的模式模型控件
+- `2026-11-13` `ca0c4d8` test(e2e): 每个技能用例超时统一为 5 分钟（含上传用例，全局兜底同值）
+- `2026-11-13` `d821a51` test(e2e): 超时主动点停止按钮 + 留 45s 清理余量（配合 5 分钟超时）
+- `2026-11-13` `50fe932` test(e2e): 分级超时——默认 5 分钟，SLD/ui-ux/重任务 10 分钟
+- `2026-11-15` `783efe9` test(e2e): ui-ux-pro-max 单独放宽到 15 分钟
+- `2026-11-15` `45e1079` feat:add wechat qr code
+- `2026-11-16` `c13c564` feat: 新增对话积分计量与积分页面
+- `2026-11-16` `360e1a9` feat: GIS 接入积分中心并补齐签到与用量接口
+- `2026-11-16` `725c1bb` feat: 社区互动发放积分并补齐管理端总览冻结导出
+- `2026-11-16` `750d7f0` feat: 新增会员套餐订单并接入会员中心
+
+</details>
+
+## 1.6.0
+
+- 发布日期：2026-10-29
+- 版本说明：微信网页登录、手机号注册。
+
+<details>
+<summary>1.5.0 → 1.6.0 提交详情（32 条）</summary>
+
+- `2026-09-20` `1426f96` feat: raise community publish asset size limits
+- `2026-09-22` `9f01df0` feat: add product /lib map engines and admin list paging
+- `2026-09-22` `e0c99e9` feat: switch product Cesium engine to 1.122
+- `2026-09-22` `4cd0731` env:add wechat readme for qr
+- `2026-09-29` `f9746de` feat: add themed GIS homepage showcase cases
+- `2026-09-29` `f20b40f` feat: rename homepage hero title to MapGIS Agent时空智能体
+- `2026-09-29` `30bc456` feat: add terms and privacy links on login and register
+- `2026-09-30` `02315bc` feat: enrich homepage showcase remix prompts
+- `2026-09-29` `78b3619` feat:update wechat jpg
+- `2026-10-08` `b058c9b` feat:update docker env
+- `2026-10-10` `b0fc1df` feat: add website WeChat login and conversation navigation
+- `2026-10-10` `ab52ad6` fix: resume WeChat login after top-level callback
+- `2026-10-10` `d4b98e1` fix: move WeChat binding form into login column
+- `2026-10-10` `57c6414` feat: add WeChat profile and account settings
+- `2026-10-12` `8cc0783` fix: polish GIS UI and persist WeChat avatars
+- `2026-10-12` `5e09317` feat:update wechat qr
+- `2026-10-21` `55a555d` feat: package Atlas Earth and support ranged static assets
+- `2026-10-21` `f735733` feat:update qr
+- `2026-10-22` `ca87450` fix: range-serve admin previews and add account binding
+- `2026-10-22` `6a8ed26` feat: add map style details to fabric and poster prompts
+- `2026-10-22` `092c487` feat: update Atlas runtime bundle and context workers
+- `2026-10-22` `a3e0b87` fix: reuse registered SMS copy for phone bind
+- `2026-10-23` `da34d3b` feat: refresh Atlas bundle and context worker hashes
+- `2026-10-23` `8223b6b` chore: drop unused Atlas overture worker hashes
+- `2026-10-23` `394169a` feat: update Atlas mesh worker hash
+- `2026-10-23` `3918709` feat: refresh Atlas runtime bundle
+- `2026-10-26` `6a015e5` chore(wechat): 更新微信群二维码与群链接（2026-10-25）
+- `2026-10-26` `68cb704` chore: serve MapLibre 5.24.0 from /lib
+- `2026-10-26` `ab1e268` test: add EXPECT_MODEL gate and record MiMo-V2.6-Flash regression
+- `2026-10-27` `712f11e` feat: add Arnis lib and drop voxel 3D Tiles prompts
+- `2026-10-28` `009c301` feat(lib): update Atlas, Atlas Earth and Arnis runtime bundles
+- `2026-10-29` `e0aba44` feat: support account/phone registration and fix GIS login redirect
+
+</details>
+
+## 1.5.0
+
+- 发布日期：2026-09-20
+- 版本说明：自定义技能与 MCP、可替换首页。
+
+<details>
+<summary>1.4.0 → 1.5.0 提交详情（31 条）</summary>
+
+- `2026-08-25` `e658546` fix: refresh unavailable preferred model
+- `2026-08-25` `cdda881` feat:add docker config replace
+- `2026-08-26` `97f5454` fix: update preferences from archived sessions
+- `2026-08-26` `a77d274` Expose provider catalog for Claude agent models
+- `2026-08-27` `9cba15b` Fix qwen prompt bootstrap for bind mounts
+- `2026-08-27` `5746ed3` Clean up failed docker agent startups
+- `2026-08-27` `384780d` Clear agent binding after failed session startup
+- `2026-08-27` `9ab4c22` Stop runtime after failed web session create
+- `2026-08-27` `2db5575` feat:update wechat picture
+- `2026-08-27` `3ffb45e` chore: bilingualize user-facing errors
+- `2026-08-28` `9afe810` fix: set utf8 charset for error responses
+- `2026-08-30` `87fe539` feat: remove  wechat text
+- `2026-08-31` `a13f429` feat: pass whitelisted env vars to ACP agents
+- `2026-08-31` `2bdafe6` chore: add postgis service cli dir to startup path
+- `2026-08-31` `54e17a4` docs: clarify postgis service cli env passthrough
+- `2026-09-01` `90dc65e` feat: add admin session HTML preview
+- `2026-09-01` `3fd11cb` feat: soft delete sessions with admin purge
+- `2026-09-01` `096115c` feat:add dynamic rotate key
+- `2026-09-02` `d80f05b` chore: unify concurrent session limit
+- `2026-09-03` `777ffc7` feat:add secrets key for agent acp
+- `2026-09-09` `38fd1f3` Revert "feat:add secrets key for agent acp"
+- `2026-09-09` `9b9ccb9` feat: pass env-backed provider keys to ACP agents
+- `2026-09-11` `99aae7e` feat:change gisagent env for precess param
+- `2026-09-13` `23f869f` gisagent: finalize agent runtime configuration
+- `2026-09-14` `d8bf84b` feat:change docker env
+- `2026-09-14` `9193617` refactor: remove hardcoded runtime behavior
+- `2026-09-14` `7f841d5` fix: localize file limit messages
+- `2026-09-17` `fae1daa` feat:change homepage style
+- `2026-09-17` `e9aebeb` feat:add custom skill & mcp code
+- `2026-09-17` `14b0d26` revert: restore agent-manager runtime env handling
+- `2026-09-20` `6cf221e` feat: extract customizable GIS homepage overlay
+
+</details>
+
+## 1.4.0
+
+- 发布日期：2026-08-25
+- 版本说明：邀请码限额、会话模式与模型偏好。
+
+<details>
+<summary>1.3.0 → 1.4.0 提交详情（10 条）</summary>
+
+- `2026-07-22` `8b0a354` chore: restore agent config
+- `2026-07-22` `607eb3d` chore: add license console signing keys
+- `2026-07-22` `3f95549` feat:update wechat
+- `2026-08-09` `6c73776` feat: update docker license packaging and wechat assets
+- `2026-08-17` `5b48149` feat: improve registration and session rename UX
+- `2026-08-17` `8de259b` fix: restrict session file downloads
+- `2026-08-17` `f1eee5c` feat:add doc for code use right
+- `2026-08-21` `2a34a27` feat: allow editing invite code usage limits
+- `2026-08-24` `506aa19` fix: localize auth error messages
+- `2026-08-25` `fa1627c` feat: remember user session mode and model
+
+</details>
+
+## 1.3.0
+
+- 发布日期：2026-07-22
+- 版本说明：会话文件归档、授权控制台。
+
+<details>
+<summary>1.2.0 → 1.3.0 提交详情（31 条）</summary>
+
+- `2026-06-10` `36a9f82` 分享社区时可以选择技能
+- `2026-06-10` `ab86583` fix: error url make error
+- `2026-06-10` `e3074db` fix: harden web server and sse runtime stability
+- `2026-06-11` `a578463` 收藏改成点赞
+- `2026-06-11` `1ac9c50` 优化对话和修改解绑逻辑
+- `2026-06-14` `ebb9491` feat(gis): configure enterprise wechat community qr
+- `2026-06-14` `9fdaf7f` feat:add e2e test for http and https
+- `2026-06-15` `b3c2843` 优化对话，添加帮助链接
+- `2026-06-15` `98022c1` 合并代码
+- `2026-06-16` `d270dcd` 优化做同款
+- `2026-06-16` `b7c38ef` feat:add e2e test
+- `2026-06-16` `20b55aa` 更新社区浏览计数
+- `2026-06-17` `1d1b3f3` fix: correct help docs link
+- `2026-06-17` `d7ed165` 优化对话的效率和状态管理
+- `2026-06-18` `a4e71e4` 输入框自适应
+- `2026-06-18` `2e183db` fix: redirect webui routes to services path
+- `2026-06-23` `b03beb7` Update community QR image
+- `2026-06-25` `a092857` chore: sync workspace changes
+- `2026-06-28` `f8c518f` feat: add user analysis dashboard exports
+- `2026-06-28` `4d59e98` test: add qwen30b regression tooling
+- `2026-06-29` `8f0344f` feat: add qwen30b distillation scripts and update tests
+- `2026-07-03` `94cadec` Fix auth metadata and tool call display
+- `2026-07-03` `6043652` feat:add openspec and test for small llm
+- `2026-07-03` `b599eab` fix: restore code to mergetool
+- `2026-07-04` `d86e067` feat: 更新用户分析功能
+- `2026-07-06` `3abaf5a` Revert "feat: 更新用户分析功能"
+- `2026-07-06` `d859863` Add GIS attachments and daily web logs
+- `2026-07-06` `7999689` Revert "feat: add user analysis dashboard exports"
+- `2026-07-07` `ea1b9ad` feat: add forced password reset flow
+- `2026-07-17` `a2d95fe` feat: add session file archive download
+- `2026-07-22` `04a339e` feat: add GIS Agent license enforcement and console
+
+</details>
+
+## 1.2.0
+
+- 发布日期：2026-06-10
+- 版本说明：技能中心、用户独立容器。
+
+<details>
+<summary>1.1.0 → 1.2.0 提交详情（25 条）</summary>
+
+- `2026-05-25` `5992887` feat:切换到阿里源
+- `2026-05-26` `11ea132` 优化首页应用案例
+- `2026-05-27` `dc0a311` 优化后台管理界面和功能
+- `2026-05-27` `16f86f3` 优化后台用户管理，进程管理
+- `2026-05-27` `885ca49` 优化首页提示词
+- `2026-05-27` `11db793` 修改标题
+- `2026-05-28` `3a5534f` feat:add playwright for http & https test
+- `2026-05-28` `6caa98c` refactor: 重构 E2E 测试为 HTTP/HTTPS 双模式
+- `2026-06-01` `5ccc250` 新增会话搜索和技能中心
+- `2026-06-01` `5db1d82` 新增搜索和技能中心
+- `2026-06-02` `14d331f` 增加社区模块
+- `2026-06-02` `9a4afb9` 添加地图类型分类管理
+- `2026-06-02` `a826e21` doc:add config
+- `2026-06-02` `41c9acc` doc:update docker config
+- `2026-06-02` `2203b86` 让会话还是可以选择模型
+- `2026-06-02` `9626c82` feat:add playwright test
+- `2026-06-03` `667fbd5` 添加邀请码功能，添加社区分页
+- `2026-06-03` `d8875e1` 修改上次兼容opencode引起的问题
+- `2026-06-05` `71b9ee3` test: 添加 SLD 技能的 Playwright 测试
+- `2026-06-09` `23f5a7b` chore: allowlist agent subprocess env
+- `2026-06-09` `3a9b283` feat: run gisagent agents in user-scoped containers
+- `2026-06-09` `229b075` feat: default agent idle timeout to 1 hour
+- `2026-06-10` `5725df5` fix: flatten grouped skills in docker user runtimes
+- `2026-06-10` `596a4e7` fix:uplaod large file
+- `2026-06-10` `0f374fc` 优化对话容易卡死问题
+
+</details>
+
+## 1.1.0
+
+- 发布日期：2026-05-25
+- 版本说明：会话重连、按用户分配 Agent。
+
+<details>
+<summary>1.0.0 → 1.1.0 提交详情（25 条）</summary>
+
+- `2026-04-21` `8725e51` feat:add docker multi agent & local agent
+- `2026-04-22` `e7e2c2c` 文件预览支持子目录
+- `2026-04-23` `e777103` fix: 修复 Docker 构建、GIS 前端路由和 Vite 配置
+- `2026-04-24` `5d10eb4` gis站点移动端适配
+- `2026-04-24` `da50864` 移动端适配
+- `2026-04-24` `2544186` fix: rename build-dokcer.sh to build-docker.sh, auto-detect system proxy in build script, update Dockerfile and docker-entrypoint.sh
+- `2026-04-27` `dcafbc3` fix: update agent.json config and web server
+- `2026-04-28` `2e7a742` 优化了agent对话时,历史会话卡死的问题
+- `2026-05-06` `ad38257` fix: 修复 agent-qwen-code Error: [object Object] 错误处理
+- `2026-05-08` `402c7a3` 支持断开重连，agent重连时支持恢复上下文
+- `2026-05-08` `ae0da4e` 多html预览文件支持
+- `2026-05-08` `f791b31` feat:测试docker skills
+- `2026-05-12` `862e3cf` feat: 添加社区入口和弹窗组件
+- `2026-05-12` `b7dc654` Web/GIS 用户认证与会话权限隔离
+- `2026-05-12` `5c4e7c5` 优化样式，解决冲突
+- `2026-05-12` `532c6b6` 优化图标大小
+- `2026-05-12` `37c87d6` 优化语法
+- `2026-05-13` `7b29bb5` 添加启动脚本
+- `2026-05-13` `bc038fa` 修改管理员密码
+- `2026-05-13` `90a0b87` feat: 添加阿里云部署支持
+- `2026-05-21` `a8d63f6` 修改会话没权限时的bug和提前显示思考过程面板
+- `2026-05-21` `77028e3` 工具调用信息更详细
+- `2026-05-13` `52e801e` feat: 添加阿里云部署打包脚本 package-aliyun.sh
+- `2026-05-25` `d704ac1` 优化会话输出前后端，避免消息截断丢失
+- `2026-05-25` `66984c3` 实现了按用户分配agent，agent也有超时机制，保证单用户只占一个acp进程
+
+</details>
+
+## 1.0.0
+
+- 发布日期：2026-04-21
+- 版本说明：GIS 默认入口、会话持久化。
+
+<details>
+<summary>初始版本 → 1.0.0 提交详情（24 条）</summary>
+
+- `2026-03-23` `22751f4` first commit
+- `2026-03-23` `b82c6db` Enhance agent management and usage documentation
+- `2026-03-23` `65cc90b` add README
+- `2026-03-23` `0f44bd0` fix: update image width in README for better compatibility
+- `2026-03-23` `3eaa6cd` use Copilot CLI
+- `2026-03-23` `0a6dda8` fix: update package.json to include missing files and scripts
+- `2026-03-23` `ae76cee` Create LICENSE
+- `2026-03-24` `b059849` feat: update idle timeout settings to allow unlimited session duration
+- `2026-03-24` `31f7833` feat: add typing indicator management for user sessions
+- `2026-03-24` `8e91375` feat: add CI workflow for automated build process
+- `2026-03-24` `a8ec7cc` feat: update version to 0.1.1 and add changelog for release notes
+- `2026-03-25` `3d4f18c` feat: add showThoughts option to manage agent's thought visibility
+- `2026-03-25` `fe6181a` feat: update version to 0.1.2 and add `--show-thoughts` option in README
+- `2026-04-10` `de34297` init version
+- `2026-04-12` `4bad9d0` 添加 Docker 部署支持、更新 ACP 配置
+- `2026-04-15` `03ef3e3` 自动提交：潘胖胖要求提交代码
+- `2026-04-15` `ab82874` feat:新增dev配置模式
+- `2026-04-15` `d685b2a` feat:add skill chain todo
+- `2026-04-15` `29119b9` Implement GIS upload skill chain
+- `2026-04-16` `1bc02e8` 增加的会话的持久化
+- `2026-04-17` `c7834cb` 增加agent配置持久化，优化首页
+- `2026-04-20` `9763f34` 实现历史会话的重命名和置顶
+- `2026-04-20` `6234e42` 新增对话中断/停止功能
+- `2026-04-21` `bb3f8d6` 修改路由,默认重定向到gis
+
+</details>
+
+## 0.1.3
+
+- 调整站点路由结构：根路径 `/` 默认跳转到 `/gis/`，Web 管理界面迁移到 `/manager/` 子路由
+- 新增对话中断/停止功能：点击"停止生成"按钮通过 ACP `connection.cancel()` 优雅中断 agent，保留会话上下文可继续对话
+- 新增 `POST /api/sessions/:id/cancel` 取消接口
+- Docker 部署支持（Dockerfile 及入口脚本）
+- 新增开发配置模式（`dev-web.mjs`）
+- GIS 文件上传技能链（上传 → prompt 集成）
+- 基于 SQLite 的会话持久化（消息、元数据在服务重启后保留）
+- Agent 预设持久化（自定义 agent 保存到 `config/agent.json`）
+- 会话重命名与置顶功能
+- Web 管理界面（agent 增删改查、会话列表、聊天界面）
+- GIS 界面（地图预览、HTML 文件检测、会话文件浏览）
+- 会话重连：归档会话在发送新消息时自动重连
+- 流式快照接口，支持页面刷新后恢复进行中的状态
+- 支持按会话切换模式和模型（ACP `setSessionMode` / `unstable_setSessionModel`）
+
+## 0.1.2
+
+- Add `--show-thoughts` flag to forward agent thinking to WeChat (off by default)
+- Stream thought messages in real-time at thought→tool and thought→message transitions
+- Log all agent thought chunks to terminal for debugging
+
+## 0.1.1
+
+- Set default idle timeout to 1440 minutes (24 hours); use `--idle-timeout 0` for unlimited
+- Send typing indicator immediately when prompt is received
+- Cancel typing indicator after reply is delivered
+- Add GitHub Actions CI workflow
+
+## 0.1.0
+
+- Initial release
+- WeChat QR login with terminal QR rendering
+- One ACP agent session per WeChat user
+- Built-in agent presets: copilot, claude, gemini, qwen, codex, opencode
+- Custom raw agent command support
+- Auto-allow permission requests from the agent
+- Direct message only; group chats ignored
+- Background daemon mode with `--daemon`
+- Config file support with `--config`
+- Session idle timeout and max concurrent user limits

@@ -63,3 +63,7 @@
 - 不把工程执行细节全部搬进文档站
 - 不恢复旧的“三页发布”结构
 - 不改变原始 openspec change 的事实边界
+
+## 2026-12-24 版本联动补充
+
+新增 GISAgent 版本更新记录页 `doc/docs/gisagent-release-notes.mdx`，由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 生成，并在 GISAgent 打包时通过 `gisagent/scripts/release_version.py` 自动刷新。`skills-detailed-update-log.mdx` 仍作为技能侧统一页面，新增全部 manifest 技能索引；`clis/` 段新增参与 `scripts/build-agents.sh` 的 CLI 索引，父仓库 `scripts/build-agents.sh` 构建 CLI 组件后通过 `scripts/packaging/sync-release-docs.sh` 触发刷新。工程变更记录在 `gisagent/openspec/changes/release-version-doc-sync/`。
