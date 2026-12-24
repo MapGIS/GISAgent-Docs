@@ -1,0 +1,36 @@
+---
+title: "公共知识库 PDF 入库和检索"
+description: "在 GIS Agent 管理后台检查分片方式、索引状态和 PDF 页码，使用 Playwright 验证检索结果。"
+---
+
+管理员在 **知识库 → 公共入库** 选择共享知识库，选择可复制文字的 PDF，点击 **批量上传并入库**。新文档生效后，所有用户都能检索它。若站点选用公网上的模型，抽取的文字会发送给相应服务。请使用获准处理这些资料的模型。
+
+## 判断一次入库是否成功
+
+| 阶段 | 本站接口 | 如何判断 |
+| --- | --- | --- |
+| 登录 | `POST /api/auth/login` | 使用有管理员权限的本站账号，后续请求沿用会话 Cookie。 |
+| 上传 | `POST /api/admin/knowledge/public/upload` | 请求体为文件字节，`X-File-Name` 填写 URL 编码后的文件名，`X-Source` 选择 `custom`。HTTP 202 返回新任务及文档编号。HTTP 200 且 `duplicate=true` 表示复用已有文档。 |
+| 跟踪 | `GET /api/admin/knowledge/public/jobs/{jobId}` | `status=ready` 表示文档已写入。继续等待 `index_status=ok`，并检查 `truncated` 和任务消息。 |
+| 任务列表 | `GET /api/admin/knowledge/public/jobs` | 对照文件名和任务消息确认分片方式。模型超时或返回的分界无效时，系统可回退到本地规则。 |
+| 文档列表 | `GET /api/admin/knowledge/public/documents` | 检查文档为 `active`，核对来源、文件类型和页数。 |
+| 清理 | `DELETE /api/admin/knowledge/public/documents/{docId}` | 删除不可恢复。测试只清理本次创建并已核对编号的样本，保留已有文档。 |
+
+## 在本地 Docker 站复验
+
+Playwright 案例 KB1 使用随工程提供的两页中文模拟记录。第一页的地籍复核与声学监测合计超过单片上限，第二页含公交站点检查表。它从管理页面上传 PDF，要求任务消息确认 OpenCode ACP 语义分片，检查页面中的任务和文档，再通过容器内的 MCP `search_knowledge` 检查五次首位命中。两个同页主题应返回不同片段，表格查询还要保留云栖站的 14 毫米高差。
+
+使用隔离站并确认该站已启用可用于自动化测试的 OpenCode 模型。测试使用站点现有配置。请勿使用生产数据目录。
+
+1. 在 GIS Agent 的 `tests` 目录安装 Playwright 依赖和 Chromium。也可以用 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 指定已安装的浏览器。
+2. 通过测试环境注入 `GISAGENT_ADMIN_USERNAME` 和 `GISAGENT_ADMIN_PASSWORD`，不要把凭证写入测试文件。
+3. 设置下表变量，在 `tests` 目录运行 `npm run test:knowledge:pdf`。
+
+| 变量 | 说明 |
+| --- | --- |
+| `GISAGENT_KB_DOCKER` | 设为 `1` 才运行会创建和清理文档的用例。常规测试默认跳过。 |
+| `E2E_BASE_URL` | 本机隔离站地址，例如 `http://127.0.0.1:17078`。 |
+| `GISAGENT_KB_COMPOSE_DIR` | 同一测试站的 Compose 工程目录。容器服务名为 `knowledge-mcp-http`，无需暴露 MCP 端口。 |
+| `GISAGENT_KB_WSL` | 仅在 Windows 通过 WSL 调用 Docker 时填写发行版名。此时 Compose 目录使用 WSL 内路径。 |
+
+查看 Playwright 附件 `knowledge-pdf.json` 可核对任务编号、文档编号、片段和页码。回退到规则、复用旧文档、正文截断或索引失败都会使本次语义分片验收失败。

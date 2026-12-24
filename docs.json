@@ -275,6 +275,7 @@
               "docs/auth/routes",
               "docs/auth/extensions",
               "docs/auth/model-switch",
+              "docs/auth/knowledge-pdf",
               "docs/auth/contract"
             ]
           },
