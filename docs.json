@@ -276,6 +276,7 @@
               "docs/auth/extensions",
               "docs/auth/model-switch",
               "docs/auth/knowledge-pdf",
+              "docs/auth/alipay",
               "docs/auth/contract"
             ]
           },
@@ -298,7 +299,19 @@
               "GET /api/openapi.json",
               "POST /api/auth/register",
               "POST /api/auth/login",
-              "GET /api/membership/me"
+              "GET /api/membership/me",
+              "GET /api/points/me",
+              "GET /api/membership/plans",
+              "GET /api/membership/orders",
+              "POST /api/membership/orders",
+              "GET /api/membership/orders/{orderId}",
+              "POST /api/membership/orders/{orderId}/pay",
+              "POST /api/membership/orders/{orderId}/cancel",
+              "GET /api/membership/alipay/return",
+              "POST /api/membership/alipay/notify",
+              "GET /api/admin/membership/orders",
+              "POST /api/admin/membership/orders/{orderId}/mark-paid",
+              "POST /api/admin/membership/grant"
             ]
           }
         ]

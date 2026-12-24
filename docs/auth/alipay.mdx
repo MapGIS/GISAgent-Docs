@@ -1,0 +1,98 @@
+---
+title: "会员订单与支付宝电脑网站支付"
+description: "在 GIS Agent 购买或续订会员、确认到账、核对交易并配置收款应用。"
+---
+
+## 购买与续订
+
+登录 GIS Agent，进入「会员中心」，选择套餐和月付或年付。提交后确认实际应付金额和订单号，选择「前往支付宝」。同一个账号、套餐和周期在 72 小时内复用尚未支付的订单。后台调价后，请以已创建订单的金额为准。
+
+- 返回本站后先看订单状态。如果仍在等待通知，请勿重复付款。「我的订单」支持刷新，已发起付款但未完成的订单可以继续支付。
+- 本站收到有效成功通知后开通会员，首次开通按月发放积分。同档续费从当前到期日顺延，不提前重复发放积分。跨档折算与门户续订请联系管理员处理。
+- 未启用支付宝时，请凭订单号联系管理员。发起支付宝支付后，本站禁止直接取消或人工标记收款，以免已发出的收银台链接仍可支付。
+- 如果已扣款而订单仍未开通，请向管理员提供本站订单号和支付宝交易号。管理员在「积分管理」的「会员与订单」中核对交易、金额和支付时间。
+
+## 本站接口
+
+| 请求 | 作用 |
+| --- | --- |
+| `GET /api/points/me` | 查询积分模式、余额和入口可见性 |
+| `GET /api/membership/me` | 查询有效会员和支付开关 `alipayEnabled`、`alipaySandbox` |
+| `GET /api/membership/plans` | 获取可订购套餐，价格单位为分 |
+| `POST /api/membership/orders` | 提交 `planId` 和 `cycle`，后者可选 `month` 或 `year`，返回 201 和订单 |
+| `GET /api/membership/orders` | 查看本人的订单列表 |
+| `GET /api/membership/orders/{orderId}` | 查看本人指定订单，其他用户的订单返回 404 |
+| `POST /api/membership/orders/{orderId}/pay` | 获取签名后的支付宝收银台地址 `payUrl`，无需传金额或回调地址 |
+| `POST /api/membership/orders/{orderId}/cancel` | 取消尚未发起支付的有效待支付订单 |
+| `GET /api/membership/alipay/return` | 浏览器返回，303 跳转至会员中心，仅转发订单号 |
+| `POST /api/membership/alipay/notify` | 接收支付宝表单通知，无需 Cookie |
+| `GET /api/admin/membership/orders` | 管理员查看订单号、渠道、交易号、金额和到账时间 |
+| `POST /api/admin/membership/orders/{orderId}/mark-paid` | 管理员确认人工订单，价格变更时需填写原因 |
+| `POST /api/admin/membership/grant` | 管理员直接开通会员，用户有正在支付的支付宝订单时返回 409 |
+
+### 支付结果
+
+浏览器回跳不会开通会员。本站使用[支付宝官方 Node.js SDK](https://github.com/alipay/alipay-sdk-nodejs-all)处理 `alipay.trade.page.pay` 和 RSA2 验签。通知为 `application/x-www-form-urlencoded`，必须保留原始表单，反向代理不得重写内容、追加参数或要求登录。
+
+本站核对应用、卖家、商户订单号、交易号、金额、付款时间和交易状态。`TRADE_SUCCESS` 或 `TRADE_FINISHED` 可触发入账。订单金额按分精确比对，签名中的 `total_amount` 单位为元。订单过期后才收到通知时，按支付宝签名中的实际付款时间核对有效期。
+
+订单、会员和积分在同一事务提交。重复成功通知只确认一次。接收成功返回纯文本 `success`，验签、校验或入账失败返回 `failure`。等待支付和交易关闭通知不发放权益。退款及已开通权益的冲正需财务与管理员另行核对处理。
+
+## 配置收款应用
+
+1. 由应用管理员确认网页应用已开通「电脑网站支付」，取得 AppID、卖家 PID 和签名模式。禁止使用账户登录名或密码代替开放平台参数。
+2. 在服务端准备密钥和受限配置目录。已有已签约密钥时使用已有配对文件。只有新建密钥的场景才运行下方 `init`，它要求项目外尚不存在的目录。Windows 主机需为服务身份单独设置文件权限。
+3. 公钥模式下，将 `app-public.txt` 提供给应用管理员上传，取得平台返回的**支付宝公钥**保存为 `alipay-public.txt`。应用私钥仅保留在服务端。证书模式下，按开放平台要求准备应用公钥证书、支付宝公钥证书与支付宝根证书。
+4. 在配置文件中填写实际值。全部应用和卖家编号必须用字符串。文件路径可相对于配置文件。将 `origin` 设为面向用户的 HTTPS 站点根地址，不含路径。下方域名仅作示例，发布时按实际域名核对。
+5. 校验配置、应用公钥和回调地址后，将 `enabled` 设为 `true`，重启 GIS Agent。确认后台积分模式为 `on` 才能发起付款。切换积分模式会影响全站计费，请先核对存量用户余额。
+
+```sh
+node scripts/alipay-config.mjs init /etc/gisagent/alipay-secrets
+# 在已编译的服务端源码目录检查配置
+node scripts/alipay-config.mjs check /etc/gisagent/alipay-secrets/alipay.json
+```
+
+公钥模式的 `alipay.json` 模板如下。保留 `enabled: false` 可暂停新付款，同时继续处理已发出订单的回调。
+
+```json
+{
+  "enabled": false,
+  "environment": "production",
+  "origin": "https://gisagent.mapgis.com",
+  "appId": "填写网页应用的 AppID",
+  "sellerId": "填写收款方 PID",
+  "privateKeyFile": "app-private.pem",
+  "verification": { "mode": "publicKey", "publicKeyFile": "alipay-public.txt" }
+}
+```
+
+证书模式将 `verification` 替换为下列对象。私钥必须与应用公钥证书匹配。
+
+```json
+{
+  "mode": "certificate",
+  "appCertFile": "appCertPublicKey.crt",
+  "alipayCertFile": "alipayCertPublicKey_RSA2.crt",
+  "rootCertFile": "alipayRootCert.crt"
+}
+```
+
+服务进程通过 `GISAGENT_ALIPAY_CONFIG` 读取配置文件的绝对路径。Docker 部署仅给 GIS Agent 服务只读挂载，禁止挂载至 Agent 工作区或前端静态目录。合并以下片段到现有服务的环境和卷配置。
+
+```yaml
+environment:
+  GISAGENT_ALIPAY_CONFIG: /run/secrets/gisagent-alipay/alipay.json
+volumes:
+  - /etc/gisagent/alipay-secrets:/run/secrets/gisagent-alipay:ro
+```
+
+沙箱请单独部署并使用独立数据库、沙箱应用及密钥，设置 `environment` 为 `sandbox`，仅限 `NODE_ENV=development` 或 `test`。沙箱通知同样会写入所在环境的订单及权益。
+
+### 发布核对
+
+| 参数 | 示例 |
+| --- | --- |
+| `notify_url` | `https://gisagent.mapgis.com/api/membership/alipay/notify` |
+| `return_url` | `https://gisagent.mapgis.com/api/membership/alipay/return` |
+
+确保回调能从公网直接访问。校验命令仅检查本机参数和文件，无法证明平台已签约或上传了匹配的公钥。上线验收时，由商户使用已授权订单核对支付宝交易记录、本站订单、会员有效期与积分流水。若通知中断，请先恢复回调并核对交易，避免重复开通。
