@@ -1,6 +1,6 @@
 ---
 title: 技能详细更新日志
-description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的技能迭代与工程更新；当前 GISAgent 1.8.2。
+description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的技能迭代与工程更新；当前 GISAgent 1.8.3。
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 自动生成。
@@ -8,9 +8,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 
 ## 汇总说明
 
-- 汇总日期：2026-12-25
-- 状态截止：2026-12-25
-- 当前 GISAgent 版本：`1.8.2`
+- 汇总日期：2026-12-26
+- 状态截止：2026-12-26
+- 当前 GISAgent 版本：`1.8.3`
 - 来源文件：
   - `/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
   - `/home/maptex/Code/xcsmartdatabase/gisagent` Git log
@@ -23,13 +23,13 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 
 ## 更新概览
 
-- **`clis/` 持续演进**：`8` 个子仓库新增 `500` 条提交，重点集中在 `geoscan_cli、postgis_service_cli、geoscan_desktop`。
-- **`gisagent/` 继续迭代**：累计 `537` 条提交，最近更新到 `2026-12-25`。
-- **`skills/` 逐技能仓库持续演进**：`93` 个技能仓库新增 `1277` 条提交，最近更新到 `2026-12-25`。
+- **`clis/` 持续演进**：`8` 个子仓库新增 `506` 条提交，重点集中在 `geoscan_cli、postgis_service_cli、geoscan_desktop`。
+- **`gisagent/` 继续迭代**：累计 `545` 条提交，最近更新到 `2026-12-26`。
+- **`skills/` 逐技能仓库持续演进**：`94` 个技能仓库新增 `1320` 条提交，最近更新到 `2026-12-26`。
 
 ## GISAgent 版本
 
-- 当前版本：`1.8.2`
+- 当前版本：`1.8.3`
 - 版本更新记录：文档站 `/docs/gisagent-release-notes`（源文件 `/home/maptex/Code/xcsmartdatabase/doc/docs/gisagent-release-notes.mdx`）。
 
 ---
@@ -39,9 +39,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
-- 统计区间：2026-06-10 至 2026-12-25
-- 本轮共有 `8` 个子仓库发生更新，累计 `500` 条提交
-- 最近更新日期：`2026-12-25`
+- 统计区间：2026-06-10 至 2026-12-26
+- 本轮共有 `8` 个子仓库发生更新，累计 `506` 条提交
+- 最近更新日期：`2026-12-26`
 - 重点仓库：`geoscan_cli、postgis_service_cli、geoscan_desktop`
 
 ### 参与 scripts/build-agents.sh 构建的 CLI
@@ -52,151 +52,15 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 | CLI 仓库 | 构建组件 | 当前版本 | 本轮提交 | 最近更新 |
 | --- | --- | --- | ---: | --- |
 | `postgiscli` | postgiscli | `0.1.4` | 38 | 2026-12-15 |
-| `postgis_service_cli` | postgis-gateway | `1.9.1` | 70 | 2026-12-25 |
+| `postgis_service_cli` | postgis-gateway | `1.9.1` | 74 | 2026-12-26 |
 | `knowledge_cli` | knowledge-mcp-http | `2.0.0` | 58 | 2026-12-24 |
 | `3dtiles_cli` | 3dtiles_cli / 内嵌 postgiscli | `0.4.22` | 29 | 2026-12-11 |
 | `geomoder_cli` | geomoder_cli / 内嵌 postgiscli | `0.1.3` | 19 | 2026-12-11 |
-| `geoscan_cli` | 内嵌 postgiscli | `3.0.0.dev0` | 209 | 2026-12-23 |
-
-### `postgis_service_cli`
-
-- 提交数：`70`，区间：`2026-06-10` 至 `2026-12-25`
-- `2026-06-10` `61b5899` env:fix docker var
-- `2026-06-11` `f235ec9` Refine MapLibre gateway style guidance
-- `2026-06-11` `5b774a4` docs: update postgis service skill sprite path
-- `2026-06-16` `c55012f` Add 3D Tiles publishing and Cesium preview support
-- `2026-06-16` `6ecc556` docs: clarify 3dtiles source boundary
-- `2026-06-16` `0b1af57` docs: record 3dtiles publishing smoke test
-- `2026-06-16` `2279b67` fix: reject 3dtiles manifest symlink escapes
-- `2026-06-16` `8693470` docs: archive 3dtiles openspec changes
-- `2026-06-16` `e83c5b5` ci: use precompiled maplibre native by default
-- `2026-06-16` `bb8b303` test: align server tests with gateway state
-- `2026-06-16` `11b572e` test: restore pg server fixture initialization
-- `2026-06-16` `f05e53b` test: align pg table sources with qualified ids
-- `2026-06-17` `58700ea` Add repeatable mainland 3dtiles ingest pipeline
-- `2026-06-25` `4ef0421` feat: expand 3dtiles support and discovery
-- `2026-06-26` `e6ce584` docs: sync postgis service skill with 3dtiles guidance
-- `2026-06-26` `b2034ea` Merge branch 'main' into 3dtile
-- `2026-06-28` `fcc3c68` Add OSM building materials catalog
-- `2026-06-28` `bb15b85` Add material catalog URLs
-- `2026-06-29` `a354325` feat: update materials-catalog and postgres-3dtiles-source
-- `2026-07-06` `c306763` Merge remote-tracking branch 'origin/3dtile'
-- `2026-07-06` `ba8154e` ci: add open code review pipeline
-- `2026-07-06` `28b1beb` ci: retry alpine package install
-- `2026-12-06` `085aae7` postgis-service-cli 技能：新增 tile-preview 预览页脚本
-- `2026-12-06` `11c5f1f` postgis-service-cli 技能 1.1.0：网关不通只告知用户，不自动启动
-- `2026-12-06` `2e14e83` postgis-service-cli: 中文字体走 gateway、技能拆分参考文件、修预览页报错
-- `2026-07-08` `6ca7f9b` Add hk260702 pipe 3dtiles prepare script
-- `2026-07-08` `a4c858a` Align hk260702 valve center offset from model geometry
-- `2026-07-08` `838ee56` Revert invalid hk260702 valve offset formula
-- `2026-07-08` `c0e2541` Use PostGIS oracle normals for hk260702 valves
-- `2026-07-08` `c60e293` Persist hk260702 pipe transparency
-- `2026-07-08` `2787cf0` Restore hk260702 valve asset node transforms
-- `2026-07-08` `a9e3998` Use baked hk260702 valve instancing asset
-- `2026-07-08` `94b73f6` Orient hk260702 valves along pipe tangents
-- `2026-07-08` `8a929f7` Fix hk260702 valve local up orientation
-- `2026-07-08` `5927ace` Restore hk260702 pipe opacity and halve radius
-- `2026-07-08` `2b91d4a` Make hk260702 pipe material visible
-- `2026-07-08` `189b811` Lift hk260702 pipe body above terrain
-- `2026-07-08` `d419c3e` Strip invalid hk260702 pipe GLB metadata
-- `2026-07-08` `acd574f` Expand 3dtiles auto-discovery and catalog tooling
-- `2026-07-20` `4c31362` chore: sync local changes 2026-07-20
-- `2026-10-26` `c9867d4` feat(gateway): 支持远程上传 style/sprite 资源并持久化网关配置
-- `2026-10-26` `2346221` feat(sprites): 新增 tianditu/arcgis/pipeline 精灵包并升级 land-survey
-- `2026-10-26` `892ec5b` docs(openspec): 更新 3DTiles 自动发现、精灵与样式目录台账
-- `2026-10-26` `cba50cc` build: 增加 reqwest 依赖用于 gateway 远程资源上传
-- `2026-10-26` `2d5cd15` ci: 全链路切换国内镜像与源（GitLab 内网无代理）
-- `2026-10-26` `41aa143` ci: 分支推送只审本次 push 区间，避免长分支整包送审
-- `2026-10-26` `7bf219a` fix(build): 关闭 webui 时 register_services 缺少 usr_cfg
-- `2026-10-26` `e2c36ec` test(fonts): 恢复字体资产并标记 sidecar viewer 已知问题
-- `2026-10-26` `c2cbf34` ci: 增加 cargo 单元测试作业
-- `2026-10-26` `cec6eb0` ci: 代码审查模型切换为 DeepSeek
-- `2026-10-27` `48f22c4` feat(tianditu): 铁路版制图综合样式、精灵与 tianditu_1m_carto 入库 SQL
-- `2026-10-28` `b07ed94` feat(tianditu): 铁路隧道（GB/T 20257.1 4.4.38）样式与入库 SQL
-- `2026-10-28` `9961859` feat(tianditu): 铁路版境界按码义、铁路名与车站、时令／干涸水系样式与车站精灵
-- `2026-10-28` `6412af3` feat(tianditu): 两套水系专题单线河渐变线宽与入库 SQL
-- `2026-10-28` `26aa802` feat(tianditu): 两套水系专题三档河流门按河长
-- `2026-11-17` `bbbccad` feat: update tianditu styles and sprites
-- `2026-12-06` `e7f7892` feat(webui): 样式/精灵图上传与重启后发现
-- `2026-12-06` `379d94f` feat(demo): 株洲神农湖定向越野图
-- `2026-12-06` `b874c63` refactor(demo): 定向越野精灵图改为行业命名
-- `2026-12-08` `0c0bffa` feat(gateway): 分省 pgRouting 路网进 /route/v1
-- `2026-12-13` `6d8cb17` feat:add upload for style & font & sprite service
-- `2026-12-14` `26076ac` fix(routing): snap 只吸附可通行边，修复武汉等城市 no path
-- `2026-12-14` `5c74de1` feat(gateway): 静态 Range 提供 /overture/*.pmtiles
-- `2026-12-14` `cf3f017` feat(routing): 增加 Valhalla 兼容 POST /isochrone
-- `2026-12-22` `90b851a` feat(ogc): 支持 WFS、WMTS、WCS 只读服务及联动地图预览
-- `2026-12-24` `96dc69d` feat(gateway): 增强 OGC 瓦片服务与 MapLibre、Cesium 双引擎地图预览
-- `2026-12-25` `f53b1a8` feat(webui): 统一 Gateway 与 GisAgent 主题并支持日夜风格切换
-- `2026-12-25` `f759e24` feat(ogc): 新增 WMS、OGC API、CQL2 和 STAC 服务及双引擎预览
-- `2026-12-25` `ba0da78` feat(gateway): 统一服务发布管理并联动 OGC 服务
-- `2026-12-25` `101a25f` docs: 区分服务预览与矢量制图，按实时目录选择图集
-
-### `knowledge_cli`
-
-- 提交数：`58`，区间：`2026-06-11` 至 `2026-12-24`
-- `2026-06-11` `4096016` feat: refine knowledge graph g6 rendering
-- `2026-06-14` `6e6c364` chore: sync workspace changes
-- `2026-06-14` `1fa1675` chore: sync workspace changes
-- `2026-06-23` `7b8c522` Refine knowledge skill trigger rules
-- `2026-06-29` `94aa42b` feat: update knowledge-mcp and graph-g6-render
-- `2026-07-06` `1f0b91f` ci: add open code review pipeline
-- `2026-07-06` `707d57d` ci: retry alpine package install
-- `2026-07-08` `3676308` feat:add nautical knowlidge
-- `2026-07-20` `779bd86` chore: sync local changes 2026-07-20
-- `2026-08-04` `d5922ab` Add GitLab CI pages and knowledge graph jobs
-- `2026-08-04` `302b03a` Harden nautical CI validation job
-- `2026-08-17` `87f85cb` feat:update skill
-- `2026-08-17` `f2d455f` feat:add scripts
-- `2026-08-17` `b6da36c` feat:add openspec
-- `2026-08-17` `f949453` feat: add agent runtime sources and nautical scripts
-- `2026-08-17` `50d24ee` feat:add doc
-- `2026-08-17` `bb410e4` chore: ignore generated knowledge outputs
-- `2026-08-17` `f5d69a0` feat: add nautical SVG review UI
-- `2026-10-26` `ffca420` feat(knowledge): 新增 MapGIS 官方知识库与钴矿区知识库构建链路
-- `2026-10-26` `3f59de2` fix(mcp): 增加知识源清单工具并修正检索门禁与构建镜像源
-- `2026-10-26` `2eac0fc` data(knowledge): 纳入 MapGIS 官方知识库与钴矿区知识库数据
-- `2026-10-26` `c3698f0` ci: 全链路切换国内镜像与源（GitLab 内网无代理）
-- `2026-10-26` `351d328` ci(knowledge): 干净 checkout 缺少 nautical 资产时跳过资产用例
-- `2026-10-26` `f46de79` ci: 分支推送只审本次 push 区间，避免长分支整包送审
-- `2026-10-26` `875991c` ci: 代码审查模型切换为 DeepSeek
-- `2026-11-16` `a6b4376` feat(knowledge): add embedded user KB and public knowledge console
-- `2026-11-17` `088b3d0` refactor(knowledge): make console an internal ingest service
-- `2026-11-17` `6550d2f` feat: update knowledge console and trim generated fonts
-- `2026-11-18` `dd0d043` fix(build): 构建前自动补装 npm 依赖并探测 nvm 下的 node
-- `2026-12-07` `3fd53d9` fix(mcp): 知识库 HTTP 端点加 Streamable HTTP，opencode 2.x 能连上
-- `2026-12-07` `9e6e298` fix(mcp): 改用手写 Streamable HTTP（并入 2026-11-29 补丁），不依赖 SDK 传输
-- `2026-12-07` `522e43b` feat(knowledge-mcp): 检索结果带引用、旁路 trigram 索引，可选向量混合检索
-- `2026-12-07` `3e9302e` feat(skill): 知识页改成单页图文阅读，新增多源回答页，统一用网站主题蓝
-- `2026-12-16` `cbece6d` feat(knowledge-mcp): 加固 HTTP 入口，中文领域词典分词与库外判定，旧检索工具改走索引
-- `2026-12-16` `ad2ad77` feat(skill): SKILL.md 精简到 9 KB，新增知识数据体检与 CI 测试作业
-- `2026-12-16` `784996f` feat(knowledge): 后台上传的公共文档进入检索索引，支持停用、删除、版本替换（第一阶段）
-- `2026-12-16` `1855abf` feat(knowledge): 上传归属与后台新建知识源（第二阶段）
-- `2026-12-16` `54401cb` fix(knowledge): 停用 / 删除 / 替换的上传文档在检索中立即生效
-- `2026-12-16` `6ba086a` fix(knowledge): 检索结果的来源标签直接标明“后台上传资料”
-- `2026-12-16` `d0bff08` docs(openspec): 记录网站全链路端到端结果（上传 → 对话引用 → 停用）
-- `2026-12-16` `35fb24b` feat(skill): knowledge-cli 覆盖管理员后台上传的任意主题资料
-- `2026-12-16` `8e1d1c1` docs(openspec): 记录技能描述扩展后的复测结果与检索待改进项
-- `2026-12-16` `575e590` fix(knowledge): 专名里碰巧含内置词典词时，换用降权方案再检索
-- `2026-12-16` `5b1381c` docs(openspec): 记录小锚点检索修复与网站复测结果
-- `2026-12-16` `8a1e7bb` docs(openspec): admin-public-knowledge-upload 标记完成；4.3 经核查不适用
-- `2026-12-16` `9af43e2` feat(console): 后台公共上传支持图片、CSV、TXT
-- `2026-12-16` `76b6496` fix(knowledge): 小锚点补检覆盖“文件里没有专名”和“长残串没检索”两种情况
-- `2026-12-16` `a9b7d1b` fix(knowledge): 小锚点补检放大候选池
-- `2026-12-16` `e56d120` docs(openspec): 记录后台上传支持图片 / CSV / TXT 与补检改进
-- `2026-12-16` `1029986` docs(console): 部署时替换 console/ 后需重启 knowledge-console
-- `2026-12-22` `7b10513` feat(knowledge): 支持繁简与词典检索、统一索引更新及混合检索重排
-- `2026-12-22` `c993007` fix(build): install node deps when lockfile adds modules
-- `2026-12-23` `e6c3d9e` build(node): Node 20 → 22 基线（knowledge-mcp）
-- `2026-12-23` `8cf5968` feat(knowledge): 新增国土用地用海分类与三调技术规程知识库
-- `2026-12-24` `33f4036` fix(skills): restore knowledge-cli runtime/cli/dependency declarations
-- `2026-12-24` `bb3f22b` feat(knowledge): 后台文档优先用 GISAgent 语义分片，失败时整份回退本机规则
-- `2026-12-24` `d6ae1be` feat(knowledge): 按文档复用分片会话，保留规则回退及检索结果原始格式
-- `2026-12-24` `9bf55a0` test(knowledge): 运行时验证加载部署包的知识源配置
+| `geoscan_cli` | 内嵌 postgiscli | `3.0.0.dev0` | 210 | 2026-12-26 |
 
 ### `geoscan_cli`
 
-- 提交数：`209`，区间：`2026-08-07` 至 `2026-12-23`
+- 提交数：`210`，区间：`2026-08-07` 至 `2026-12-26`
 - `2026-08-07` `da7a461` Initial import of GeoScan CLI 2.1.1
 - `2026-08-11` `7a6cf1c` feat: align agent workflow and decouple skill rendering
 - `2026-08-12` `344f094` feat: improve staged legend recognition workflow
@@ -406,10 +270,11 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 - `2026-12-22` `98ed9c5` fix(ci): run sheet 03 redline checks without the dataset mount
 - `2026-12-23` `0f640e9` feat: 定位原图高程测点并复核跨注记的等高线接缝
 - `2026-12-23` `7382c17` feat: 在图例配对前应用地质 OCR 规则并保留原始读法
+- `2026-12-26` `cd74dc1` feat: 沿原图棕墨追踪等高线末段并恢复遮挡处接缝
 
 ### `geoscan_desktop`
 
-- 提交数：`67`，区间：`2026-08-07` 至 `2026-12-23`
+- 提交数：`68`，区间：`2026-08-07` 至 `2026-12-26`
 - `2026-08-07` `b7a30a5` Initial import of GeoScan Desktop 0.7
 - `2026-08-11` `6619f1a` fix: align agent workflow and desktop processing
 - `2026-08-12` `d9be7d9` fix: harden desktop agent recognition pipeline
@@ -477,6 +342,147 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 - `2026-12-22` `e757732` feat: benchmark PP-OCRv6 and Pix2Text on geological map codes
 - `2026-12-23` `f8e8235` feat: 还原高程点原图样式并支持手动定位和等高线注记显隐
 - `2026-12-23` `ba0053c` feat: 在桌面复核地质代号的 LaTeX 重读与规则候选
+- `2026-12-26` `01764e9` docs: 记录等高线单端追踪、遮挡恢复和 02 图验证结果
+
+### `postgis_service_cli`
+
+- 提交数：`74`，区间：`2026-06-10` 至 `2026-12-26`
+- `2026-06-10` `61b5899` env:fix docker var
+- `2026-06-11` `f235ec9` Refine MapLibre gateway style guidance
+- `2026-06-11` `5b774a4` docs: update postgis service skill sprite path
+- `2026-06-16` `c55012f` Add 3D Tiles publishing and Cesium preview support
+- `2026-06-16` `6ecc556` docs: clarify 3dtiles source boundary
+- `2026-06-16` `0b1af57` docs: record 3dtiles publishing smoke test
+- `2026-06-16` `2279b67` fix: reject 3dtiles manifest symlink escapes
+- `2026-06-16` `8693470` docs: archive 3dtiles openspec changes
+- `2026-06-16` `e83c5b5` ci: use precompiled maplibre native by default
+- `2026-06-16` `bb8b303` test: align server tests with gateway state
+- `2026-06-16` `11b572e` test: restore pg server fixture initialization
+- `2026-06-16` `f05e53b` test: align pg table sources with qualified ids
+- `2026-06-17` `58700ea` Add repeatable mainland 3dtiles ingest pipeline
+- `2026-06-25` `4ef0421` feat: expand 3dtiles support and discovery
+- `2026-06-26` `e6ce584` docs: sync postgis service skill with 3dtiles guidance
+- `2026-06-26` `b2034ea` Merge branch 'main' into 3dtile
+- `2026-06-28` `fcc3c68` Add OSM building materials catalog
+- `2026-06-28` `bb15b85` Add material catalog URLs
+- `2026-06-29` `a354325` feat: update materials-catalog and postgres-3dtiles-source
+- `2026-07-06` `c306763` Merge remote-tracking branch 'origin/3dtile'
+- `2026-07-06` `ba8154e` ci: add open code review pipeline
+- `2026-07-06` `28b1beb` ci: retry alpine package install
+- `2026-12-06` `085aae7` postgis-service-cli 技能：新增 tile-preview 预览页脚本
+- `2026-12-06` `11c5f1f` postgis-service-cli 技能 1.1.0：网关不通只告知用户，不自动启动
+- `2026-12-06` `2e14e83` postgis-service-cli: 中文字体走 gateway、技能拆分参考文件、修预览页报错
+- `2026-07-08` `6ca7f9b` Add hk260702 pipe 3dtiles prepare script
+- `2026-07-08` `a4c858a` Align hk260702 valve center offset from model geometry
+- `2026-07-08` `838ee56` Revert invalid hk260702 valve offset formula
+- `2026-07-08` `c0e2541` Use PostGIS oracle normals for hk260702 valves
+- `2026-07-08` `c60e293` Persist hk260702 pipe transparency
+- `2026-07-08` `2787cf0` Restore hk260702 valve asset node transforms
+- `2026-07-08` `a9e3998` Use baked hk260702 valve instancing asset
+- `2026-07-08` `94b73f6` Orient hk260702 valves along pipe tangents
+- `2026-07-08` `8a929f7` Fix hk260702 valve local up orientation
+- `2026-07-08` `5927ace` Restore hk260702 pipe opacity and halve radius
+- `2026-07-08` `2b91d4a` Make hk260702 pipe material visible
+- `2026-07-08` `189b811` Lift hk260702 pipe body above terrain
+- `2026-07-08` `d419c3e` Strip invalid hk260702 pipe GLB metadata
+- `2026-07-08` `acd574f` Expand 3dtiles auto-discovery and catalog tooling
+- `2026-07-20` `4c31362` chore: sync local changes 2026-07-20
+- `2026-10-26` `c9867d4` feat(gateway): 支持远程上传 style/sprite 资源并持久化网关配置
+- `2026-10-26` `2346221` feat(sprites): 新增 tianditu/arcgis/pipeline 精灵包并升级 land-survey
+- `2026-10-26` `892ec5b` docs(openspec): 更新 3DTiles 自动发现、精灵与样式目录台账
+- `2026-10-26` `cba50cc` build: 增加 reqwest 依赖用于 gateway 远程资源上传
+- `2026-10-26` `2d5cd15` ci: 全链路切换国内镜像与源（GitLab 内网无代理）
+- `2026-10-26` `41aa143` ci: 分支推送只审本次 push 区间，避免长分支整包送审
+- `2026-10-26` `7bf219a` fix(build): 关闭 webui 时 register_services 缺少 usr_cfg
+- `2026-10-26` `e2c36ec` test(fonts): 恢复字体资产并标记 sidecar viewer 已知问题
+- `2026-10-26` `c2cbf34` ci: 增加 cargo 单元测试作业
+- `2026-10-26` `cec6eb0` ci: 代码审查模型切换为 DeepSeek
+- `2026-10-27` `48f22c4` feat(tianditu): 铁路版制图综合样式、精灵与 tianditu_1m_carto 入库 SQL
+- `2026-10-28` `b07ed94` feat(tianditu): 铁路隧道（GB/T 20257.1 4.4.38）样式与入库 SQL
+- `2026-10-28` `9961859` feat(tianditu): 铁路版境界按码义、铁路名与车站、时令／干涸水系样式与车站精灵
+- `2026-10-28` `6412af3` feat(tianditu): 两套水系专题单线河渐变线宽与入库 SQL
+- `2026-10-28` `26aa802` feat(tianditu): 两套水系专题三档河流门按河长
+- `2026-11-17` `bbbccad` feat: update tianditu styles and sprites
+- `2026-12-06` `e7f7892` feat(webui): 样式/精灵图上传与重启后发现
+- `2026-12-06` `379d94f` feat(demo): 株洲神农湖定向越野图
+- `2026-12-06` `b874c63` refactor(demo): 定向越野精灵图改为行业命名
+- `2026-12-08` `0c0bffa` feat(gateway): 分省 pgRouting 路网进 /route/v1
+- `2026-12-13` `6d8cb17` feat:add upload for style & font & sprite service
+- `2026-12-14` `26076ac` fix(routing): snap 只吸附可通行边，修复武汉等城市 no path
+- `2026-12-14` `5c74de1` feat(gateway): 静态 Range 提供 /overture/*.pmtiles
+- `2026-12-14` `cf3f017` feat(routing): 增加 Valhalla 兼容 POST /isochrone
+- `2026-12-22` `90b851a` feat(ogc): 支持 WFS、WMTS、WCS 只读服务及联动地图预览
+- `2026-12-24` `96dc69d` feat(gateway): 增强 OGC 瓦片服务与 MapLibre、Cesium 双引擎地图预览
+- `2026-12-25` `f53b1a8` feat(webui): 统一 Gateway 与 GisAgent 主题并支持日夜风格切换
+- `2026-12-25` `f759e24` feat(ogc): 新增 WMS、OGC API、CQL2 和 STAC 服务及双引擎预览
+- `2026-12-25` `ba0da78` feat(gateway): 统一服务发布管理并联动 OGC 服务
+- `2026-12-25` `101a25f` docs: 区分服务预览与矢量制图，按实时目录选择图集
+- `2026-12-26` `e46b452` fix(gateway): 修复功能组合编译错误并通过完整 just lint 检查
+- `2026-12-26` `8ce6926` feat(webui): 新增双引擎多图层地图工作台、图层诊断与视觉回归测试
+- `2026-12-26` `f53c75d` feat(gateway): 新增图层监控、后台巡检、服务依赖图与发布版本回滚
+- `2026-12-26` `5ec6ff1` feat(gateway): 新增地图工程管理、双引擎空间分析与三维地形分析
+
+### `knowledge_cli`
+
+- 提交数：`58`，区间：`2026-06-11` 至 `2026-12-24`
+- `2026-06-11` `4096016` feat: refine knowledge graph g6 rendering
+- `2026-06-14` `6e6c364` chore: sync workspace changes
+- `2026-06-14` `1fa1675` chore: sync workspace changes
+- `2026-06-23` `7b8c522` Refine knowledge skill trigger rules
+- `2026-06-29` `94aa42b` feat: update knowledge-mcp and graph-g6-render
+- `2026-07-06` `1f0b91f` ci: add open code review pipeline
+- `2026-07-06` `707d57d` ci: retry alpine package install
+- `2026-07-08` `3676308` feat:add nautical knowlidge
+- `2026-07-20` `779bd86` chore: sync local changes 2026-07-20
+- `2026-08-04` `d5922ab` Add GitLab CI pages and knowledge graph jobs
+- `2026-08-04` `302b03a` Harden nautical CI validation job
+- `2026-08-17` `87f85cb` feat:update skill
+- `2026-08-17` `f2d455f` feat:add scripts
+- `2026-08-17` `b6da36c` feat:add openspec
+- `2026-08-17` `f949453` feat: add agent runtime sources and nautical scripts
+- `2026-08-17` `50d24ee` feat:add doc
+- `2026-08-17` `bb410e4` chore: ignore generated knowledge outputs
+- `2026-08-17` `f5d69a0` feat: add nautical SVG review UI
+- `2026-10-26` `ffca420` feat(knowledge): 新增 MapGIS 官方知识库与钴矿区知识库构建链路
+- `2026-10-26` `3f59de2` fix(mcp): 增加知识源清单工具并修正检索门禁与构建镜像源
+- `2026-10-26` `2eac0fc` data(knowledge): 纳入 MapGIS 官方知识库与钴矿区知识库数据
+- `2026-10-26` `c3698f0` ci: 全链路切换国内镜像与源（GitLab 内网无代理）
+- `2026-10-26` `351d328` ci(knowledge): 干净 checkout 缺少 nautical 资产时跳过资产用例
+- `2026-10-26` `f46de79` ci: 分支推送只审本次 push 区间，避免长分支整包送审
+- `2026-10-26` `875991c` ci: 代码审查模型切换为 DeepSeek
+- `2026-11-16` `a6b4376` feat(knowledge): add embedded user KB and public knowledge console
+- `2026-11-17` `088b3d0` refactor(knowledge): make console an internal ingest service
+- `2026-11-17` `6550d2f` feat: update knowledge console and trim generated fonts
+- `2026-11-18` `dd0d043` fix(build): 构建前自动补装 npm 依赖并探测 nvm 下的 node
+- `2026-12-07` `3fd53d9` fix(mcp): 知识库 HTTP 端点加 Streamable HTTP，opencode 2.x 能连上
+- `2026-12-07` `9e6e298` fix(mcp): 改用手写 Streamable HTTP（并入 2026-11-29 补丁），不依赖 SDK 传输
+- `2026-12-07` `522e43b` feat(knowledge-mcp): 检索结果带引用、旁路 trigram 索引，可选向量混合检索
+- `2026-12-07` `3e9302e` feat(skill): 知识页改成单页图文阅读，新增多源回答页，统一用网站主题蓝
+- `2026-12-16` `cbece6d` feat(knowledge-mcp): 加固 HTTP 入口，中文领域词典分词与库外判定，旧检索工具改走索引
+- `2026-12-16` `ad2ad77` feat(skill): SKILL.md 精简到 9 KB，新增知识数据体检与 CI 测试作业
+- `2026-12-16` `784996f` feat(knowledge): 后台上传的公共文档进入检索索引，支持停用、删除、版本替换（第一阶段）
+- `2026-12-16` `1855abf` feat(knowledge): 上传归属与后台新建知识源（第二阶段）
+- `2026-12-16` `54401cb` fix(knowledge): 停用 / 删除 / 替换的上传文档在检索中立即生效
+- `2026-12-16` `6ba086a` fix(knowledge): 检索结果的来源标签直接标明“后台上传资料”
+- `2026-12-16` `d0bff08` docs(openspec): 记录网站全链路端到端结果（上传 → 对话引用 → 停用）
+- `2026-12-16` `35fb24b` feat(skill): knowledge-cli 覆盖管理员后台上传的任意主题资料
+- `2026-12-16` `8e1d1c1` docs(openspec): 记录技能描述扩展后的复测结果与检索待改进项
+- `2026-12-16` `575e590` fix(knowledge): 专名里碰巧含内置词典词时，换用降权方案再检索
+- `2026-12-16` `5b1381c` docs(openspec): 记录小锚点检索修复与网站复测结果
+- `2026-12-16` `8a1e7bb` docs(openspec): admin-public-knowledge-upload 标记完成；4.3 经核查不适用
+- `2026-12-16` `9af43e2` feat(console): 后台公共上传支持图片、CSV、TXT
+- `2026-12-16` `76b6496` fix(knowledge): 小锚点补检覆盖“文件里没有专名”和“长残串没检索”两种情况
+- `2026-12-16` `a9b7d1b` fix(knowledge): 小锚点补检放大候选池
+- `2026-12-16` `e56d120` docs(openspec): 记录后台上传支持图片 / CSV / TXT 与补检改进
+- `2026-12-16` `1029986` docs(console): 部署时替换 console/ 后需重启 knowledge-console
+- `2026-12-22` `7b10513` feat(knowledge): 支持繁简与词典检索、统一索引更新及混合检索重排
+- `2026-12-22` `c993007` fix(build): install node deps when lockfile adds modules
+- `2026-12-23` `e6c3d9e` build(node): Node 20 → 22 基线（knowledge-mcp）
+- `2026-12-23` `8cf5968` feat(knowledge): 新增国土用地用海分类与三调技术规程知识库
+- `2026-12-24` `33f4036` fix(skills): restore knowledge-cli runtime/cli/dependency declarations
+- `2026-12-24` `bb3f22b` feat(knowledge): 后台文档优先用 GISAgent 语义分片，失败时整份回退本机规则
+- `2026-12-24` `d6ae1be` feat(knowledge): 按文档复用分片会话，保留规则回退及检索结果原始格式
+- `2026-12-24` `9bf55a0` test(knowledge): 运行时验证加载部署包的知识源配置
 
 ### `postgiscli`
 
@@ -596,9 +602,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/gisagent` Git log
-- 统计区间：2026-06-10 至 2026-12-25
-- 本轮累计 `537` 条提交
-- 最近更新日期：`2026-12-25`
+- 统计区间：2026-06-10 至 2026-12-26
+- 本轮累计 `545` 条提交
+- 最近更新日期：`2026-12-26`
 
 ### 提交列表
 
@@ -1139,6 +1145,14 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 - `2026-12-25` `e5a6bb3` Merge remote-tracking branch 'origin/main'
 - `2026-12-25` `fbe1477` chore(release): 发布 1.8.1
 - `2026-12-25` `c7c3840` chore(release): 发布 1.8.2
+- `2026-12-26` `ec9806f` feat(gis-home): 首页四组地图案例扩至九宫格，换新海报与同款提示词
+- `2026-12-26` `85334e1` feat(gis-home): 实景城市展示八城地标，更新截图与做同款提示词
+- `2026-12-26` `4515e06` feat(atlas): 发布漫游道路定位、步行双视角与单次无人机表演的 1.0.0 混淆版
+- `2026-12-26` `d5d8197` feat(atlas): 发布含电影时间轴和水系调度优化的 1.0.0 混淆版，更新全球探索页和首页提示词
+- `2026-12-26` `b9ee00c` perf(atlas): 发布 1.0.0 混淆包，优化公网断连恢复、街区调度与 DEM 下钻画质
+- `2026-12-26` `997efdb` fix(atlas-earth): 探索页入口与固定资源每次重新校验，保留哈希资源缓存
+- `2026-12-26` `4d37ddf` feat:add skill hash for web
+- `2026-12-26` `1ce892d` fix(build): 校验 Atlas Earth 资源时忽略版本查询串
 
 
 ## skills/
@@ -1146,21 +1160,26 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/skills` 下各技能独立仓库 Git log（GitLab `xcsmartdatabase/skills` subgroup 清单：`known-skills.manifest`）
-- 统计区间：2026-06-10 至 2026-12-25
-- 本轮共有 `93` 个技能仓库发生更新，累计 `1277` 条提交
-- subgroup 清单共 `93` 个技能，其余 `0` 个在区间内无提交
-- 最近更新日期：`2026-12-25`
-- 重点仓库：`tianditu-1m-atlas、gaussian-earth、maplibre-common`
+- 统计区间：2026-06-10 至 2026-12-26
+- 本轮共有 `94` 个技能仓库发生更新，累计 `1320` 条提交
+- subgroup 清单共 `94` 个技能，其余 `0` 个在区间内无提交
+- 最近更新日期：`2026-12-26`
+- 重点仓库：`tianditu-1m-atlas、maplibre-common、gaussian-earth`
 - 不在 subgroup 清单内的本地缓存目录（不计入统计，不参与 `skillpacks/mapviz-skills/` 提升）：`agent-orchestration-improve-agent`、`evolution`、`mapgis10-java-skills`、`postgis-3dtiles`、`ui-ux-pro-max-skill`
 
 ### 全部技能更新索引
 
-- subgroup 清单共 `93` 个技能，以下全部列出；逐提交明细见各技能小节。
+- subgroup 清单共 `94` 个技能，以下全部列出；逐提交明细见各技能小节。
 
 | 技能 | 本轮提交 | 最近更新 | 更新日志 |
 | --- | ---: | --- | --- |
-| `atlas-earth` | 24 | 2026-12-25 | 见下文 |
-| `atlas-roam` | 4 | 2026-12-25 | 见下文 |
+| `atlas-cinema` | 1 | 2026-12-26 | 见下文 |
+| `atlas-earth` | 26 | 2026-12-26 | 见下文 |
+| `atlas-roam` | 5 | 2026-12-26 | 见下文 |
+| `change-detection-map` | 17 | 2026-12-26 | 见下文 |
+| `mapgis-land-change-batch` | 23 | 2026-12-26 | 见下文 |
+| `maplibre-common` | 64 | 2026-12-26 | 见下文 |
+| `upload-data-inspector` | 19 | 2026-12-26 | 见下文 |
 | `bdc-registration-tables` | 5 | 2026-12-25 | 见下文 |
 | `chinese-painting-map` | 31 | 2026-12-25 | 见下文 |
 | `city-sandbox-map` | 4 | 2026-12-25 | 见下文 |
@@ -1174,8 +1193,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 | `cobalt-mine-map` | 31 | 2026-12-24 | 见下文 |
 | `community-life-circle-map` | 5 | 2026-12-24 | 见下文 |
 | `emergency-coverage-map` | 5 | 2026-12-24 | 见下文 |
-| `mapgis-land-change-batch` | 9 | 2026-12-24 | 见下文 |
-| `maplibre-common` | 51 | 2026-12-24 | 见下文 |
 | `statistical-thematic-map` | 23 | 2026-12-24 | 见下文 |
 | `territorial-survey-map` | 13 | 2026-12-24 | 见下文 |
 | `tide-gauge-map` | 20 | 2026-12-24 | 见下文 |
@@ -1200,7 +1217,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 | `earth-embedding-search` | 1 | 2026-12-15 | 见下文 |
 | `water-change-map` | 1 | 2026-12-15 | 见下文 |
 | `3d-terrain-map` | 21 | 2026-12-14 | 见下文 |
-| `change-detection-map` | 15 | 2026-12-14 | 见下文 |
 | `china-historical-map` | 13 | 2026-12-14 | 见下文 |
 | `city-isochrone-map` | 14 | 2026-12-14 | 见下文 |
 | `earthquake-realtime-map` | 19 | 2026-12-14 | 见下文 |
@@ -1213,7 +1229,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 | `route-navigation` | 16 | 2026-12-14 | 见下文 |
 | `shipping-ais-map` | 18 | 2026-12-14 | 见下文 |
 | `stac-browser-map` | 20 | 2026-12-14 | 见下文 |
-| `upload-data-inspector` | 9 | 2026-12-14 | 见下文 |
 | `biodiversity-map` | 18 | 2026-12-13 | 见下文 |
 | `china-airport-map` | 15 | 2026-12-13 | 见下文 |
 | `china-metro-map` | 14 | 2026-12-13 | 见下文 |
@@ -1253,9 +1268,14 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 | `self-improving-agent` | 1 | 2026-12-04 | 见下文 |
 | `spatial-analysis` | 3 | 2026-12-04 | 见下文 |
 
+### `atlas-cinema`
+
+- 提交数：`1`，区间：`2026-12-26` 至 `2026-12-26`
+- `2026-12-26` `082bc35` feat(atlas-cinema): 新增三维城市分镜、实时预览与逐帧导出，提供武汉 90 秒样例
+
 ### `atlas-earth`
 
-- 提交数：`24`，区间：`2026-10-21` 至 `2026-12-25`
+- 提交数：`26`，区间：`2026-10-21` 至 `2026-12-26`
 - `2026-10-21` `9e8765f` Initial commit
 - `2026-10-21` `ebf8438` Add atlas-earth skill
 - `2026-10-22` `131db87` Simplify atlas-earth skill wording.
@@ -1280,14 +1300,156 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 - `2026-12-15` `f28a0c0` feat(offline): Cesium 底图离线走网关 gaode_vec
 - `2026-12-25` `fda2dfe` feat: 接入 Atlas 1.0.0 双后端与离线城市数据，保留区域网关和地球探索
 - `2026-12-25` `a559da4` feat(ui): 统一 Atlas 环境面板与昼夜演示，优化地球多尺度浏览和城市工具
+- `2026-12-26` `429cb24` feat(atlas-earth): 更新八城地标探索卡片实景截图
+- `2026-12-26` `8cc8a7d` feat(atlas-earth): 全球探索起步，重整环境、图层、镜头工具及分档加载诊断
 
 ### `atlas-roam`
 
-- 提交数：`4`，区间：`2026-12-15` 至 `2026-12-25`
+- 提交数：`5`，区间：`2026-12-15` 至 `2026-12-26`
 - `2026-12-15` `c14895d` 新增 atlas-roam 技能：真实城市自由漫游
 - `2026-12-15` `9240bcc` 灯光秀文字从用户提示词里取，支持中文；修正页面配置的 < 转义
 - `2026-12-25` `ae93480` feat: 使用 Atlas 1.0.0 统一离线漫游、驾驶、飞行与灯光秀
 - `2026-12-25` `a8a70e8` feat(ui): 优化漫游模式切换、驾驶仪表、高架高度提示和操作指南
+- `2026-12-26` `5492aea` feat(roam): 城市总览与道路落点、步行双视角、二维导航及单次无人机灯光秀
+
+### `change-detection-map`
+
+- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-26`
+- `2026-06-18` `43b8a38` 从maplibre-common获取脚本
+- `2026-09-22` `db6ec1b` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `00448e1` chore: use MapLibre 5.24.0
+- `2026-10-27` `7528703` sync: update change-detection-map from local skills
+- `2026-10-30` `857e77b` fix: harden startup; use MapLibre 5.24.0
+- `2026-11-20` `0a9b586` sync: unify Tianditu tk source and docs for change-detection-map
+- `2026-12-04` `5ef35b5` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `a4d5783` chore: align with the skill authoring standard
+- `2026-12-04` `fd710cd` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `59aae3f` feat: 内置 Esri Wayback 期次，按当地拍摄日期选两期影像
+- `2026-12-05` `5bfaf1f` 压缩 description 到 420 字节内
+- `2026-12-06` `d006a55` 补“已找到的数据来源”小节（skills-lint G3）
+- `2026-12-07` `edf6849` fix: 期次目录移出 assets/data，缺失时联网读 Esri 配置兜底
+- `2026-12-10` `03aa5a8` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `46a53ab` feat(offline): 双时相影像改走网关 Wayback 河北快照
+- `2026-12-26` `d7fc44e` 支持 Sentinel-2、NASA GIBS 免密钥双时相对比及国内影像源配置
+- `2026-12-26` `a2e3664` 默认使用 Sentinel-2 对比两期影像，仅显式选择时使用 Wayback
+
+### `mapgis-land-change-batch`
+
+- 提交数：`23`，区间：`2026-12-23` 至 `2026-12-26`
+- `2026-12-23` `cad552f` chore: import existing land-change batch skill v1.3
+- `2026-12-23` `79ae61d` feat: add confirmed code imports and live vertex topology checks in v1.4
+- `2026-12-24` `40d7504` 使用离线 GIS 依赖和当前 Python 解释器生成、复核并重算国土变更成果
+- `2026-12-24` `359fe3c` feat: add v1.5 land-change diagnostics, ranked repairs and reviewed workbench proposals
+- `2026-12-24` `11434ec` feat: add shared boundaries, snapping and audited parcel editing in v1.6
+- `2026-12-24` `e5c1543` feat: add v1.7 topology repair, linked rebuilding and transactional GIS editing
+- `2026-12-24` `e345f39` feat: release V1.8 intelligent land survey assistant and verified review packages
+- `2026-12-24` `3989b0b` feat: release V1.9 intelligent GIS production and autonomous workflows
+- `2026-12-24` `d6bbd74` feat: release V2.0 enterprise GIS Agent platform for land change surveys
+- `2026-12-26` `6617b1e` feat: enforce traced PLBGFW geometry, parcel balance and 47-field SHP round trips
+- `2026-12-26` `61360f2` feat: improve V2.1 PLBGFW production, topology checks and verified SHP export
+- `2026-12-26` `1be6e26` Merge PLBGFW production, geometry checks and SHP verification into the shared build workflow
+- `2026-12-26` `08b22e8` feat: add V2.2 precision governance, guarded repairs and PLBGFW acceptance workbench
+- `2026-12-26` `9f9ecb8` feat: trace exterior gaps and internal DLTB seams without changing PLBGFW geometry
+- `2026-12-26` `7cf7d89` fix: stabilize projected overlays and track unsigned PLBGFW review decisions
+- `2026-12-26` `8c1dd72` fix: reuse exact DLTB archive members during audit and clarify GISAgent handoff
+- `2026-12-26` `1624c80` feat: reconcile PLBGFW production and independent QC by source and report both coverage scopes
+- `2026-12-26` `c7b49ea` feat: trace zero-area fragments, verify individual merges and plan DLTB supplements (2.3.1)
+- `2026-12-26` `4c79cd7` feat: deliver V2.3.2 case review, topology trials and verifiable PLBGFW acceptance
+- `2026-12-26` `d2bd19c` fix: verify masked residuals and protect last-source and precision-node decisions (2.3.3)
+- `2026-12-26` `f70bc31` feat: add source-level snap and coverage evidence to verified PLBGFW builds (2.4.0)
+- `2026-12-26` `fe42792` feat: verify last-component coverage against native sources and preserve zero-area holds (2.4.1)
+- `2026-12-26` `98861cb` feat: deliver V2.4.2 geometry reconstruction and controlled case resolution
+
+### `maplibre-common`
+
+- 提交数：`64`，区间：`2026-06-18` 至 `2026-12-26`
+- `2026-06-18` `7c31a2c` Add maplibre common skill
+- `2026-06-24` `16159b2` 更新
+- `2026-07-09` `08270cf` feat:fix tiantitu submains bug
+- `2026-09-22` `2547fae` feat: load map engines from GIS Agent /lib
+- `2026-09-23` `1621538` docs: require glyphs before text-field and sprite before icon-image
+- `2026-10-26` `7ad45af` chore: upgrade vendored MapLibre to 5.24.0
+- `2026-10-27` `314ddf9` sync: update maplibre-common from local skills
+- `2026-10-30` `910ca1e` feat: add shared net layer and skill conventions; MapLibre 5.24.0 vendor
+- `2026-11-03` `2037316` docs: require native symbol layers for map labels
+- `2026-11-04` `056a506` docs: slim SKILL.md and add style validation rules
+- `2026-11-04` `e7babb8` docs: merge tianditu basemap notes with geocoder guidance
+- `2026-11-10` `2d0a3a0` docs(route): defer standard atlas/railway/road maps to tianditu-1m-atlas
+- `2026-11-10` `de80757` Revert "docs(route): defer standard atlas/railway/road maps to tianditu-1m-atlas"
+- `2026-11-20` `5e15651` sync: unify Tianditu tk source and docs for maplibre-common
+- `2026-12-03` `c52c853` docs: add offline Tianditu deployment note
+- `2026-12-04` `0f5534b` feat: no forced tianditu.md read; inline template and tk injection
+- `2026-12-04` `9baca6b` chore: align with the skill authoring standard
+- `2026-12-04` `d2ca05d` 规范：章节顺序/名称、参数表表头、代码块语言（S8–S11）并加入 skills-lint 检查
+- `2026-12-05` `b2025a6` 共用 Overture 建筑读取：overture.mjs / overture-buildings.mjs 移入 scripts
+- `2026-12-05` `38445cc` 共用 Overpass 查询与 Overture→OSM 转换
+- `2026-12-05` `ec755e3` Serve prefetch snapshots from net.mjs when offline.
+- `2026-12-05` `5438a04` skills-lint 新增 C8（node --check）；tianditu.mjs 经软链接调用时也能识别为主程序；压缩 description
+- `2026-12-06` `091c3dc` 编写准则与 skills-lint 移到 gisagent docs/skill-dev（开发侧工具不随技能分发）
+- `2026-12-06` `8b23f5c` feat(offline): match catalog by canonical URL, pathname, GBIF and Amap
+- `2026-12-06` `868a186` fix(offline): match Overpass requests by query content, not URL
+- `2026-12-06` `19a45fb` vendor 新增 dem-contour.js（Terrarium 实时等高线）和 field-smooth.js（粗网格平滑加密），供渲染脚本内联
+- `2026-12-06` `f4cd901` fix(offline): stop keyed lookups falling back by path; let in-cluster hosts through
+- `2026-12-06` `98b4d32` net.mjs: offline Tianditu lookups and exact-only recorded answers
+- `2026-12-06` `5c18ec4` net.mjs: pick the Overpass snapshot that covers more of the query
+- `2026-12-06` `54e4fd4` net.mjs: rank Overpass snapshots by shared tag keys before coverage
+- `2026-12-06` `a49c68e` net.mjs: match Open-Meteo snapshots by coordinate, variable and unit
+- `2026-12-06` `fa5d96b` check-style.mjs: catch invalid MapLibre styles before a page is delivered
+- `2026-12-06` `2e773fd` check-style.mjs: validate the style as passed to new Map / setStyle
+- `2026-12-06` `2a15cce` check-style.mjs: no false errors from values the sandbox cannot compute
+- `2026-12-09` `25fd9cc` maplibre-common: 禁止页面运行时请求第三方数据接口，补行政区划图做法
+- `2026-12-09` `3fa7bc5` maplibre-common: 新增 osm-tables.mjs，按 schema / 前缀查找 OSM 图层表
+- `2026-12-10` `428f8f5` Persistent cache dir for Overture tiles (cache-dir.mjs)
+- `2026-12-10` `fc8d0c4` 新增免费数据源清单；overture-osm 增加 overtureNamedElements
+- `2026-12-10` `3945c9f` 数据源清单：加入按需查内部空间库与空间服务的规则；改名为“数据源清单”；去掉日期
+- `2026-12-10` `2b9ebda` overtureSceneElements：base 主题取不到时照常返回道路
+- `2026-12-11` `083d2b3` 离线时从 PostGIS 网关读 Overture 建筑，不再打公网 PMTiles
+- `2026-12-11` `f0c62bd` 新增「图面 / 图纸坐标」：MapGIS、CAD 无地理位置数据画不叠底图的平面图
+- `2026-12-13` `a8a78cb` feat(offline): applyOfflineBasemap 重写 + restampHtmlFile（天地图/CARTO/OSM/高德统一走网关）
+- `2026-12-13` `77192cc` fix(net): Overpass 点状快照（山峰/景点）城市级查询命中
+- `2026-12-15` `422ba60` fix(offline): /proc/1/environ 兜底，子进程把 GISAGENT_OFFLINE_DATA 改 0 也绕不过断网
+- `2026-12-15` `3c02cc2` feat(offline): 共享 overture.mjs 支持 local:<region>（网关 PMTiles）
+- `2026-12-15` `27c70a8` fix(offline): 本地 Overture 包按 OSM 结构读取道路（subtype 缺失时用 highway/class）
+- `2026-12-16` `0f4e33c` 不要用 setTimeout + !isStyleLoaded() 判断样式未加载
+- `2026-12-16` `2f8524a` check-style：页面漏写 maplibre-gl.js 的 script 标签时报错
+- `2026-12-16` `8538f71` Overpass 被封或返回空时换节点；Overture 作城市/省市范围首选数据源；whenStyleReady 改判 style._loaded
+- `2026-12-24` `bebf8ba` 提供离线区域查询、站点匹配与 WorldPop 网格读取工具
+- `2026-12-26` `3ca77ea` feat: generate restorable offline PLBGFW scenes with a shared local engine
+- `2026-12-26` `cff6e6e` feat: add offline PLBGFW scene export, restore and verified local recalculation
+- `2026-12-26` `3344ccd` Merge portable PLBGFW scene export and replay while preserving installed pack and serve
+- `2026-12-26` `c0bf857` feat: deliver V2.2 coverage evidence, map layers and acceptance reports in both offline scenes
+- `2026-12-26` `72a3e33` feat: separate private PLBGFW delivery from clean scenes and verify offline replays
+- `2026-12-26` `7d1e75c` fix: link GISAgent scene downloads and document offline Python startup
+- `2026-12-26` `435bb5a` feat: enable bounded in-session PLBGFW recalculation and filter linked quality findings
+- `2026-12-26` `5317a68` feat: expose PLBGFW area and supplement evidence in both offline scene profiles
+- `2026-12-26` `a9105bc` fix: preserve portable PLBGFW preflight checks across delivery and replay
+- `2026-12-26` `ddf7d47` fix: bundle PLBGFW governance modules and expose residual evidence in both scene profiles
+- `2026-12-26` `02968ba` feat: review PLBGFW geometry and export verified evidence in both offline profiles
+- `2026-12-26` `e206c1a` feat: inspect source replacement evidence and residual geometry in both PLBGFW scenes
+- `2026-12-26` `6f9e9ff` fix: include PLBGFW 2.4.2 calculation and review dependencies in offline scenes
+
+### `upload-data-inspector`
+
+- 提交数：`19`，区间：`2026-12-06` 至 `2026-12-26`
+- `2026-12-06` `7ff4ec8` feat: upload-data-inspector 上传数据解读与快速预览
+- `2026-12-06` `8a3d4da` fix: 识别 GDAL 透传的 GBK 乱码（U+FFFD），无字段图层不打空列表
+- `2026-12-06` `0b55079` fix: 面积改用 CGCS2000 椭球并优先面积字段；图例显示各类面积；SKILL 禁止读改生成页面
+- `2026-12-06` `aeaa458` feat: 栅格报告给出值域/NoData/调色板，预览页加值域色带
+- `2026-12-06` `015957a` Add CAD (DXF/DWG) support: layer inventory, symbol blocks, loss report
+- `2026-12-06` `e2ab350` CAD: harden DWG conversion after testing real dwg2dxf 0.15
+- `2026-12-09` `fdb71f1` feat: read MapGIS 6.x point/line/area files (.wt/.wl/.wp)
+- `2026-12-11` `3f9f99a` 多个文件一次处理；图面坐标数据另存原坐标 GeoJSON，出图交给 maplibre-common
+- `2026-12-14` `44c2d2a` 新增 convert.mjs：上传数据格式转换（KML/KMZ/shp/GPKG/DXF/MapGIS → shp/dxf/gpkg/geojson/kml/csv）
+- `2026-12-26` `372b4fc` feat: add offline two-layer PLBGFW preflight and role-aware input digest
+- `2026-12-26` `15e3441` feat: validate PLBGFW inputs and track role-specific layer digests
+- `2026-12-26` `b225bde` Merge PLBGFW input checks and align dates across both preflight commands
+- `2026-12-26` `cdf96a1` feat: distinguish disjoint and boundary-only inputs in both PLBGFW preflight profiles
+- `2026-12-26` `97eddb9` fix: normalize cross-platform PLBGFW inputs and check offline preflight runtimes
+- `2026-12-26` `78c8786` fix: return session-scoped GISAgent links for saved preflight reports
+- `2026-12-26` `e152b24` feat: bind GISAgent rechecks to verified PLBGFW session uploads
+- `2026-12-26` `fa84b0c` feat: flag DLTB area and perimeter scale discrepancies in both offline preflights
+- `2026-12-26` `5a42baa` fix: recheck pinned PLBGFW inputs with their original preflight profile
+- `2026-12-26` `0be41dd` feat: align PLBGFW preflight coverage and compare logical inputs across profiles
 
 ### `bdc-registration-tables`
 
@@ -1567,74 +1729,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 - `2026-12-09` `05314fd` emergency-coverage-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
 - `2026-12-10` `7ace295` 技能文档去掉开发 / 测试 / 决策时间的日期
 - `2026-12-24` `f0eb787` 在离线覆盖分析中关联消防调派案例与院前急救统计
-
-### `mapgis-land-change-batch`
-
-- 提交数：`9`，区间：`2026-12-23` 至 `2026-12-24`
-- `2026-12-23` `cad552f` chore: import existing land-change batch skill v1.3
-- `2026-12-23` `79ae61d` feat: add confirmed code imports and live vertex topology checks in v1.4
-- `2026-12-24` `40d7504` 使用离线 GIS 依赖和当前 Python 解释器生成、复核并重算国土变更成果
-- `2026-12-24` `359fe3c` feat: add v1.5 land-change diagnostics, ranked repairs and reviewed workbench proposals
-- `2026-12-24` `11434ec` feat: add shared boundaries, snapping and audited parcel editing in v1.6
-- `2026-12-24` `e5c1543` feat: add v1.7 topology repair, linked rebuilding and transactional GIS editing
-- `2026-12-24` `e345f39` feat: release V1.8 intelligent land survey assistant and verified review packages
-- `2026-12-24` `3989b0b` feat: release V1.9 intelligent GIS production and autonomous workflows
-- `2026-12-24` `d6bbd74` feat: release V2.0 enterprise GIS Agent platform for land change surveys
-
-### `maplibre-common`
-
-- 提交数：`51`，区间：`2026-06-18` 至 `2026-12-24`
-- `2026-06-18` `7c31a2c` Add maplibre common skill
-- `2026-06-24` `16159b2` 更新
-- `2026-07-09` `08270cf` feat:fix tiantitu submains bug
-- `2026-09-22` `2547fae` feat: load map engines from GIS Agent /lib
-- `2026-09-23` `1621538` docs: require glyphs before text-field and sprite before icon-image
-- `2026-10-26` `7ad45af` chore: upgrade vendored MapLibre to 5.24.0
-- `2026-10-27` `314ddf9` sync: update maplibre-common from local skills
-- `2026-10-30` `910ca1e` feat: add shared net layer and skill conventions; MapLibre 5.24.0 vendor
-- `2026-11-03` `2037316` docs: require native symbol layers for map labels
-- `2026-11-04` `056a506` docs: slim SKILL.md and add style validation rules
-- `2026-11-04` `e7babb8` docs: merge tianditu basemap notes with geocoder guidance
-- `2026-11-10` `2d0a3a0` docs(route): defer standard atlas/railway/road maps to tianditu-1m-atlas
-- `2026-11-10` `de80757` Revert "docs(route): defer standard atlas/railway/road maps to tianditu-1m-atlas"
-- `2026-11-20` `5e15651` sync: unify Tianditu tk source and docs for maplibre-common
-- `2026-12-03` `c52c853` docs: add offline Tianditu deployment note
-- `2026-12-04` `0f5534b` feat: no forced tianditu.md read; inline template and tk injection
-- `2026-12-04` `9baca6b` chore: align with the skill authoring standard
-- `2026-12-04` `d2ca05d` 规范：章节顺序/名称、参数表表头、代码块语言（S8–S11）并加入 skills-lint 检查
-- `2026-12-05` `b2025a6` 共用 Overture 建筑读取：overture.mjs / overture-buildings.mjs 移入 scripts
-- `2026-12-05` `38445cc` 共用 Overpass 查询与 Overture→OSM 转换
-- `2026-12-05` `ec755e3` Serve prefetch snapshots from net.mjs when offline.
-- `2026-12-05` `5438a04` skills-lint 新增 C8（node --check）；tianditu.mjs 经软链接调用时也能识别为主程序；压缩 description
-- `2026-12-06` `091c3dc` 编写准则与 skills-lint 移到 gisagent docs/skill-dev（开发侧工具不随技能分发）
-- `2026-12-06` `8b23f5c` feat(offline): match catalog by canonical URL, pathname, GBIF and Amap
-- `2026-12-06` `868a186` fix(offline): match Overpass requests by query content, not URL
-- `2026-12-06` `19a45fb` vendor 新增 dem-contour.js（Terrarium 实时等高线）和 field-smooth.js（粗网格平滑加密），供渲染脚本内联
-- `2026-12-06` `f4cd901` fix(offline): stop keyed lookups falling back by path; let in-cluster hosts through
-- `2026-12-06` `98b4d32` net.mjs: offline Tianditu lookups and exact-only recorded answers
-- `2026-12-06` `5c18ec4` net.mjs: pick the Overpass snapshot that covers more of the query
-- `2026-12-06` `54e4fd4` net.mjs: rank Overpass snapshots by shared tag keys before coverage
-- `2026-12-06` `a49c68e` net.mjs: match Open-Meteo snapshots by coordinate, variable and unit
-- `2026-12-06` `fa5d96b` check-style.mjs: catch invalid MapLibre styles before a page is delivered
-- `2026-12-06` `2e773fd` check-style.mjs: validate the style as passed to new Map / setStyle
-- `2026-12-06` `2a15cce` check-style.mjs: no false errors from values the sandbox cannot compute
-- `2026-12-09` `25fd9cc` maplibre-common: 禁止页面运行时请求第三方数据接口，补行政区划图做法
-- `2026-12-09` `3fa7bc5` maplibre-common: 新增 osm-tables.mjs，按 schema / 前缀查找 OSM 图层表
-- `2026-12-10` `428f8f5` Persistent cache dir for Overture tiles (cache-dir.mjs)
-- `2026-12-10` `fc8d0c4` 新增免费数据源清单；overture-osm 增加 overtureNamedElements
-- `2026-12-10` `3945c9f` 数据源清单：加入按需查内部空间库与空间服务的规则；改名为“数据源清单”；去掉日期
-- `2026-12-10` `2b9ebda` overtureSceneElements：base 主题取不到时照常返回道路
-- `2026-12-11` `083d2b3` 离线时从 PostGIS 网关读 Overture 建筑，不再打公网 PMTiles
-- `2026-12-11` `f0c62bd` 新增「图面 / 图纸坐标」：MapGIS、CAD 无地理位置数据画不叠底图的平面图
-- `2026-12-13` `a8a78cb` feat(offline): applyOfflineBasemap 重写 + restampHtmlFile（天地图/CARTO/OSM/高德统一走网关）
-- `2026-12-13` `77192cc` fix(net): Overpass 点状快照（山峰/景点）城市级查询命中
-- `2026-12-15` `422ba60` fix(offline): /proc/1/environ 兜底，子进程把 GISAGENT_OFFLINE_DATA 改 0 也绕不过断网
-- `2026-12-15` `3c02cc2` feat(offline): 共享 overture.mjs 支持 local:<region>（网关 PMTiles）
-- `2026-12-15` `27c70a8` fix(offline): 本地 Overture 包按 OSM 结构读取道路（subtype 缺失时用 highway/class）
-- `2026-12-16` `0f4e33c` 不要用 setTimeout + !isStyleLoaded() 判断样式未加载
-- `2026-12-16` `2f8524a` check-style：页面漏写 maplibre-gl.js 的 script 标签时报错
-- `2026-12-16` `8538f71` Overpass 被封或返回空时换节点；Overture 作城市/省市范围首选数据源；whenStyleReady 改判 style._loaded
-- `2026-12-24` `bebf8ba` 提供离线区域查询、站点匹配与 WorldPop 网格读取工具
 
 ### `statistical-thematic-map`
 
@@ -2033,25 +2127,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 - `2026-12-14` `262cbe6` feat(offline): 地形 DEM 走网关 terrarium 瓦片，底图走 gaode_vec
 - `2026-12-14` `db3d447` chore: 提交离线接线相关的 SKILL.md / 标注与分析资源
 
-### `change-detection-map`
-
-- 提交数：`15`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `43b8a38` 从maplibre-common获取脚本
-- `2026-09-22` `db6ec1b` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `00448e1` chore: use MapLibre 5.24.0
-- `2026-10-27` `7528703` sync: update change-detection-map from local skills
-- `2026-10-30` `857e77b` fix: harden startup; use MapLibre 5.24.0
-- `2026-11-20` `0a9b586` sync: unify Tianditu tk source and docs for change-detection-map
-- `2026-12-04` `5ef35b5` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `a4d5783` chore: align with the skill authoring standard
-- `2026-12-04` `fd710cd` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `59aae3f` feat: 内置 Esri Wayback 期次，按当地拍摄日期选两期影像
-- `2026-12-05` `5bfaf1f` 压缩 description 到 420 字节内
-- `2026-12-06` `d006a55` 补“已找到的数据来源”小节（skills-lint G3）
-- `2026-12-07` `edf6849` fix: 期次目录移出 assets/data，缺失时联网读 Esri 配置兜底
-- `2026-12-10` `03aa5a8` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `46a53ab` feat(offline): 双时相影像改走网关 Wayback 河北快照
-
 ### `china-historical-map`
 
 - 提交数：`13`，区间：`2026-08-07` 至 `2026-12-14`
@@ -2304,19 +2379,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-25 的�
 - `2026-12-13` `e92c1d8` feat(offline): 离线底图改写与 skill-data 快照支持
 - `2026-12-13` `49af985` merge: 合并离线底图与快照支持（offline-r4-20261213）
 - `2026-12-14` `460045c` 修复三维模式报错 VEC is not defined
-
-### `upload-data-inspector`
-
-- 提交数：`9`，区间：`2026-12-06` 至 `2026-12-14`
-- `2026-12-06` `7ff4ec8` feat: upload-data-inspector 上传数据解读与快速预览
-- `2026-12-06` `8a3d4da` fix: 识别 GDAL 透传的 GBK 乱码（U+FFFD），无字段图层不打空列表
-- `2026-12-06` `0b55079` fix: 面积改用 CGCS2000 椭球并优先面积字段；图例显示各类面积；SKILL 禁止读改生成页面
-- `2026-12-06` `aeaa458` feat: 栅格报告给出值域/NoData/调色板，预览页加值域色带
-- `2026-12-06` `015957a` Add CAD (DXF/DWG) support: layer inventory, symbol blocks, loss report
-- `2026-12-06` `e2ab350` CAD: harden DWG conversion after testing real dwg2dxf 0.15
-- `2026-12-09` `fdb71f1` feat: read MapGIS 6.x point/line/area files (.wt/.wl/.wp)
-- `2026-12-11` `3f9f99a` 多个文件一次处理；图面坐标数据另存原坐标 GeoJSON，出图交给 maplibre-common
-- `2026-12-14` `44c2d2a` 新增 convert.mjs：上传数据格式转换（KML/KMZ/shp/GPKG/DXF/MapGIS → shp/dxf/gpkg/geojson/kml/csv）
 
 ### `biodiversity-map`
 
