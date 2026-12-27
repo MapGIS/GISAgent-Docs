@@ -1,6 +1,6 @@
 ---
 title: 技能详细更新日志
-description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的技能迭代与工程更新；当前 GISAgent 1.8.3。
+description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的技能迭代与工程更新；当前 GISAgent 1.8.4。
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 自动生成。
@@ -8,9 +8,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 
 ## 汇总说明
 
-- 汇总日期：2026-12-26
-- 状态截止：2026-12-26
-- 当前 GISAgent 版本：`1.8.3`
+- 汇总日期：2026-12-27
+- 状态截止：2026-12-27
+- 当前 GISAgent 版本：`1.8.4`
 - 来源文件：
   - `/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
   - `/home/maptex/Code/xcsmartdatabase/gisagent` Git log
@@ -24,12 +24,12 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 ## 更新概览
 
 - **`clis/` 持续演进**：`8` 个子仓库新增 `506` 条提交，重点集中在 `geoscan_cli、postgis_service_cli、geoscan_desktop`。
-- **`gisagent/` 继续迭代**：累计 `545` 条提交，最近更新到 `2026-12-26`。
-- **`skills/` 逐技能仓库持续演进**：`94` 个技能仓库新增 `1320` 条提交，最近更新到 `2026-12-26`。
+- **`gisagent/` 继续迭代**：累计 `554` 条提交，最近更新到 `2026-12-27`。
+- **`skills/` 逐技能仓库持续演进**：`94` 个技能仓库新增 `1324` 条提交，最近更新到 `2026-12-27`。
 
 ## GISAgent 版本
 
-- 当前版本：`1.8.3`
+- 当前版本：`1.8.4`
 - 版本更新记录：文档站 `/docs/gisagent-release-notes`（源文件 `/home/maptex/Code/xcsmartdatabase/doc/docs/gisagent-release-notes.mdx`）。
 
 ---
@@ -39,7 +39,7 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
-- 统计区间：2026-06-10 至 2026-12-26
+- 统计区间：2026-06-10 至 2026-12-27
 - 本轮共有 `8` 个子仓库发生更新，累计 `506` 条提交
 - 最近更新日期：`2026-12-26`
 - 重点仓库：`geoscan_cli、postgis_service_cli、geoscan_desktop`
@@ -602,9 +602,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/gisagent` Git log
-- 统计区间：2026-06-10 至 2026-12-26
-- 本轮累计 `545` 条提交
-- 最近更新日期：`2026-12-26`
+- 统计区间：2026-06-10 至 2026-12-27
+- 本轮累计 `554` 条提交
+- 最近更新日期：`2026-12-27`
 
 ### 提交列表
 
@@ -1153,6 +1153,15 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 - `2026-12-26` `997efdb` fix(atlas-earth): 探索页入口与固定资源每次重新校验，保留哈希资源缓存
 - `2026-12-26` `4d37ddf` feat:add skill hash for web
 - `2026-12-26` `1ce892d` fix(build): 校验 Atlas Earth 资源时忽略版本查询串
+- `2026-12-26` `bd23e35` feat:add new skill e2e test
+- `2026-12-26` `ae4ae5a` test(e2e): 新增 atlas-cinema 等 4 个技能用例并同步 6 个更新
+- `2026-12-27` `fa09d44` chore(gis-home): 更新广州塔、海心桥和海心沙实景封面并刷新广州预览缓存
+- `2026-12-27` `7c3a0b5` perf(atlas): 发布 1.0.0 混淆包，优化 DEM 下钻、GPU 上传及分辨率恢复，校准广州地标与实时水面倒影
+- `2026-12-27` `07757a4` feat(gis-home): 新增武汉城市电影案例，统一 89 个案例标题和提示词并支持技能推荐
+- `2026-12-27` `5e24b1a` fix(atlas): 发布 1.0.0 混淆包，修复斜擦撞停、DEM 道路接缝和漫游画面跳变
+- `2026-12-27` `b1b2761` Merge remote-tracking branch 'origin/main'
+- `2026-12-27` `70a9799` feat:updat wechat code
+- `2026-12-27` `ccdb2fa` chore(release): 发布 1.8.4
 
 
 ## skills/
@@ -1160,10 +1169,10 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/skills` 下各技能独立仓库 Git log（GitLab `xcsmartdatabase/skills` subgroup 清单：`known-skills.manifest`）
-- 统计区间：2026-06-10 至 2026-12-26
-- 本轮共有 `94` 个技能仓库发生更新，累计 `1320` 条提交
+- 统计区间：2026-06-10 至 2026-12-27
+- 本轮共有 `94` 个技能仓库发生更新，累计 `1324` 条提交
 - subgroup 清单共 `94` 个技能，其余 `0` 个在区间内无提交
-- 最近更新日期：`2026-12-26`
+- 最近更新日期：`2026-12-27`
 - 重点仓库：`tianditu-1m-atlas、maplibre-common、gaussian-earth`
 - 不在 subgroup 清单内的本地缓存目录（不计入统计，不参与 `skillpacks/mapviz-skills/` 提升）：`agent-orchestration-improve-agent`、`evolution`、`mapgis10-java-skills`、`postgis-3dtiles`、`ui-ux-pro-max-skill`
 
@@ -1173,8 +1182,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 
 | 技能 | 本轮提交 | 最近更新 | 更新日志 |
 | --- | ---: | --- | --- |
+| `atlas-earth` | 29 | 2026-12-27 | 见下文 |
+| `city-sandbox-map` | 5 | 2026-12-27 | 见下文 |
 | `atlas-cinema` | 1 | 2026-12-26 | 见下文 |
-| `atlas-earth` | 26 | 2026-12-26 | 见下文 |
 | `atlas-roam` | 5 | 2026-12-26 | 见下文 |
 | `change-detection-map` | 17 | 2026-12-26 | 见下文 |
 | `mapgis-land-change-batch` | 23 | 2026-12-26 | 见下文 |
@@ -1182,7 +1192,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 | `upload-data-inspector` | 19 | 2026-12-26 | 见下文 |
 | `bdc-registration-tables` | 5 | 2026-12-25 | 见下文 |
 | `chinese-painting-map` | 31 | 2026-12-25 | 见下文 |
-| `city-sandbox-map` | 4 | 2026-12-25 | 见下文 |
 | `citywalk-route-map` | 9 | 2026-12-25 | 见下文 |
 | `map-poster-maker` | 23 | 2026-12-25 | 见下文 |
 | `stylized-3d-city-map` | 23 | 2026-12-25 | 见下文 |
@@ -1268,14 +1277,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 | `self-improving-agent` | 1 | 2026-12-04 | 见下文 |
 | `spatial-analysis` | 3 | 2026-12-04 | 见下文 |
 
-### `atlas-cinema`
-
-- 提交数：`1`，区间：`2026-12-26` 至 `2026-12-26`
-- `2026-12-26` `082bc35` feat(atlas-cinema): 新增三维城市分镜、实时预览与逐帧导出，提供武汉 90 秒样例
-
 ### `atlas-earth`
 
-- 提交数：`26`，区间：`2026-10-21` 至 `2026-12-26`
+- 提交数：`29`，区间：`2026-10-21` 至 `2026-12-27`
 - `2026-10-21` `9e8765f` Initial commit
 - `2026-10-21` `ebf8438` Add atlas-earth skill
 - `2026-10-22` `131db87` Simplify atlas-earth skill wording.
@@ -1302,6 +1306,23 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 - `2026-12-25` `a559da4` feat(ui): 统一 Atlas 环境面板与昼夜演示，优化地球多尺度浏览和城市工具
 - `2026-12-26` `429cb24` feat(atlas-earth): 更新八城地标探索卡片实景截图
 - `2026-12-26` `8cc8a7d` feat(atlas-earth): 全球探索起步，重整环境、图层、镜头工具及分档加载诊断
+- `2026-12-26` `b20d6d2` feat(atlas-earth): 接入 23.8 实时探索页，更新天地图配置和自适应加载诊断
+- `2026-12-27` `c483c08` chore(atlas-earth): 更新广州塔与海心桥夕照探索卡片
+- `2026-12-27` `d9da214` feat(atlas-earth): 适配 23.9 探索页，校准广州塔全景并增加海心桥与海心沙搜索镜头
+
+### `city-sandbox-map`
+
+- 提交数：`5`，区间：`2026-12-18` 至 `2026-12-27`
+- `2026-12-18` `9d15063` 新增 city-sandbox-map：真实城市三维沙盘
+- `2026-12-25` `8a2eb39` feat: 迁移至 Atlas 1.0.0 城市沙盘，按城市管理地标并移除旧渲染链路
+- `2026-12-25` `95ce746` feat(ui): 优化沙盘布局，新增地标直达栏并接入共享环境面板
+- `2026-12-25` `57bc41b` feat(landmarks): 补齐京渝西安成都 37 个地标，优化广州塔和东方明珠
+- `2026-12-27` `16f7252` feat(landmarks): 重建广州海心桥曲线桥面和海心沙看台风帆，更新 Blender 工程与模型清单
+
+### `atlas-cinema`
+
+- 提交数：`1`，区间：`2026-12-26` 至 `2026-12-26`
+- `2026-12-26` `082bc35` feat(atlas-cinema): 新增三维城市分镜、实时预览与逐帧导出，提供武汉 90 秒样例
 
 ### `atlas-roam`
 
@@ -1494,14 +1515,6 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-26 的�
 - `2026-12-06` `8fca595` 新增 --place/--city：预设别名优先，再用天地图定位锚点
 - `2026-12-10` `fc784f1` 技能文档去掉开发 / 测试 / 决策时间的日期
 - `2026-12-25` `e12cd1a` docs: 明确专用制图请求与二维矢量地图设计的触发边界
-
-### `city-sandbox-map`
-
-- 提交数：`4`，区间：`2026-12-18` 至 `2026-12-25`
-- `2026-12-18` `9d15063` 新增 city-sandbox-map：真实城市三维沙盘
-- `2026-12-25` `8a2eb39` feat: 迁移至 Atlas 1.0.0 城市沙盘，按城市管理地标并移除旧渲染链路
-- `2026-12-25` `95ce746` feat(ui): 优化沙盘布局，新增地标直达栏并接入共享环境面板
-- `2026-12-25` `57bc41b` feat(landmarks): 补齐京渝西安成都 37 个地标，优化广州塔和东方明珠
 
 ### `citywalk-route-map`
 

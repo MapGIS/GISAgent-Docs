@@ -1,12 +1,12 @@
 ---
 title: GISAgent 版本更新记录
-description: "GISAgent 当前版本 1.8.3；由 gisagent/CHANGELOG.md 自动生成。"
+description: "GISAgent 当前版本 1.8.4；由 gisagent/CHANGELOG.md 自动生成。"
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 自动生成。
 > 每次打包递增版本号时同步刷新；技能侧逐提交记录见 [技能详细更新日志](/docs/skills-detailed-update-log)。
 
-- 当前版本：`1.8.3`
+- 当前版本：`1.8.4`
 - 版本事实源：`/home/maptex/Code/xcsmartdatabase/gisagent/CHANGELOG.md`
 
 GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线里程碑，1.8.0 起按实际打包发布维护。下表保留各版本摘要，各版本详细提交见下方版本小节。
@@ -24,6 +24,29 @@ GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线
 | 1.8.0 | 2026-12 | 外部单点登录、公共知识库管理、跨会话记忆（`1ecb7e2`、`cc50142`、`23097f5`） |
 
 后续发布由 `scripts/release_version.py` 维护根目录 `package.json` 的补丁版本、对应锁文件、更新记录与文档站更新日志，构建时间戳由 `scripts/build-version.mjs` 生成。
+
+## 1.8.4
+
+- 发布日期：2026-12-27
+- 版本说明：自动打包递增（上一版本 `1.8.3`）。
+- 本轮提交（15 条）：
+  - `ec9806f` feat(gis-home): 首页四组地图案例扩至九宫格，换新海报与同款提示词
+  - `85334e1` feat(gis-home): 实景城市展示八城地标，更新截图与做同款提示词
+  - `4515e06` feat(atlas): 发布漫游道路定位、步行双视角与单次无人机表演的 1.0.0 混淆版
+  - `d5d8197` feat(atlas): 发布含电影时间轴和水系调度优化的 1.0.0 混淆版，更新全球探索页和首页提示词
+  - `b9ee00c` perf(atlas): 发布 1.0.0 混淆包，优化公网断连恢复、街区调度与 DEM 下钻画质
+  - `997efdb` fix(atlas-earth): 探索页入口与固定资源每次重新校验，保留哈希资源缓存
+  - `4d37ddf` feat:add skill hash for web
+  - `1ce892d` fix(build): 校验 Atlas Earth 资源时忽略版本查询串
+  - `bd23e35` feat:add new skill e2e test
+  - `ae4ae5a` test(e2e): 新增 atlas-cinema 等 4 个技能用例并同步 6 个更新
+  - `fa09d44` chore(gis-home): 更新广州塔、海心桥和海心沙实景封面并刷新广州预览缓存
+  - `7c3a0b5` perf(atlas): 发布 1.0.0 混淆包，优化 DEM 下钻、GPU 上传及分辨率恢复，校准广州地标与实时水面倒影
+  - `07757a4` feat(gis-home): 新增武汉城市电影案例，统一 89 个案例标题和提示词并支持技能推荐
+  - `5e24b1a` fix(atlas): 发布 1.0.0 混淆包，修复斜擦撞停、DEM 道路接缝和漫游画面跳变
+  - `70a9799` feat:updat wechat code
+
+<!-- release-head: 70a979967b9f672da07391eb6ec962929242014e -->
 
 ## 1.8.3
 
