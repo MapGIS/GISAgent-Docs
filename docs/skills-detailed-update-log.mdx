@@ -1,6 +1,6 @@
 ---
 title: 技能详细更新日志
-description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的技能迭代与工程更新；当前 GISAgent 1.8.4。
+description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-28 的技能迭代与工程更新；当前 GISAgent 1.8.5。
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 自动生成。
@@ -8,9 +8,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 
 ## 汇总说明
 
-- 汇总日期：2026-12-27
-- 状态截止：2026-12-27
-- 当前 GISAgent 版本：`1.8.4`
+- 汇总日期：2026-12-28
+- 状态截止：2026-12-28
+- 当前 GISAgent 版本：`1.8.5`
 - 来源文件：
   - `/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
   - `/home/maptex/Code/xcsmartdatabase/gisagent` Git log
@@ -23,13 +23,13 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 
 ## 更新概览
 
-- **`clis/` 持续演进**：`8` 个子仓库新增 `506` 条提交，重点集中在 `geoscan_cli、postgis_service_cli、geoscan_desktop`。
-- **`gisagent/` 继续迭代**：累计 `554` 条提交，最近更新到 `2026-12-27`。
-- **`skills/` 逐技能仓库持续演进**：`94` 个技能仓库新增 `1324` 条提交，最近更新到 `2026-12-27`。
+- **`clis/` 持续演进**：`8` 个子仓库新增 `512` 条提交，重点集中在 `geoscan_cli、postgis_service_cli、geoscan_desktop`。
+- **`gisagent/` 继续迭代**：累计 `564` 条提交，最近更新到 `2026-12-28`。
+- **`skills/` 逐技能仓库持续演进**：`94` 个技能仓库新增 `1335` 条提交，最近更新到 `2026-12-28`。
 
 ## GISAgent 版本
 
-- 当前版本：`1.8.4`
+- 当前版本：`1.8.5`
 - 版本更新记录：文档站 `/docs/gisagent-release-notes`（源文件 `/home/maptex/Code/xcsmartdatabase/doc/docs/gisagent-release-notes.mdx`）。
 
 ---
@@ -39,9 +39,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
-- 统计区间：2026-06-10 至 2026-12-27
-- 本轮共有 `8` 个子仓库发生更新，累计 `506` 条提交
-- 最近更新日期：`2026-12-26`
+- 统计区间：2026-06-10 至 2026-12-28
+- 本轮共有 `8` 个子仓库发生更新，累计 `512` 条提交
+- 最近更新日期：`2026-12-28`
 - 重点仓库：`geoscan_cli、postgis_service_cli、geoscan_desktop`
 
 ### 参与 scripts/build-agents.sh 构建的 CLI
@@ -52,15 +52,15 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 | CLI 仓库 | 构建组件 | 当前版本 | 本轮提交 | 最近更新 |
 | --- | --- | --- | ---: | --- |
 | `postgiscli` | postgiscli | `0.1.4` | 38 | 2026-12-15 |
-| `postgis_service_cli` | postgis-gateway | `1.9.1` | 74 | 2026-12-26 |
+| `postgis_service_cli` | postgis-gateway | `1.9.1` | 78 | 2026-12-28 |
 | `knowledge_cli` | knowledge-mcp-http | `2.0.0` | 58 | 2026-12-24 |
 | `3dtiles_cli` | 3dtiles_cli / 内嵌 postgiscli | `0.4.22` | 29 | 2026-12-11 |
 | `geomoder_cli` | geomoder_cli / 内嵌 postgiscli | `0.1.3` | 19 | 2026-12-11 |
-| `geoscan_cli` | 内嵌 postgiscli | `3.0.0.dev0` | 210 | 2026-12-26 |
+| `geoscan_cli` | 内嵌 postgiscli | `3.0.0.dev0` | 211 | 2026-12-28 |
 
 ### `geoscan_cli`
 
-- 提交数：`210`，区间：`2026-08-07` 至 `2026-12-26`
+- 提交数：`211`，区间：`2026-08-07` 至 `2026-12-28`
 - `2026-08-07` `da7a461` Initial import of GeoScan CLI 2.1.1
 - `2026-08-11` `7a6cf1c` feat: align agent workflow and decouple skill rendering
 - `2026-08-12` `344f094` feat: improve staged legend recognition workflow
@@ -271,10 +271,11 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 - `2026-12-23` `0f640e9` feat: 定位原图高程测点并复核跨注记的等高线接缝
 - `2026-12-23` `7382c17` feat: 在图例配对前应用地质 OCR 规则并保留原始读法
 - `2026-12-26` `cd74dc1` feat: 沿原图棕墨追踪等高线末段并恢复遮挡处接缝
+- `2026-12-28` `b858267` feat: 分割地质图文字笔画并保护线条和符号，另存净化底图
 
 ### `geoscan_desktop`
 
-- 提交数：`68`，区间：`2026-08-07` 至 `2026-12-26`
+- 提交数：`69`，区间：`2026-08-07` 至 `2026-12-28`
 - `2026-08-07` `b7a30a5` Initial import of GeoScan Desktop 0.7
 - `2026-08-11` `6619f1a` fix: align agent workflow and desktop processing
 - `2026-08-12` `d9be7d9` fix: harden desktop agent recognition pipeline
@@ -343,10 +344,11 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 - `2026-12-23` `f8e8235` feat: 还原高程点原图样式并支持手动定位和等高线注记显隐
 - `2026-12-23` `ba0053c` feat: 在桌面复核地质代号的 LaTeX 重读与规则候选
 - `2026-12-26` `01764e9` docs: 记录等高线单端追踪、遮挡恢复和 02 图验证结果
+- `2026-12-28` `f4f0801` feat: 支持生成和对照文字净化底图，记录 02 图核查结果
 
 ### `postgis_service_cli`
 
-- 提交数：`74`，区间：`2026-06-10` 至 `2026-12-26`
+- 提交数：`78`，区间：`2026-06-10` 至 `2026-12-28`
 - `2026-06-10` `61b5899` env:fix docker var
 - `2026-06-11` `f235ec9` Refine MapLibre gateway style guidance
 - `2026-06-11` `5b774a4` docs: update postgis service skill sprite path
@@ -421,6 +423,10 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 - `2026-12-26` `8ce6926` feat(webui): 新增双引擎多图层地图工作台、图层诊断与视觉回归测试
 - `2026-12-26` `f53c75d` feat(gateway): 新增图层监控、后台巡检、服务依赖图与发布版本回滚
 - `2026-12-26` `5ec6ff1` feat(gateway): 新增地图工程管理、双引擎空间分析与三维地形分析
+- `2026-12-28` `1369c43` feat(gateway): 新增分析工作流、成果发布、要素编辑与双引擎三维地形工具
+- `2026-12-28` `0ff3cda` feat(gateway): 新增空间数据库管理、地图工程版本、专题样式与大规模分析任务
+- `2026-12-28` `7b68e66` feat(gateway): 新增动态专题制图、大文件导入、事务编辑与用户权限管理
+- `2026-12-28` `5ac4517` feat(gateway): 接入官方 Martin 2.1.0，解耦 OGC 服务并修复 3D Tiles 数据隔离
 
 ### `knowledge_cli`
 
@@ -602,9 +608,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/gisagent` Git log
-- 统计区间：2026-06-10 至 2026-12-27
-- 本轮累计 `554` 条提交
-- 最近更新日期：`2026-12-27`
+- 统计区间：2026-06-10 至 2026-12-28
+- 本轮累计 `564` 条提交
+- 最近更新日期：`2026-12-28`
 
 ### 提交列表
 
@@ -1162,6 +1168,16 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 - `2026-12-27` `b1b2761` Merge remote-tracking branch 'origin/main'
 - `2026-12-27` `70a9799` feat:updat wechat code
 - `2026-12-27` `ccdb2fa` chore(release): 发布 1.8.4
+- `2026-12-28` `288eca6` fix(atlas): 发布 1.0.0 混淆包，修复桥头接坡、车辆接地和地下通道通行
+- `2026-12-27` `ffe9fd5` test(e2e): 更新 atlas-earth 与 city-sandbox-map 用例
+- `2026-12-28` `da1d840` feat(membership): 不支持退款提示与发票申请/开具流程
+- `2026-12-28` `59bd43a` feat(extensions): 支持个人 Skill 和 MCP 管理并推荐高德地图连接器
+- `2026-12-28` `f871579` feat(connectors): 支持高德个人 Key 管理和双内核网关授权
+- `2026-12-28` `afa821a` fix(connectors): 识别高德无效 Key 并显示简繁中文提示
+- `2026-12-28` `5b5c7dd` fix(gis): 优化账号弹窗标签栏布局并统一提示文案
+- `2026-12-28` `05eafd6` Merge remote-tracking branch 'origin/main'
+- `2026-12-28` `7c62a92` feat(connectors): 为高德站点默认服务内置加密凭据并保留个人选择
+- `2026-12-28` `9700dbf` feat:update package.json
 
 
 ## skills/
@@ -1169,11 +1185,11 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/skills` 下各技能独立仓库 Git log（GitLab `xcsmartdatabase/skills` subgroup 清单：`known-skills.manifest`）
-- 统计区间：2026-06-10 至 2026-12-27
-- 本轮共有 `94` 个技能仓库发生更新，累计 `1324` 条提交
+- 统计区间：2026-06-10 至 2026-12-28
+- 本轮共有 `94` 个技能仓库发生更新，累计 `1335` 条提交
 - subgroup 清单共 `94` 个技能，其余 `0` 个在区间内无提交
-- 最近更新日期：`2026-12-27`
-- 重点仓库：`tianditu-1m-atlas、maplibre-common、gaussian-earth`
+- 最近更新日期：`2026-12-28`
+- 重点仓库：`maplibre-common、tianditu-1m-atlas、gaussian-earth`
 - 不在 subgroup 清单内的本地缓存目录（不计入统计，不参与 `skillpacks/mapviz-skills/` 提升）：`agent-orchestration-improve-agent`、`evolution`、`mapgis10-java-skills`、`postgis-3dtiles`、`ui-ux-pro-max-skill`
 
 ### 全部技能更新索引
@@ -1182,14 +1198,14 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 
 | 技能 | 本轮提交 | 最近更新 | 更新日志 |
 | --- | ---: | --- | --- |
-| `atlas-earth` | 29 | 2026-12-27 | 见下文 |
+| `mapgis-land-change-batch` | 27 | 2026-12-28 | 见下文 |
+| `maplibre-common` | 66 | 2026-12-28 | 见下文 |
+| `upload-data-inspector` | 21 | 2026-12-28 | 见下文 |
+| `atlas-cinema` | 2 | 2026-12-27 | 见下文 |
+| `atlas-earth` | 30 | 2026-12-27 | 见下文 |
+| `atlas-roam` | 6 | 2026-12-27 | 见下文 |
 | `city-sandbox-map` | 5 | 2026-12-27 | 见下文 |
-| `atlas-cinema` | 1 | 2026-12-26 | 见下文 |
-| `atlas-roam` | 5 | 2026-12-26 | 见下文 |
 | `change-detection-map` | 17 | 2026-12-26 | 见下文 |
-| `mapgis-land-change-batch` | 23 | 2026-12-26 | 见下文 |
-| `maplibre-common` | 64 | 2026-12-26 | 见下文 |
-| `upload-data-inspector` | 19 | 2026-12-26 | 见下文 |
 | `bdc-registration-tables` | 5 | 2026-12-25 | 见下文 |
 | `chinese-painting-map` | 31 | 2026-12-25 | 见下文 |
 | `citywalk-route-map` | 9 | 2026-12-25 | 见下文 |
@@ -1277,86 +1293,9 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 | `self-improving-agent` | 1 | 2026-12-04 | 见下文 |
 | `spatial-analysis` | 3 | 2026-12-04 | 见下文 |
 
-### `atlas-earth`
-
-- 提交数：`29`，区间：`2026-10-21` 至 `2026-12-27`
-- `2026-10-21` `9e8765f` Initial commit
-- `2026-10-21` `ebf8438` Add atlas-earth skill
-- `2026-10-22` `131db87` Simplify atlas-earth skill wording.
-- `2026-10-22` `5c87c5c` Add polygon clip support for atlas-earth skill.
-- `2026-10-23` `467dde7` Add building replacement, atlas-style GLB notes, and clip vendor.
-- `2026-10-28` `0bb4106` fix: refresh explorer bundle with corrected Tiananmen Square coordinates
-- `2026-11-20` `3f917a6` sync: unify Tianditu tk source and docs for atlas-earth
-- `2026-11-30` `67f54ae` fix: resolve Overture release at runtime instead of hardcoding 2026-09-23.1
-- `2026-11-30` `a21bd00` fix: let the atlas engine resolve the Overture release, drop page-level workarounds
-- `2026-12-04` `b7c88eb` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-05` `f714f04` 探索页会自动加载广州塔城市场景：未指定城市时只交付 atlas.html，不自选城市、不读打包 JS
-- `2026-12-05` `fb30bb0` publish-explorer 经软链接调用时也能识别为主程序
-- `2026-12-06` `3e76431` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `791a10a` 新增 --place：内置城市表（含中文别名）优先，再用天地图定位；城市表移到 place.mjs 供两个脚本共用
-- `2026-12-07` `9ced54a` atlas-render：--place 与 --bbox 同给时相机不再落到陆家嘴
-- `2026-12-08` `ad5f1ea` api.md：补充 atlas 图层接口（data.* 真实数据建模 / effect.* 附加效果）与 setSeason
-- `2026-12-08` `0928911` Explorer: replace scene card images with haze-free shots
-- `2026-12-10` `7da6ebb` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `d36dd1a` feat: GISAGENT_OFFLINE_DATA 时走网关河北 Overture PMTiles
-- `2026-12-14` `68b8366` docs: 离线河北 PMTiles，内置石家庄城市点
-- `2026-12-15` `018bef4` fix(offline): 离线锁（/proc/1 兜底），子进程改 env 仍走 local:hebei
-- `2026-12-15` `f28a0c0` feat(offline): Cesium 底图离线走网关 gaode_vec
-- `2026-12-25` `fda2dfe` feat: 接入 Atlas 1.0.0 双后端与离线城市数据，保留区域网关和地球探索
-- `2026-12-25` `a559da4` feat(ui): 统一 Atlas 环境面板与昼夜演示，优化地球多尺度浏览和城市工具
-- `2026-12-26` `429cb24` feat(atlas-earth): 更新八城地标探索卡片实景截图
-- `2026-12-26` `8cc8a7d` feat(atlas-earth): 全球探索起步，重整环境、图层、镜头工具及分档加载诊断
-- `2026-12-26` `b20d6d2` feat(atlas-earth): 接入 23.8 实时探索页，更新天地图配置和自适应加载诊断
-- `2026-12-27` `c483c08` chore(atlas-earth): 更新广州塔与海心桥夕照探索卡片
-- `2026-12-27` `d9da214` feat(atlas-earth): 适配 23.9 探索页，校准广州塔全景并增加海心桥与海心沙搜索镜头
-
-### `city-sandbox-map`
-
-- 提交数：`5`，区间：`2026-12-18` 至 `2026-12-27`
-- `2026-12-18` `9d15063` 新增 city-sandbox-map：真实城市三维沙盘
-- `2026-12-25` `8a2eb39` feat: 迁移至 Atlas 1.0.0 城市沙盘，按城市管理地标并移除旧渲染链路
-- `2026-12-25` `95ce746` feat(ui): 优化沙盘布局，新增地标直达栏并接入共享环境面板
-- `2026-12-25` `57bc41b` feat(landmarks): 补齐京渝西安成都 37 个地标，优化广州塔和东方明珠
-- `2026-12-27` `16f7252` feat(landmarks): 重建广州海心桥曲线桥面和海心沙看台风帆，更新 Blender 工程与模型清单
-
-### `atlas-cinema`
-
-- 提交数：`1`，区间：`2026-12-26` 至 `2026-12-26`
-- `2026-12-26` `082bc35` feat(atlas-cinema): 新增三维城市分镜、实时预览与逐帧导出，提供武汉 90 秒样例
-
-### `atlas-roam`
-
-- 提交数：`5`，区间：`2026-12-15` 至 `2026-12-26`
-- `2026-12-15` `c14895d` 新增 atlas-roam 技能：真实城市自由漫游
-- `2026-12-15` `9240bcc` 灯光秀文字从用户提示词里取，支持中文；修正页面配置的 < 转义
-- `2026-12-25` `ae93480` feat: 使用 Atlas 1.0.0 统一离线漫游、驾驶、飞行与灯光秀
-- `2026-12-25` `a8a70e8` feat(ui): 优化漫游模式切换、驾驶仪表、高架高度提示和操作指南
-- `2026-12-26` `5492aea` feat(roam): 城市总览与道路落点、步行双视角、二维导航及单次无人机灯光秀
-
-### `change-detection-map`
-
-- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-26`
-- `2026-06-18` `43b8a38` 从maplibre-common获取脚本
-- `2026-09-22` `db6ec1b` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `00448e1` chore: use MapLibre 5.24.0
-- `2026-10-27` `7528703` sync: update change-detection-map from local skills
-- `2026-10-30` `857e77b` fix: harden startup; use MapLibre 5.24.0
-- `2026-11-20` `0a9b586` sync: unify Tianditu tk source and docs for change-detection-map
-- `2026-12-04` `5ef35b5` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `a4d5783` chore: align with the skill authoring standard
-- `2026-12-04` `fd710cd` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `59aae3f` feat: 内置 Esri Wayback 期次，按当地拍摄日期选两期影像
-- `2026-12-05` `5bfaf1f` 压缩 description 到 420 字节内
-- `2026-12-06` `d006a55` 补“已找到的数据来源”小节（skills-lint G3）
-- `2026-12-07` `edf6849` fix: 期次目录移出 assets/data，缺失时联网读 Esri 配置兜底
-- `2026-12-10` `03aa5a8` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `46a53ab` feat(offline): 双时相影像改走网关 Wayback 河北快照
-- `2026-12-26` `d7fc44e` 支持 Sentinel-2、NASA GIBS 免密钥双时相对比及国内影像源配置
-- `2026-12-26` `a2e3664` 默认使用 Sentinel-2 对比两期影像，仅显式选择时使用 Wayback
-
 ### `mapgis-land-change-batch`
 
-- 提交数：`23`，区间：`2026-12-23` 至 `2026-12-26`
+- 提交数：`27`，区间：`2026-12-23` 至 `2026-12-28`
 - `2026-12-23` `cad552f` chore: import existing land-change batch skill v1.3
 - `2026-12-23` `79ae61d` feat: add confirmed code imports and live vertex topology checks in v1.4
 - `2026-12-24` `40d7504` 使用离线 GIS 依赖和当前 Python 解释器生成、复核并重算国土变更成果
@@ -1380,10 +1319,14 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 - `2026-12-26` `f70bc31` feat: add source-level snap and coverage evidence to verified PLBGFW builds (2.4.0)
 - `2026-12-26` `fe42792` feat: verify last-component coverage against native sources and preserve zero-area holds (2.4.1)
 - `2026-12-26` `98861cb` feat: deliver V2.4.2 geometry reconstruction and controlled case resolution
+- `2026-12-28` `4f9621f` feat: deliver V2.5 pre-change topology checks and bounded boundary reconstruction
+- `2026-12-28` `c19eda2` feat: add illustrated GIS business rules and scenario management
+- `2026-12-28` `0f9ecd3` ci: run PLBGFW offline integration checks against the updated engine
+- `2026-12-28` `6736d8a` ci: verify PLBGFW cross-skill checks on mapgis-land-change-batch main push
 
 ### `maplibre-common`
 
-- 提交数：`64`，区间：`2026-06-18` 至 `2026-12-26`
+- 提交数：`66`，区间：`2026-06-18` 至 `2026-12-28`
 - `2026-06-18` `7c31a2c` Add maplibre common skill
 - `2026-06-24` `16159b2` 更新
 - `2026-07-09` `08270cf` feat:fix tiantitu submains bug
@@ -1448,10 +1391,12 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 - `2026-12-26` `02968ba` feat: review PLBGFW geometry and export verified evidence in both offline profiles
 - `2026-12-26` `e206c1a` feat: inspect source replacement evidence and residual geometry in both PLBGFW scenes
 - `2026-12-26` `6f9e9ff` fix: include PLBGFW 2.4.2 calculation and review dependencies in offline scenes
+- `2026-12-28` `76a9ee1` fix: verify V2.5 PLBGFW offline exports in isolation and test all three skills
+- `2026-12-28` `22e3683` ci: use the shared Docker runner mirrors for PLBGFW integration
 
 ### `upload-data-inspector`
 
-- 提交数：`19`，区间：`2026-12-06` 至 `2026-12-26`
+- 提交数：`21`，区间：`2026-12-06` 至 `2026-12-28`
 - `2026-12-06` `7ff4ec8` feat: upload-data-inspector 上传数据解读与快速预览
 - `2026-12-06` `8a3d4da` fix: 识别 GDAL 透传的 GBK 乱码（U+FFFD），无字段图层不打空列表
 - `2026-12-06` `0b55079` fix: 面积改用 CGCS2000 椭球并优先面积字段；图例显示各类面积；SKILL 禁止读改生成页面
@@ -1471,6 +1416,88 @@ description: 基于固定 Git 来源自动汇总 2026-06-10 至 2026-12-27 的�
 - `2026-12-26` `fa84b0c` feat: flag DLTB area and perimeter scale discrepancies in both offline preflights
 - `2026-12-26` `5a42baa` fix: recheck pinned PLBGFW inputs with their original preflight profile
 - `2026-12-26` `0be41dd` feat: align PLBGFW preflight coverage and compare logical inputs across profiles
+- `2026-12-28` `63e8542` ci: verify updated PLBGFW preflight against the engine and offline bundle
+- `2026-12-28` `c6eb8c3` ci: verify PLBGFW cross-skill checks on upload-data-inspector main push
+
+### `atlas-cinema`
+
+- 提交数：`2`，区间：`2026-12-26` 至 `2026-12-27`
+- `2026-12-26` `082bc35` feat(atlas-cinema): 新增三维城市分镜、实时预览与逐帧导出，提供武汉 90 秒样例
+- `2026-12-27` `5f09ace` feat(atlas-cinema): 支持电影画质预览与逐帧导出
+
+### `atlas-earth`
+
+- 提交数：`30`，区间：`2026-10-21` 至 `2026-12-27`
+- `2026-10-21` `9e8765f` Initial commit
+- `2026-10-21` `ebf8438` Add atlas-earth skill
+- `2026-10-22` `131db87` Simplify atlas-earth skill wording.
+- `2026-10-22` `5c87c5c` Add polygon clip support for atlas-earth skill.
+- `2026-10-23` `467dde7` Add building replacement, atlas-style GLB notes, and clip vendor.
+- `2026-10-28` `0bb4106` fix: refresh explorer bundle with corrected Tiananmen Square coordinates
+- `2026-11-20` `3f917a6` sync: unify Tianditu tk source and docs for atlas-earth
+- `2026-11-30` `67f54ae` fix: resolve Overture release at runtime instead of hardcoding 2026-09-23.1
+- `2026-11-30` `a21bd00` fix: let the atlas engine resolve the Overture release, drop page-level workarounds
+- `2026-12-04` `b7c88eb` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-05` `f714f04` 探索页会自动加载广州塔城市场景：未指定城市时只交付 atlas.html，不自选城市、不读打包 JS
+- `2026-12-05` `fb30bb0` publish-explorer 经软链接调用时也能识别为主程序
+- `2026-12-06` `3e76431` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `791a10a` 新增 --place：内置城市表（含中文别名）优先，再用天地图定位；城市表移到 place.mjs 供两个脚本共用
+- `2026-12-07` `9ced54a` atlas-render：--place 与 --bbox 同给时相机不再落到陆家嘴
+- `2026-12-08` `ad5f1ea` api.md：补充 atlas 图层接口（data.* 真实数据建模 / effect.* 附加效果）与 setSeason
+- `2026-12-08` `0928911` Explorer: replace scene card images with haze-free shots
+- `2026-12-10` `7da6ebb` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `d36dd1a` feat: GISAGENT_OFFLINE_DATA 时走网关河北 Overture PMTiles
+- `2026-12-14` `68b8366` docs: 离线河北 PMTiles，内置石家庄城市点
+- `2026-12-15` `018bef4` fix(offline): 离线锁（/proc/1 兜底），子进程改 env 仍走 local:hebei
+- `2026-12-15` `f28a0c0` feat(offline): Cesium 底图离线走网关 gaode_vec
+- `2026-12-25` `fda2dfe` feat: 接入 Atlas 1.0.0 双后端与离线城市数据，保留区域网关和地球探索
+- `2026-12-25` `a559da4` feat(ui): 统一 Atlas 环境面板与昼夜演示，优化地球多尺度浏览和城市工具
+- `2026-12-26` `429cb24` feat(atlas-earth): 更新八城地标探索卡片实景截图
+- `2026-12-26` `8cc8a7d` feat(atlas-earth): 全球探索起步，重整环境、图层、镜头工具及分档加载诊断
+- `2026-12-26` `b20d6d2` feat(atlas-earth): 接入 23.8 实时探索页，更新天地图配置和自适应加载诊断
+- `2026-12-27` `c483c08` chore(atlas-earth): 更新广州塔与海心桥夕照探索卡片
+- `2026-12-27` `d9da214` feat(atlas-earth): 适配 23.9 探索页，校准广州塔全景并增加海心桥与海心沙搜索镜头
+- `2026-12-27` `94d902b` feat(atlas-earth): 支持电影画质与离线街区 DEM 平滑插值
+
+### `atlas-roam`
+
+- 提交数：`6`，区间：`2026-12-15` 至 `2026-12-27`
+- `2026-12-15` `c14895d` 新增 atlas-roam 技能：真实城市自由漫游
+- `2026-12-15` `9240bcc` 灯光秀文字从用户提示词里取，支持中文；修正页面配置的 < 转义
+- `2026-12-25` `ae93480` feat: 使用 Atlas 1.0.0 统一离线漫游、驾驶、飞行与灯光秀
+- `2026-12-25` `a8a70e8` feat(ui): 优化漫游模式切换、驾驶仪表、高架高度提示和操作指南
+- `2026-12-26` `5492aea` feat(roam): 城市总览与道路落点、步行双视角、二维导航及单次无人机灯光秀
+- `2026-12-27` `1aa7cea` feat(atlas-roam): 接入驾驶舱、漫游模式快捷切换与楼梯定位
+
+### `city-sandbox-map`
+
+- 提交数：`5`，区间：`2026-12-18` 至 `2026-12-27`
+- `2026-12-18` `9d15063` 新增 city-sandbox-map：真实城市三维沙盘
+- `2026-12-25` `8a2eb39` feat: 迁移至 Atlas 1.0.0 城市沙盘，按城市管理地标并移除旧渲染链路
+- `2026-12-25` `95ce746` feat(ui): 优化沙盘布局，新增地标直达栏并接入共享环境面板
+- `2026-12-25` `57bc41b` feat(landmarks): 补齐京渝西安成都 37 个地标，优化广州塔和东方明珠
+- `2026-12-27` `16f7252` feat(landmarks): 重建广州海心桥曲线桥面和海心沙看台风帆，更新 Blender 工程与模型清单
+
+### `change-detection-map`
+
+- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-26`
+- `2026-06-18` `43b8a38` 从maplibre-common获取脚本
+- `2026-09-22` `db6ec1b` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `00448e1` chore: use MapLibre 5.24.0
+- `2026-10-27` `7528703` sync: update change-detection-map from local skills
+- `2026-10-30` `857e77b` fix: harden startup; use MapLibre 5.24.0
+- `2026-11-20` `0a9b586` sync: unify Tianditu tk source and docs for change-detection-map
+- `2026-12-04` `5ef35b5` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `a4d5783` chore: align with the skill authoring standard
+- `2026-12-04` `fd710cd` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `59aae3f` feat: 内置 Esri Wayback 期次，按当地拍摄日期选两期影像
+- `2026-12-05` `5bfaf1f` 压缩 description 到 420 字节内
+- `2026-12-06` `d006a55` 补“已找到的数据来源”小节（skills-lint G3）
+- `2026-12-07` `edf6849` fix: 期次目录移出 assets/data，缺失时联网读 Esri 配置兜底
+- `2026-12-10` `03aa5a8` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `46a53ab` feat(offline): 双时相影像改走网关 Wayback 河北快照
+- `2026-12-26` `d7fc44e` 支持 Sentinel-2、NASA GIBS 免密钥双时相对比及国内影像源配置
+- `2026-12-26` `a2e3664` 默认使用 Sentinel-2 对比两期影像，仅显式选择时使用 Wayback
 
 ### `bdc-registration-tables`
 

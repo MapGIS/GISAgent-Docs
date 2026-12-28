@@ -1,12 +1,12 @@
 ---
 title: GISAgent 版本更新记录
-description: "GISAgent 当前版本 1.8.4；由 gisagent/CHANGELOG.md 自动生成。"
+description: "GISAgent 当前版本 1.8.5；由 gisagent/CHANGELOG.md 自动生成。"
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 自动生成。
 > 每次打包递增版本号时同步刷新；技能侧逐提交记录见 [技能详细更新日志](/docs/skills-detailed-update-log)。
 
-- 当前版本：`1.8.4`
+- 当前版本：`1.8.5`
 - 版本事实源：`/home/maptex/Code/xcsmartdatabase/gisagent/CHANGELOG.md`
 
 GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线里程碑，1.8.0 起按实际打包发布维护。下表保留各版本摘要，各版本详细提交见下方版本小节。
@@ -24,6 +24,22 @@ GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线
 | 1.8.0 | 2026-12 | 外部单点登录、公共知识库管理、跨会话记忆（`1ecb7e2`、`cc50142`、`23097f5`） |
 
 后续发布由 `scripts/release_version.py` 维护根目录 `package.json` 的补丁版本、对应锁文件、更新记录与文档站更新日志，构建时间戳由 `scripts/build-version.mjs` 生成。
+
+## 1.8.5
+
+- 发布日期：2026-12-28
+- 版本说明：自动打包递增（上一版本 `1.8.4`）。
+- 本轮提交（8 条）：
+  - `ccdb2fa` chore(release): 发布 1.8.4
+  - `288eca6` fix(atlas): 发布 1.0.0 混淆包，修复桥头接坡、车辆接地和地下通道通行
+  - `ffe9fd5` test(e2e): 更新 atlas-earth 与 city-sandbox-map 用例
+  - `da1d840` feat(membership): 不支持退款提示与发票申请/开具流程
+  - `59bd43a` feat(extensions): 支持个人 Skill 和 MCP 管理并推荐高德地图连接器
+  - `f871579` feat(connectors): 支持高德个人 Key 管理和双内核网关授权
+  - `afa821a` fix(connectors): 识别高德无效 Key 并显示简繁中文提示
+  - `5b5c7dd` fix(gis): 优化账号弹窗标签栏布局并统一提示文案
+
+<!-- release-head: 05eafd670ef7656b0fbe41f5b7dfbe1de32024b5 -->
 
 ## 1.8.4
 
