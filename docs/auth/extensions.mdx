@@ -18,7 +18,7 @@ description: "在技能市场安装个人 Skill 和 MCP，或由站点管理员�
 
 ### 使用推荐连接器
 
-「我的扩展」默认展示 **高德地图**。连接器是可添加的 MCP 服务。高德的 POI 搜索和路径规划使用同一个服务，只需添加一次。查看推荐不会联网查询，也不会自动安装。
+「我的扩展」默认展示 **高德地图**。连接器是可添加的 MCP 服务。高德的 POI 搜索和路径规划使用同一个服务，只需添加一次。查看推荐不会联网查询。若管理员已启用站点默认服务，首次使用时可直接看到「正在使用站点服务」。
 
 ![繁体工作台中的高德地图推荐连接器](/docs/auth-assets/ex16/amap.png)
 
@@ -29,7 +29,7 @@ description: "在技能市场安装个人 Skill 和 MCP，或由站点管理员�
 
 ### 在高德连接器配置个人 Key
 
-站点开放个人凭据后，在「我的扩展 → 高德地图」选择 **个人 Key**。初次使用默认选中此项。已使用站点服务的账号仍使用原设置，直到本人确认切换。
+站点开放个人凭据后，在「我的扩展 → 高德地图」选择 **个人 Key**。未配置站点默认服务时，初次使用默认选中个人 Key。已有个人选择的账号保留原设置，直到本人确认切换。
 
 ![个人 Web 服务 Key 的保存状态及认证来源选择](/docs/auth-assets/ex18/credentials.png)
 
@@ -70,6 +70,14 @@ GISAGENT_CONNECTOR_ORIGIN=http://gisagent:3000
 ```dotenv
 GISAGENT_PERSONAL_AMAP_MCP_ENDPOINT=http://amap-gateway:18091/mcp
 ```
+
+#### 为首次使用的账号启用高德站点服务
+
+在 GIS Agent 管理服务设置 `GISAGENT_AMAP_SITE_DEFAULT=true` 并重启，保留上面的网关地址。符合技能模块权限且尚未建立个人扩展登记的账号将自动使用站点额度。已存在的个人登记、停用和卸载记录均保留。用户可以继续切换到个人 Key。关闭此开关后，尚未保存的默认项不再出现。
+
+首次读取 `GET /api/me/extensions` 时，即使 `revision` 为 0，`items` 也可能包含已启用的 `amap-maps`。开放个人 Key 管理时，`connectors` 中的 `source` 为 `site`。读取不会创建个人登记文件。
+
+如使用网关内置的加密凭据，将配套的 32 字节解密文件单独只读挂载到网关，在网关设置 `AMAP_SITE_UNSEAL_FILE=/run/secrets/amap-site.unseal`。请将文件与仓库分开保管并安全备份。密文不匹配或文件不可读时，网关会停止启动。其他部署可以不设置此变量，继续通过 `AMAP_WEB_SERVICE_KEY` 指定自己的 Key。
 
 ### 开放个人 MCP 地址
 
