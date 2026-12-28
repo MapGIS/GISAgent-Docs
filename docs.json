@@ -278,6 +278,7 @@
               "docs/auth/model-switch",
               "docs/auth/knowledge-pdf",
               "docs/auth/alipay",
+              "docs/auth/membership-invoices",
               "docs/auth/contract"
             ]
           },
@@ -312,7 +313,11 @@
               "POST /api/membership/alipay/notify",
               "GET /api/admin/membership/orders",
               "POST /api/admin/membership/orders/{orderId}/mark-paid",
-              "POST /api/admin/membership/grant"
+              "POST /api/admin/membership/grant",
+              "POST /api/admin/membership/invoices/{invoiceId}/issue",
+              "GET /api/admin/membership/invoices",
+              "POST /api/membership/orders/{orderId}/invoice",
+              "GET /api/membership/invoices"
             ]
           }
         ]

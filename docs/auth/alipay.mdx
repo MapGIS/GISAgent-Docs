@@ -11,6 +11,7 @@ description: "在 GIS Agent 购买或续订会员、确认到账、核对交易�
 - 本站收到有效成功通知后开通会员，首次开通按月发放积分。同档续费从当前到期日顺延，不提前重复发放积分。跨档折算与门户续订请联系管理员处理。
 - 未启用支付宝时，请凭订单号联系管理员。发起支付宝支付后，本站禁止直接取消或人工标记收款，以免已发出的收银台链接仍可支付。
 - 如果已扣款而订单仍未开通，请向管理员提供本站订单号和支付宝交易号。管理员在「积分管理」的「会员与订单」中核对交易、金额和支付时间。
+- 会员属于虚拟服务，支付成功后不支持退款。如需发票，请在支付完成后进入「我的订单」申请，详见 [会员发票申请与开具](/docs/auth/membership-invoices)。
 
 ## 本站接口
 
@@ -24,10 +25,14 @@ description: "在 GIS Agent 购买或续订会员、确认到账、核对交易�
 | `GET /api/membership/orders/{orderId}` | 查看本人指定订单，其他用户的订单返回 404 |
 | `POST /api/membership/orders/{orderId}/pay` | 获取签名后的支付宝收银台地址 `payUrl`，无需传金额或回调地址 |
 | `POST /api/membership/orders/{orderId}/cancel` | 取消尚未发起支付的有效待支付订单 |
+| `POST /api/membership/orders/{orderId}/invoice` | 为本人已支付订单申请或修改发票 |
+| `GET /api/membership/invoices` | 查看本人的发票申请 |
 | `GET /api/membership/alipay/return` | 浏览器返回，303 跳转至会员中心，仅转发订单号 |
 | `POST /api/membership/alipay/notify` | 接收支付宝表单通知，无需 Cookie |
 | `GET /api/admin/membership/orders` | 管理员查看订单号、渠道、交易号、金额和到账时间 |
 | `POST /api/admin/membership/orders/{orderId}/mark-paid` | 管理员确认人工订单，价格变更时需填写原因 |
+| `GET /api/admin/membership/invoices` | 管理员查看发票申请 |
+| `POST /api/admin/membership/invoices/{invoiceId}/issue` | 管理员标记发票已开具 |
 | `POST /api/admin/membership/grant` | 管理员直接开通会员，用户有正在支付的支付宝订单时返回 409 |
 
 ### 支付结果
@@ -36,7 +41,7 @@ description: "在 GIS Agent 购买或续订会员、确认到账、核对交易�
 
 本站核对应用、卖家、商户订单号、交易号、金额、付款时间和交易状态。`TRADE_SUCCESS` 或 `TRADE_FINISHED` 可触发入账。订单金额按分精确比对，签名中的 `total_amount` 单位为元。订单过期后才收到通知时，按支付宝签名中的实际付款时间核对有效期。
 
-订单、会员和积分在同一事务提交。重复成功通知只确认一次。接收成功返回纯文本 `success`，验签、校验或入账失败返回 `failure`。等待支付和交易关闭通知不发放权益。退款及已开通权益的冲正需财务与管理员另行核对处理。
+订单、会员和积分在同一事务提交。重复成功通知只确认一次。接收成功返回纯文本 `success`，验签、校验或入账失败返回 `failure`。等待支付和交易关闭通知不发放权益。会员属于虚拟服务，支付成功后不支持退款；如遇重复扣款或系统异常，请联系管理员核对处理。
 
 ## 配置收款应用
 
