@@ -1,9 +1,109 @@
 ---
 title: "管理自定义 Skill 和 MCP"
-description: "按租户授权 Skill 与 MCP，固定版本、回滚并查看扩展变更记录。"
+description: "在技能市场安装个人 Skill 和 MCP，或由站点管理员按租户授权、固定版本和回滚。"
 ---
 
-站点管理员登录 GIS Agent 后，打开 **后台管理 → 扩展管理**（`/manager/extensions`）。在这里可以管理自定义 Skill 和 MCP 的版本、可用范围与启停状态。工作台的 `GET /api/skills` 根据登录账号返回可见的技能版本，仍需具备技能模块授权。
+登录 GIS Agent 后，在工作台侧栏点击 **技能**，再点击技能市场右上角的 **我的扩展**。也可以打开独立页面 `/gis/skills`。个人安装只对当前账号生效，同一租户的其他成员也无法使用。工作台和个人扩展接口都需要 `skills_basic` 模块授权。
+
+![个人账号安装 GIS 问候技能与 MCP 服务后的工作台](/docs/auth-assets/ex11/personal.png)
+
+## 安装个人扩展
+
+1. 打开「我的扩展」，点击「选择技能目录」或拖入单个目录。目录根部需要 `extension.yaml` 和 `SKILL.md`，技能的 `name` 要与清单的 `metadata.id` 一致。可使用示例目录 `custom/skill/hello-gis`。单次最多 64 个 UTF-8 文本文件，整个 JSON 请求不超过 1 MiB。若预览超时，可重试或重新选择目录。
+2. 添加工具时，展开「添加 MCP 服务」，选择已开放的完整服务地址、填写 ID 和三段版本号，点击「预览 MCP」。也可以上传单个 `extension.yaml`。表单默认同时配置 Claude 与 OpenCode。
+3. 核对预览的名称、版本、依赖及地址，确认安装。只安装可信来源的技能，脚本可能在自己的 Agent 容器内运行。不要上传密钥、令牌和个人凭据。
+4. 再次提交同 ID 且高于全部已安装版本的清单即可升级。在「历史版本」中可回滚到保留版本。停用保留登记，卸载移除该扩展的全部版本记录。若仍有技能依赖它，先停用相关技能。
+
+每个账号最多登记 32 个扩展、合计 128 个当前和历史版本。技能文件以只读快照保存，卸载不会立即删除文件，以免影响正在执行的会话。独立的技能快照目录也有 128 个上限。存储已满时请联系管理员核对仍在使用的快照再清理。
+
+### 使用推荐连接器
+
+「我的扩展」默认展示 **高德地图**。连接器是可添加的 MCP 服务。高德的 POI 搜索和路径规划使用同一个服务，只需添加一次。查看推荐不会联网查询。若管理员已启用站点默认服务，首次使用时可直接看到「正在使用站点服务」。
+
+![繁体工作台中的高德地图推荐连接器](/docs/auth-assets/ex16/amap.png)
+
+- **待配置** 表示站点还没有开放高德网关。离线部署可以保留此状态。
+- 看到 **添加高德地图** 时，点击后核对服务地址并确认安装。已由站点提供时无需重复添加。
+- 下一轮对话可以试试「查找武汉站附近的咖啡店」或「规划从武汉站到湖北省博物馆的公交路线」。使用时，查询地点或起终点会发送给高德。仅提交允许对外提供的数据。
+- 在个人扩展列表中可以停用或卸载。站点撤回网关时，已安装的个人项暂停加载。若同一地址也列在通用开放列表中，需一并移除。
+
+### 在高德连接器配置个人 Key
+
+站点开放个人凭据后，在「我的扩展 → 高德地图」选择 **个人 Key**。未配置站点默认服务时，初次使用默认选中个人 Key。已有个人选择的账号保留原设置，直到本人确认切换。
+
+![个人 Web 服务 Key 的保存状态及认证来源选择](/docs/auth-assets/ex18/credentials.png)
+
+1. 在高德开放平台[申请 Web 服务 Key](https://lbs.amap.com/api/mcp-server/create-project-and-key)。在专用输入框中粘贴 Key，不要把 Key 写入聊天、技能文件或 MCP 地址。
+2. 点击 **测试连接**。系统检查 MCP 初始化和工具列表，不调用 POI 或路线工具。测试成功并不保证所有业务工具均有权限或剩余额度。输入框留空时测试已保存的 Key。
+3. 点击 **保存并启用**。GIS Agent 会再次验证，成功后只显示末四位。下一轮对话自动应用。更换时输入新 Key，点击 **更换并启用**。验证失败保留原配置。
+4. 要使用站点额度，选择 **站点服务** 并点击 **使用站点服务**。切换后保留加密的个人 Key，随时可切回。个人 Key 失效或额度不足时不会自动改用站点服务。
+5. **停用** 会保留个人凭据。**删除个人 Key** 在个人模式下一并移除该连接器，依赖它的个人技能会暂停。站点模式下只删除个人凭据。**卸载** 会清除整个个人登记和相关凭据。删除本地凭据不会注销高德平台上的 Key。
+
+若提示「高德 Key 无效，请检查并重新填写 Web 服务 Key。」，请在高德开放平台确认 Key 的服务类型为 **Web 服务**，重新复制完整的 Key，再点击 **测试连接**。验证失败不会覆盖已保存的 Key。接口 `POST /api/me/connectors/amap` 对此返回 HTTP 502 和错误码 `AMAP_INVALID_KEY`。
+
+若只看到「添加高德地图」或「待配置」，请联系管理员确认是否已开放个人凭据。站点统一安装并保留的同名 MCP 不允许被个人覆盖。
+
+### 管理员开放个人凭据
+
+在 GIS Agent 管理服务上配置以下两个环境变量并重启，个人模式不需要共享高德 Key。示例服务名和端口需替换为用户容器实际可达的内部地址。
+
+```dotenv
+GISAGENT_CONNECTOR_MASTER_KEY_FILE=/run/secrets/gisagent-connectors
+GISAGENT_CONNECTOR_ORIGIN=http://gisagent:3000
+```
+
+- 使用密钥管理工具生成 32 个随机字节，按标准 Base64 编码后保存到独立文件。只向管理服务只读挂载，禁止放入镜像、账号目录、Agent 环境或代码仓库。主密钥须跨重启保持不变，并与数据分开备份。缺失或替换主密钥时旧凭据无法使用。
+- 内部服务源仅填写协议、主机名和必要的端口，不含路径、末尾斜杠或查询参数。只允许受信的 Agent 网络访问 `/internal/connectors/amap/mcp`，在公网入口拒绝此路径。用户工作台使用 HTTPS，跨不可信网络的内部服务源也须使用 HTTPS。
+- 管理服务需要出站访问高德官方 MCP。高德如配置了 IP 白名单，应放行管理服务的出口地址。请勿在代理、监控或请求日志中记录凭据提交正文、授权头或高德出站 URL 的查询参数。
+- 凭据采用 AES-256-GCM 按账号和提供方绑定，密文保存在该账号的私有登记数据中。Agent 只获取可撤销的网关授权。更换、停用、删除和切换来源后，旧授权不能发起新调用。正在执行的调用可能完成。
+
+工作台读取 `GET /api/me/extensions` 的 `connectors`，使用 `personalKeyAvailable`、`source` 和 `maskedKey` 展示状态。登录后向 `POST /api/me/connectors/amap` 提交 JSON，携带最近的 `revision` 和 `action`。操作包括 `test`、`save`、`usePersonal`、`useSite`、`delete`。仅测试和保存接受 `key` 字段。HTTP 409 表示需要刷新或等待当前测试结束，HTTP 502 表示握手或工具列表校验失败。
+
+### 管理员配置站点共享网关
+
+高德官方 MCP 使用带 Web 服务 Key 的地址。密钥只交给站点运营的可信网关，禁止把带 Key 的 URL 填入扩展清单或开放地址。参阅高德官方的 [创建应用和 Key](https://lbs.amap.com/api/mcp-server/create-project-and-key)、[快速接入](https://lbs.amap.com/api/mcp-server/gettingstarted)和[工具说明](https://lbs.amap.com/api/mcp-server/)。
+
+1. 已有网关时，使用 Agent 容器可以访问的无凭据 Streamable HTTP 地址。也可以在受控网络中单独部署代码仓库的 `custom/mcp/amap-gateway/server.mjs`。示例使用 Node.js 22，向该进程注入 `AMAP_WEB_SERVICE_KEY`，运行 `node custom/mcp/amap-gateway/server.mjs`。默认监听 `127.0.0.1:18091`。部署在独立容器时可用 `AMAP_BIND_HOST` 指定监听地址。
+2. 示例只转发到官方高德 MCP，包含其提供的其他工具。示例自身不做账号鉴权或限流。仅允许可信的 Agent 网络访问，勿发布公网端口。请按实际需要在网关限制工具、流量和访问权限。使用同一 Key 的请求共享额度。
+3. 在 **GIS Agent 服务进程** 中设置下面的环境变量并重启。将示例主机名换成实际网关服务名。此配置会向所有具备技能模块权限的账号开放该地址，无需重复加入通用列表。
+
+```dotenv
+GISAGENT_PERSONAL_AMAP_MCP_ENDPOINT=http://amap-gateway:18091/mcp
+```
+
+#### 为首次使用的账号启用高德站点服务
+
+在 GIS Agent 管理服务设置 `GISAGENT_AMAP_SITE_DEFAULT=true` 并重启，保留上面的网关地址。符合技能模块权限且尚未建立个人扩展登记的账号将自动使用站点额度。已存在的个人登记、停用和卸载记录均保留。用户可以继续切换到个人 Key。关闭此开关后，尚未保存的默认项不再出现。
+
+首次读取 `GET /api/me/extensions` 时，即使 `revision` 为 0，`items` 也可能包含已启用的 `amap-maps`。开放个人 Key 管理时，`connectors` 中的 `source` 为 `site`。读取不会创建个人登记文件。
+
+如使用网关内置的加密凭据，将配套的 32 字节解密文件单独只读挂载到网关，在网关设置 `AMAP_SITE_UNSEAL_FILE=/run/secrets/amap-site.unseal`。请将文件与仓库分开保管并安全备份。密文不匹配或文件不可读时，网关会停止启动。其他部署可以不设置此变量，继续通过 `AMAP_WEB_SERVICE_KEY` 指定自己的 Key。
+
+### 开放个人 MCP 地址
+
+管理员在 **GIS Agent 服务进程** 的环境中设置 `GISAGENT_PERSONAL_MCP_ENDPOINTS` 并重启服务。使用逗号分隔的完整规范地址，例如下面的配置。
+
+```dotenv
+GISAGENT_PERSONAL_MCP_ENDPOINTS=http://hello-mcp:18090/mcp,https://tools.example.com/mcp
+```
+
+未配置时仍可安装个人技能。仅允许完全匹配的 Streamable HTTP 地址，不支持通配符、凭据、查询参数或片段。列表对具备技能模块权限的登录账号可见，只加入适合所有这些账号使用的服务。个人安装不会部署镜像或由管理服务代为探测。请确保用户容器可以访问该服务，并由 MCP 服务验证访问权限。
+
+站点保留离线和已登记扩展的名称与 MCP 别名。管理员新增重名扩展、收回租户依赖或移除开放地址后，受影响的个人项显示「已暂停」和原因。工作台 `GET /api/skills` 与下一轮 Agent 运行时均排除暂停项。恢复授权后，仍处于启用状态的条目可恢复加载。
+
+### 个人接口与存储
+
+使用登录会话请求 `GET /api/me/extensions`，返回个人修订号 `revision`、个人扩展 `items`、推荐连接器 `connectors` 和允许的地址 `endpoints`。写入使用 `POST /api/me/extensions`，请求类型为 `application/json`。账号来自会话，接口不接受所有者、租户、授权规则和 `check` 操作。预览不写入。提交时携带刚读到的个人修订号，遇到 HTTP 409 先刷新核对状态。
+
+```json
+{"action":"disable","revision":1,"kind":"Skill","id":"hello-gis"}
+```
+
+个人登记表在服务数据目录的 `extensions/personal/<账号ID的SHA-256>/registry.json` 下，技能快照在工作区卷的 `.gisagent-extensions/personal/<账号ID的SHA-256>/` 下。请一并备份账号库、登记和快照。
+
+## 站点管理
+
+站点管理员打开 **后台管理 → 扩展管理**（`/manager/extensions`），管理共享扩展的版本、可用范围与启停状态。个人安装不会进入站点列表。
 
 ![示例站点已安装 GIS 问候技能与 MCP 服务](/docs/auth-assets/ex1/extensions.png)
 
