@@ -31,15 +31,22 @@ description: "通过独立的 CC Switch Web 管理 GIS Agent 四种内核的默�
 
 要同时修改默认值，在表单下方选择「保存后预演默认模型」。保存后核对目标，再点击「应用切换」并确认。只需修改默认值时，也可直接在列表选择模型并预演。取消预演会保留已保存的服务商设置。
 
-### 获取火山 Agent Plan 模型清单
+### 获取并编辑模型清单
 
-在 OpenCode 的「编辑配置」中选择火山 Agent Plan，保留原 API 地址和空白的新密钥框，点击「获取模型列表」。已有模型会标记为「已存在」且无法重复勾选。勾选新模型并点击「导入所选」只会更新草稿。点击「取消编辑」并确认放弃，即可保留原清单。
+在当前内核的「编辑配置」中选择服务商，保留原地址和空白的新密钥框，点击「获取模型列表」。以下操作只会更新草稿。点击「取消编辑」并确认放弃，即可保留原配置。
+
+| 内核 | 获取清单后的操作 |
+| --- | --- |
+| OpenCode | 已存在的模型不可重复勾选。勾选新模型并点击「导入所选」。 |
+| Claude | 在「映射到角色」选择角色，再点击目标模型旁的「使用此模型」。该角色的实际模型 ID 会更新，其他角色保持不变。 |
+| Qwen Code | 从当前服务商导入。其他服务商已经使用的 ID 也会禁选，避免同名模型冲突。 |
+| Qoder | 用临时 ACP 会话读取已保存账号的模型，点击「显示」或「隐藏」。默认模型不能隐藏。若提示目录变化，请先取消编辑并在 Qoder 页面重新检测。查询时不接受新令牌或自定义地址。 |
 
 标准火山 Agent Plan 地址使用官方公开文档中的模型目录。读取公开文档不会发送服务商密钥，目录中的模型不一定都在当前套餐内。若提示官方目录读取失败，请检查宿主机适配器版本及其到 `ark.volcengine.com` 的网络连接。
 
 ### 验证配置编辑与还原
 
-MS6 集成测试通过 `/api/admin/model-switch` 的 GET 记录四个内核的默认值和任务。使用 POST 的 `discover` 获取火山目录，核对清单、勾选状态及取消编辑后的配置版本。随后用 `settings` 和 `save` 临时改名未启用的 OpenCode 测试服务商 `mapgis` 和它的模型，重载后恢复两个名称。遇到并发变更会停止自动恢复。测试机上的真实密钥、API 地址和默认模型保持原样，换密钥使用断网的临时容器验证。
+MS6 集成测试通过 `/api/admin/model-switch` 的 GET 记录四个内核的默认值和任务。使用 POST 的 `discover` 分别获取三个内核的火山目录和 Qoder 账号目录，核对各自的草稿与取消编辑后的配置版本。随后用 `settings` 和 `save` 临时改名未启用的 OpenCode 测试服务商 `mapgis` 和它的模型，重载后恢复两个名称。遇到并发变更会停止自动恢复。测试机上的真实密钥、API 地址和默认模型保持原样，换密钥使用断网的临时容器验证。
 
 ## Qoder、Claude 和 Qwen Code
 
@@ -98,7 +105,8 @@ MS5 实机集成测试使用以下接口。测试会发出真实请求，可能�
 | --- | --- | --- |
 | GET | 无请求体 | `200` 返回 `current`、`connected`、`providers` 和 `job` |
 | POST | `{"action":"settings"}` | `200` 返回配置版本 `revision` 和服务商列表 `profiles`，仅用 `keyUpdated` 指示是否已设置独立密钥 |
-| POST | `{"action":"discover","provider":"volces-plan"}`，仅限 OpenCode。更换 `baseUrl` 时同时提供新 `apiKey` | `200` 返回 `models` 数组，最多 200 项，每项仅含 `id` 和 `name`。火山官方目录读取失败返回 `502` |
+| POST | OpenCode、Claude、Qwen Code 使用 `action=discover` 和当前内核的 `provider`。更换 `baseUrl` 时同时提供新 `apiKey` | `200` 返回 `models` 数组，最多 200 项，每项仅含 `id` 和 `name`。火山官方目录读取失败返回 `502` |
+| POST | `engine=qoder` 仅接受 `{"action":"discover","provider":"qoder"}` | `200` 返回当前账号模型。与已检测目录不一致时返回 `409`，查询失败返回 `502`。不修改最近任务和默认值 |
 | POST | `action=save`，传 `revision`、`create`、`provider`、`name`、`baseUrl` 和 `models`，换密钥时传 `apiKey` | `200` 返回 `{"saved":true}`，旧版本返回 `409` |
 | POST | `{"action":"plan","provider":"volces-plan","model":"kimi-k3"}` | `200` 返回 `target`、`files`、`planId` |
 | POST | `{"action":"apply","planId":"预演返回的编号"}` | `202` 返回已受理的 `job` |
