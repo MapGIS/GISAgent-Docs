@@ -2,7 +2,7 @@
   "generated_at": "2026-12-06T15:17:02.592Z",
   "sources": {
     "review": "175 断网容器逐个跑 SKILL.md 命令，并用断网浏览器打开生成页（docker/config docker-offline-data SKILL-OFFLINE-REVIEW，2026-12-06，含晚间修复部署后复测）",
-    "pw": "2026-12-13 r5（32 例）+ 12-14 r6/r7（新接线）+ 12-14 r8（arnis/atlas/diorama）+ 12-15 r9（全量 44 例，43 首轮通过、stac 模型超时后复测通过；断言要求出页，并记录预览 iframe 运行时公网请求）。浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片改走 postgis-gateway。",
+    "pw": "2026-12-13 r5（32 例）+ 12-14 r6/r7（新接线）+ 12-14 r8（arnis/atlas/diorama）+ 12-15 r9（全量 44 例，43 首轮通过、stac 模型超时后复测通过；断言要求出页，并记录预览 iframe 运行时公网请求）。浏览器断网 Playwright（E2E_OFFLINE=1）。底图与专题瓦片改走 postgis-gateway。 12-29 r10（全量 44 例首轮 38/44；补 statistical 湖北 17 单元边界、4 个提示词具体化后复测 44/44；2 例模型配额、1 例耗时波动，无技能缺陷）.",
     "matrix": "静态扫描 70 技能矩阵（2026-11-25，本站「离线部署」）",
     "data": "离线数据目录 CATALOG.json（docker-offline-data e992dd3，与 175 部署一致）"
   },
