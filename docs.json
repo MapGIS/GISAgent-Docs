@@ -312,6 +312,7 @@
               "POST /api/membership/orders/{orderId}/cancel",
               "GET /api/membership/alipay/return",
               "POST /api/membership/alipay/notify",
+              "GET /api/admin/membership/reconciliation",
               "GET /api/admin/membership/orders",
               "POST /api/admin/membership/orders/{orderId}/mark-paid",
               "POST /api/admin/membership/grant",
