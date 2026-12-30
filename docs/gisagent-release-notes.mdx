@@ -1,12 +1,12 @@
 ---
 title: GISAgent 版本更新记录
-description: "GISAgent 当前版本 1.8.7；由 gisagent/CHANGELOG.md 自动生成。"
+description: "GISAgent 当前版本 1.8.9；由 gisagent/CHANGELOG.md 自动生成。"
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 自动生成。
 > 每次打包递增版本号时同步刷新；技能侧逐提交记录见 [技能详细更新日志](/docs/skills-detailed-update-log)。
 
-- 当前版本：`1.8.7`
+- 当前版本：`1.8.9`
 - 版本事实源：`/home/maptex/Code/xcsmartdatabase/gisagent/CHANGELOG.md`
 
 GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线里程碑，1.8.0 起按实际打包发布维护。下表保留各版本摘要，各版本详细提交见下方版本小节。
@@ -24,6 +24,37 @@ GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线
 | 1.8.0 | 2026-12 | 外部单点登录、公共知识库管理、跨会话记忆（`1ecb7e2`、`cc50142`、`23097f5`） |
 
 后续发布由 `scripts/release_version.py` 维护根目录 `package.json` 的补丁版本、对应锁文件、更新记录与文档站更新日志，构建时间戳由 `scripts/build-version.mjs` 生成。
+
+## 1.8.9
+
+- 发布日期：2026-12-30
+- 版本说明：自动打包递增（上一版本 `1.8.8`）。
+- 本轮没有新的 Git 提交（打包版本递增）。
+
+<!-- release-head: 8d8a161562b0344124b45e3b8c2e9b7d8503b2b7 -->
+
+## 1.8.8
+
+- 发布日期：2026-12-30
+- 版本说明：自动打包递增（上一版本 `1.8.7`）。
+- 本轮提交（15 条）：
+  - `805c607` feat(offline): harden portable delivery, refresh coverage and publish graded data reports
+  - `1ee7680` fix(gis): 提高代码窗口可读性并支持高亮选区复制
+  - `b4f4b79` feat(gis): 在现有代码页签按需加载 CodeMirror 6
+  - `cc41843` feat(offline): index city coverage, reconcile observations and package regional data deltas
+  - `91fe26f` docs(offline): record the December coverage delivery and remaining radar gap
+  - `d8a4c33` feat(offline): refresh nationwide life-circle POIs and report city coverage gaps
+  - `3cfc195` fix(web): 区分 Agent 认证与模型连接错误，改善对话失败提示
+  - `5f2b4a0` fix(qwen): 让容器内的读写和编辑使用原生文件服务
+  - `e804ab4` docs(agents): 补充离线 Office 处理、Windows EXE 构建与中文文件写入规范
+  - `399da4f` feat(manager): 增加会话导航和下载限额，分开处理正文与思考记录截断
+  - `0390246` feat(manager): 支持用户会话、工作文件及个人知识库的完整和双向增量迁移
+  - `ac88179` build(manager): 用已验证的管理端源码更新代理部署静态资源
+  - `9be37f8` fix(gis): 修复报告预览无法打印导出 PDF
+  - `1d0d550` chore(release): 发布 1.8.7
+  - `8d8a161` feat:add e2e test for offline test
+
+<!-- release-head: 8d8a161562b0344124b45e3b8c2e9b7d8503b2b7 -->
 
 ## 1.8.7
 
