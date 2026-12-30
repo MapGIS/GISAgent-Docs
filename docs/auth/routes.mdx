@@ -29,6 +29,11 @@ GIS Agent 不负责收款、扣款、建订阅。超市若把开通模式设为�
 | `/api/admin/extensions` | GET / POST | 管理员 Cookie | [管理租户授权、扩展版本和变更记录](/docs/auth/extensions) |
 | `/api/skills` | GET | 登录 Cookie、技能模块授权 | [读取当前账号可用的技能](/docs/auth/extensions) |
 | `/api/new-session-controls` | GET / PUT | 会话 Cookie | 读取首页可选的模式和模型，保存新对话偏好 |
+| `/api/admin/sessions/{sessionId}/download` | GET | 管理员会话 Cookie | 下载单次对话的上传文件、生成结果和聊天记录 |
+| `/api/sessions/{sessionId}/files/download` | GET | 会话 Cookie | 用户打包本人会话中支持下载的文件 |
+| `/api/admin/settings` | GET / PATCH | 管理员会话 Cookie | 读取系统设置，调整会话下载上限和 Agent 空闲超时 |
+| `/api/admin/sessions/{sessionId}/messages` | GET | 管理员会话 Cookie | 查看会话历史、截断原因和转存状态 |
+| `/api/admin/sessions/{sessionId}/messages/{messageId}/overflow` | GET | 管理员会话 Cookie | 下载单条消息的转存正文 |
 | `/api/admin/model-switch` | GET / POST | 管理员 Cookie | [按内核切换和验证默认模型](/docs/auth/model-switch) |
 | `/api/marketplace/users/provision` | POST | 开通 HMAC / 请求头 / NONE | 记权益、续费、回收；不走登录 Cookie |
 | `/api/marketplace/entitlements` | GET | 开通 HMAC（空 body） | 按 entitlementNo / buyerUserId 查权益，无 PII |
@@ -43,6 +48,55 @@ GIS Agent 不负责收款、扣款、建订阅。超市若把开通模式设为�
 登录后，GIS Agent 通过 `GET /api/new-session-controls` 读取当前账号所绑定 Agent 的模式和模型。OpenCode 优先使用当前部署配置。Claude、Qoder 和 Qwen Code 优先使用管理后台最近检测到的模型目录，没有目录时沿用该账号在同一内核最近一次会话的模型列表。两者都不可用时，首页暂不显示模型菜单。
 
 在首页选择模型后，GIS Agent 通过 `PUT /api/new-session-controls` 保存 `modelId`，用于下一次新建对话。选择模式时提交 `modeId`。提交列表以外的选项会收到 HTTP 400，未登录时两个请求都返回 HTTP 401。
+
+## 下载单次会话
+
+管理员进入 GIS Agent 的 **会话管理**，按用户筛选后，在目标会话一行点击 **下载**。也可以先点击 **查看**，核对对话内容后点击 **下载会话**。两处均通过 `GET /api/admin/sessions/{sessionId}/download` 获取同一个会话的 ZIP 包。
+
+解压后可查看以下内容。
+
+| 路径 | 内容 |
+| --- | --- |
+| `对话记录.txt` | 按时间排列的用户、助手和系统消息，工具名称与状态，以及文件清单 |
+| `session.json` | 会话基本信息、结构化消息、文件路径和大小。上传标记匹配的文件标为 `upload`，其余标为 `workspace` |
+| `files/` | 该会话目录中现存的上传数据、生成成果及相关资源。保留目录结构，便于地图引用相对路径下的图层 |
+| `overflow/` | 该会话中可下载的转存正文，每条消息一个 TXT 文件。`session.json` 对应消息的 `overflowPath` 指向该文件 |
+
+GIS Agent 导出数据库中已保存的消息，不包含内部思考过程、工具原始输入和输出。隐藏项、常见凭据文件、技能和依赖目录以及符号链接、硬链接会跳过。文件被覆盖时只保留当前版本。建议在生成任务完成后下载。
+
+已删除但未永久清除的会话仍可下载。文件目录已经清理时，压缩包只包含记录和清单。`workspaceMissing` 表示目录是否缺失，`missingUploads` 列出消息中有上传标记但未收录的文件名，`skipped` 记录跳过的文件和目录数量。
+
+未登录返回 401，权限不足返回 403，找不到会话或已永久删除返回 404。若打包期间文件发生变化，待生成结束后重试。
+
+## 调整会话下载上限
+
+管理员打开 **系统设置 → 会话下载**，输入单次下载上限或选择快捷值，再点击 **保存下载上限**。默认值是 2 GiB（2048 MiB），可填 1 到 4095 的整数。保存后新下载立即生效，服务重启后保留。原会话的文件还在时，直接重新下载即可，无需重新执行分析。
+
+此设置适用于用户下载会话文件和管理员下载会话 ZIP。每次最多打包 1,000 个文件。大小按本次收录文件的合计字节数计算，1 MiB 等于 1,048,576 字节。用户端会收录支持格式的上传数据、生成结果和中间文件。管理端还会收录可用的转存正文。额外生成的聊天记录和 ZIP 目录不占文件配额，但最终 ZIP 必须小于 4 GiB。上传和社区发布的限制保持不变。
+
+例如，下载矢量叠加结果时，图斑数量少也可能同时打包输入图层、多个中间版本和地图资源。文件总大小超限时，HTTP 413 提示会列出合计大小、当前上限和最大文件。管理员可据此调整限额，或检查会话 ZIP 内 `session.json` 的文件清单。若服务器临时磁盘空间不足，打包会返回 507。
+
+管理端通过 `GET /api/admin/settings` 读取当前上限及可设置范围。只修改下载上限时，向 `PATCH /api/admin/settings` 提交以下内容即可。
+
+```json
+{ "sessionDownloadMaxMiB": 3072 }
+```
+
+下载接口 `GET /api/sessions/{sessionId}/files/download` 和 `GET /api/admin/sessions/{sessionId}/download` 支持附加 `?check=1`。检查通过时返回文件数量、文件总字节数、预计 ZIP 字节数和当前上限。实际下载会再次校验。
+
+## 查看输出截断原因
+
+在 **会话管理 → 查看** 中，GIS Agent 在对应回复上方显示截断原因。管理员可点击 **下载转存正文** 单独保存 TXT 文件。没有可用文件时，界面会说明转存失败或文件不可用。
+
+| 提示 | 处理方式 |
+| --- | --- |
+| 正文超限 | 单轮正文默认最多 8 MiB。首次超过上限时，服务尝试转存此时已收到的正文并请求停止生成。回复中保留最多 8 KiB 的开头和提示。转存文件可能只是部分结果 |
+| 思考记录已截断 | 单轮思考记录默认最多 1 MiB。超过上限后停止收录思考内容，后续工具调用和正文继续处理。不另行转存思考内容 |
+| 旧版输出已截断 | 如果旧版提示中的正文字节数没有超过当时上限，无法仅凭该提示判断实际原因。仍存在且通过核验的非空转存正文可下载 |
+
+两种限制分别按 UTF-8 字节数计算。服务部署可用 `GISAGENT_MAX_ASSISTANT_MESSAGE_BYTES` 和 `GISAGENT_MAX_ASSISTANT_THOUGHT_BYTES` 覆盖默认值。原有环境变量优先于新版默认值。对于大量图层要素和完整源码，建议让 Agent 把结果写入会话目录，在回复中只列出文件路径和摘要。
+
+管理端通过 `GET /api/admin/sessions/{sessionId}/messages` 读取消息。`truncation.content` 和 `truncation.thought` 分别记录触发时的字节数和上限。`overflowAvailable` 为真时，管理员可通过 `GET /api/admin/sessions/{sessionId}/messages/{messageId}/overflow` 取得对应正文。未登录返回 401，权限不足返回 403，找不到文件返回 404，文件在校验期间变化返回 409。
 
 ## 下一页
 

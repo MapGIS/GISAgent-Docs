@@ -278,6 +278,7 @@
               "docs/auth/extensions",
               "docs/auth/model-switch",
               "docs/auth/knowledge-pdf",
+              "docs/auth/user-migration",
               "docs/auth/alipay",
               "docs/auth/membership-invoices",
               "docs/auth/contract"
@@ -289,6 +290,15 @@
             "pages": [
               "GET /api/admin/model-switch",
               "POST /api/admin/model-switch",
+              "POST /api/admin/user-migrations/exports",
+              "POST /api/admin/user-migrations/imports",
+              "GET /api/admin/user-migrations/{jobId}",
+              "GET /api/admin/user-migrations/{jobId}/download",
+              "POST /api/admin/user-migrations/{jobId}/confirm",
+              "GET /api/admin/user-migrations/targets/{userId}",
+              "GET /api/admin/user-migrations/baselines",
+              "GET /api/admin/user-migrations/receipts/{packageId}",
+              "POST /api/admin/user-migrations/receipts",
               "POST /api/marketplace/users/provision",
               "GET /api/marketplace/entitlements",
               "GET /api/marketplace/tasks",
