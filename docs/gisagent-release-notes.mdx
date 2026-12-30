@@ -1,12 +1,12 @@
 ---
 title: GISAgent 版本更新记录
-description: "GISAgent 当前版本 1.8.5；由 gisagent/CHANGELOG.md 自动生成。"
+description: "GISAgent 当前版本 1.8.7；由 gisagent/CHANGELOG.md 自动生成。"
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 自动生成。
 > 每次打包递增版本号时同步刷新；技能侧逐提交记录见 [技能详细更新日志](/docs/skills-detailed-update-log)。
 
-- 当前版本：`1.8.5`
+- 当前版本：`1.8.7`
 - 版本事实源：`/home/maptex/Code/xcsmartdatabase/gisagent/CHANGELOG.md`
 
 GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线里程碑，1.8.0 起按实际打包发布维护。下表保留各版本摘要，各版本详细提交见下方版本小节。
@@ -24,6 +24,49 @@ GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线
 | 1.8.0 | 2026-12 | 外部单点登录、公共知识库管理、跨会话记忆（`1ecb7e2`、`cc50142`、`23097f5`） |
 
 后续发布由 `scripts/release_version.py` 维护根目录 `package.json` 的补丁版本、对应锁文件、更新记录与文档站更新日志，构建时间戳由 `scripts/build-version.mjs` 生成。
+
+## 1.8.7
+
+- 发布日期：2026-12-30
+- 版本说明：自动打包递增（上一版本 `1.8.6`）。
+- 本轮提交（6 条）：
+  - `3388499` test(model-switch): 归档四内核 MS4、MS5、MS6 Docker 联合验收结果
+  - `a903b8f` test(offline): Docker 更新后复测历史图 + atlas（2/2，atlas 石家庄 1.1m）
+  - `6364bee` test(offline): Docker 更新后复测历史图 + atlas（2/2，atlas 石家庄 1.1m）
+  - `94003a5` perf(atlas): 发布 1.0.0 混淆包，优化山地街区建模与双端分帧加载
+  - `14043a1` fix(gis): 在会话预览中保存国土成果并回归五项实际操作
+  - `db3ba5f` test(land5): 用 5 条国土会话的真实数据做数据驱动集成测试
+
+<!-- release-head: db3ba5f143ffc0bad027d16cde14b9736839b9ed -->
+
+## 1.8.6
+
+- 发布日期：2026-12-29
+- 版本说明：自动打包递增（上一版本 `1.8.5`）。
+- 本轮提交（21 条）：
+  - `7c62a92` feat(connectors): 为高德站点默认服务内置加密凭据并保留个人选择
+  - `9700dbf` feat:update package.json
+  - `afa9409` test(e2e): 同步 6 个技能的 2026-12-28 更新
+  - `c001f86` feat(membership): 提供会员服务协议并验证下单前的阅读与确认流程
+  - `ece2568` test(ms6): 验证火山 Agent Plan 模型清单获取与取消导入
+  - `2c7451d` feat: authorize PLBGFW preview tasks per session and relay result downloads in GIS
+  - `99e85d1` feat(model-switch): 支持四内核目录查询并扩展 MS6 集成测试
+  - `2027ded` feat(membership): 支持支付宝主动查单补偿、每日对账与漏单告警
+  - `7a6b248` feat(home): 新增国土行业分类和五项可直接选用的业务案例
+  - `3b74d13` fix(home): 将国土分类移到应用案例末尾
+  - `96118af` feat(land): 首页模板下载、质检包交接、并发预检与会话成果链接
+  - `dfc942f` ci: 跨仓库验证国土五技能及首页路由
+  - `bdf3412` ci: 将 pip 安装指令作为单一 YAML 字符串
+  - `1cba3eb` test: 覆盖首页会话在绑定前的并发预检
+  - `97830c6` test: 增加面积异常拦截与受控环境的真实首页端到端回归
+  - `e34c7b5` ci: 串行复用国土回归缓存并显示依赖下载进度
+  - `e5b1e8d` test(offline-all): r10 全量 44 例回归（首轮 38/44 → 复测定稿 44/44）
+  - `090a0c9` test(e2e): 同步 6 个技能的 2026-12-28 更新
+  - `61f226d` test(offline-all): r10 全量 44 例回归（首轮 38/44 → 复测定稿 44/44）
+  - `e3214cb` ci: 防止 main 新推送取消排队中的跨仓验收
+  - `34c2c25` docs: 记录多仓并发推送的排队保护与验收步骤
+
+<!-- release-head: 573a8ff92ee6dad7a44d3ed5ec22f647d1066271 -->
 
 ## 1.8.5
 
