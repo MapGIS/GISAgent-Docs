@@ -27,6 +27,8 @@
 
 打包时会由 `gisagent/scripts/release_version.py` 自动调用本生成器；`gisagent/scripts/build-docker.sh`、`package-aliyun.sh` 与父仓库 `package.sh` 都会联动。父仓库 `scripts/build-agents.sh` 构建 CLI 组件后通过 `scripts/packaging/sync-release-docs.sh` 触发同一生成器。技能更新日志会列出 `known-skills.manifest` 的全部技能；`clis/` 段会列出参与 `build-agents.sh` 的 CLI 索引。CLI 自身版本不因构建而递增。
 
+联动产生变化后，`release_version.py` 会自动提交固定发布文件并推送到远端（gisagent 与 doc；推送前先 fetch/merge 远端），不会提交工作区其他改动。`GISAGENT_SKIP_AUTO_PUSH=1` 可关闭自动提交和推送。只手动执行本生成器时只刷新文档，不自动提交或推送。
+
 ## 执行命令
 
 ```bash
