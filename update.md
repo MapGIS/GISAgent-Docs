@@ -2,9 +2,9 @@
 
 ## 汇总说明
 
-- 汇总日期：2026-12-30
-- 状态截止：2026-12-30
-- 当前 GISAgent 版本：`1.8.9`
+- 汇总日期：2026-12-31
+- 状态截止：2026-12-31
+- 当前 GISAgent 版本：`1.8.10`
 - 来源文件：
   - `/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
   - `/home/maptex/Code/xcsmartdatabase/gisagent` Git log
@@ -17,13 +17,13 @@
 
 ## 更新概览
 
-- **`clis/` 持续演进**：`8` 个子仓库新增 `523` 条提交，重点集中在 `geoscan_cli、postgis_service_cli、geoscan_desktop`。
-- **`gisagent/` 继续迭代**：累计 `610` 条提交，最近更新到 `2026-12-30`。
-- **`skills/` 逐技能仓库持续演进**：`98` 个技能仓库新增 `1385` 条提交，最近更新到 `2026-12-30`。
+- **`clis/` 持续演进**：`8` 个子仓库新增 `528` 条提交，重点集中在 `geoscan_cli、postgis_service_cli、geoscan_desktop`。
+- **`gisagent/` 继续迭代**：累计 `619` 条提交，最近更新到 `2026-12-31`。
+- **`skills/` 逐技能仓库持续演进**：`99` 个技能仓库新增 `1458` 条提交，最近更新到 `2026-12-31`。
 
 ## GISAgent 版本
 
-- 当前版本：`1.8.9`
+- 当前版本：`1.8.10`
 - 版本更新记录：文档站 `/docs/gisagent-release-notes`（源文件 `/home/maptex/Code/xcsmartdatabase/doc/docs/gisagent-release-notes.mdx`）。
 
 ---
@@ -33,9 +33,9 @@
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/clis` 下各子仓库 Git log
-- 统计区间：2026-06-10 至 2026-12-30
-- 本轮共有 `8` 个子仓库发生更新，累计 `523` 条提交
-- 最近更新日期：`2026-12-30`
+- 统计区间：2026-06-10 至 2026-12-31
+- 本轮共有 `8` 个子仓库发生更新，累计 `528` 条提交
+- 最近更新日期：`2026-12-31`
 - 重点仓库：`geoscan_cli、postgis_service_cli、geoscan_desktop`
 
 ### 参与 scripts/build-agents.sh 构建的 CLI
@@ -46,15 +46,89 @@
 | CLI 仓库 | 构建组件 | 当前版本 | 本轮提交 | 最近更新 |
 | --- | --- | --- | ---: | --- |
 | `postgiscli` | postgiscli | `0.1.4` | 38 | 2026-12-15 |
-| `postgis_service_cli` | postgis-gateway | `1.9.1` | 88 | 2026-12-29 |
-| `knowledge_cli` | knowledge-mcp-http | `2.0.0` | 59 | 2026-12-30 |
+| `postgis_service_cli` | postgis-gateway | `1.9.1` | 90 | 2026-12-31 |
+| `knowledge_cli` | knowledge-mcp-http | `2.0.0` | 61 | 2026-12-31 |
 | `3dtiles_cli` | 3dtiles_cli / 内嵌 postgiscli | `0.4.22` | 29 | 2026-12-11 |
 | `geomoder_cli` | geomoder_cli / 内嵌 postgiscli | `0.1.3` | 19 | 2026-12-11 |
 | `geoscan_cli` | 内嵌 postgiscli | `3.0.0.dev0` | 211 | 2026-12-28 |
 
+### `geoscan_desktop`
+
+- 提交数：`70`，区间：`2026-08-07` 至 `2026-12-31`
+- `2026-08-07` `b7a30a5` Initial import of GeoScan Desktop 0.7
+- `2026-08-11` `6619f1a` fix: align agent workflow and desktop processing
+- `2026-08-12` `d9be7d9` fix: harden desktop agent recognition pipeline
+- `2026-09-09` `50ef881` feat: improve desktop map editing and processing workflow
+- `2026-09-26` `aaa49e1` doc: add openspec & pdf
+- `2026-09-27` `5ab9ce1` feat:add user pdf
+- `2026-09-27` `9668200` build: package licence assets and cover them with unit tests
+- `2026-09-27` `d82ddd1` docs: brand the manual pages with MapGIS
+- `2026-09-27` `0124e81` build: stop tracking the rendered manual PDF
+- `2026-09-28` `aa331f4` doc: add user manuer html
+- `2026-09-28` `c721c58` feat:add new lic mech for offline
+- `2026-09-28` `1110ef9` Merge remote-tracking branch 'origin/main'
+- `2026-11-09` `ef7a0a9` chore: sync current GeoScan source from geoscan_grok_v2
+- `2026-11-09` `9732d8d` feat:update README
+- `2026-11-10` `0d41b73` feat: package foliation CNN and add new-workspace flow
+- `2026-11-10` `c6ed18a` chore: bundle the upright foliation T-scan ONNX in the desktop spec
+- `2026-11-10` `fc349e2` feat: draw _ATTITUDE as a T aligned to dip direction
+- `2026-11-10` `cf2a307` fix: draw attitude T in black
+- `2026-11-10` `3b86107` feat: always list and centre _ATTITUDE_Anno dip numerals
+- `2026-11-10` `a37ae8e` fix: keep dip-angle numerals readable at full-map zoom
+- `2026-11-10` `6b50c34` fix: draw dip-angle numerals in plain black
+- `2026-11-10` `57dd04d` feat: copy GSL1 license code in issuer and Desktop
+- `2026-11-11` `35a1bd6` chore: collect cu_fe hardneg ONNX in the desktop spec
+- `2026-11-11` `d47b93d` feat: render MapGIS annotation subscripts on the canvas
+- `2026-11-11` `1761cd4` feat: draw copper, iron and gold point symbols at screen size
+- `2026-11-11` `ef93d66` fix: draw mineral marks as stock ellipses so Desktop does not fall back to blue dots
+- `2026-11-11` `dca3e6d` feat: draw 金(铜) as a yellow-green split disc, not a gold cross
+- `2026-11-11` `1b939ef` fix: draw Cu/Fe/Au in the view foreground, never as default blue dots
+- `2026-11-11` `5981f13` fix: log mineral-mark counts so a stale Desktop binary is obvious
+- `2026-11-11` `c5bda42` feat: add Agent review panel for post-recognition legend fixes
+- `2026-11-11` `a1253ea` merge: keep MapGIS annotation scripts on the review-agent canvas
+- `2026-11-11` `bcb56f4` fix: draw attitude symbols in black
+- `2026-11-12` `506fa0c` test: export MapCanvas for 02 area red-diff
+- `2026-11-12` `b19a329` fix: edit legend codes with @ subscript and $ superscript
+- `2026-11-13` `fbc902e` fix: log the aligned MapGIS 10 basemap path after export
+- `2026-11-15` `528b16e` feat: write the basemap into the MapGIS 10 HDB from the export dialog
+- `2026-11-16` `9313dfe` build: package GeoScanDesktopV2 as a single-file executable
+- `2026-11-16` `1dd89a1` chore(license): rotate the Ed25519 public key
+- `2026-11-16` `9d7b4cb` feat: log georef status when a workspace is opened or finished
+- `2026-11-16` `b93389a` build: package the fault-type theme templates
+- `2026-11-17` `f328fb2` feat: harden protected release tree
+- `2026-11-17` `a368ec9` docs: refine release hardening proposal and design
+- `2026-11-17` `0d233d1` docs: update release hardening specs and tasks
+- `2026-11-17` `151c052` feat: keep frozen releases machine-bound
+- `2026-11-20` `d257a9b` feat: raise frozen-release copy cost through REA hardening
+- `2026-11-24` `090990e` feat: hide kine_ribbon and license protocol constants in frozen builds
+- `2026-12-07` `87dd6e1` feat: interactive review UI for the Xinjiang bug list
+- `2026-12-08` `0d01a3c` feat: fangli grid from control points and annotation rule apply
+- `2026-12-09` `bafbb17` feat: inline OCR code editor that does not cover the map
+- `2026-12-10` `cd2d95c` fix: bundle PySide6 in protected build and close OCR editor review
+- `2026-12-10` `1e6b02f` feat: confirm legend text before locking map-label candidates
+- `2026-12-10` `f2d33a8` feat: save and confirm legend rows with map-attribute linkage
+- `2026-12-10` `5391d51` feat: mark saved legend layers trusted and improve GCP editing
+- `2026-12-10` `e404a1c` docs: mark review.html issues as closed, pending, or deferred
+- `2026-12-10` `655f3a7` feat: check and confirm geology lines before the units are cut
+- `2026-12-16` `9a975d3` feat: run button with a chain menu: CPU (default), CPU lines first, GPU
+- `2026-12-10` `5aeb7b6` feat: preview and switch the printed layers taken off the map
+- `2026-12-16` `01fa0b7` docs: openspec for contour rebuild, contour heights and the DEM
+- `2026-12-16` `336d9a1` feat: review spot heights, contours and the interval; trusted tags and a DEM layer
+- `2026-12-16` `a9c3e9e` ci: test the desktop with geoscan_cli checked out beside it
+- `2026-12-21` `258e13f` feat:add contour module
+- `2026-12-21` `30586da` Merge remote-tracking branch 'origin/feat/confirm-lines-before-watershed-2'
+- `2026-12-22` `ea7a5c1` feat: the geology line table shows the layer that was opened
+- `2026-12-22` `e76313e` feat: review contour joins and faint ink against the scan in the desktop queue
+- `2026-12-22` `e757732` feat: benchmark PP-OCRv6 and Pix2Text on geological map codes
+- `2026-12-23` `f8e8235` feat: 还原高程点原图样式并支持手动定位和等高线注记显隐
+- `2026-12-23` `ba0053c` feat: 在桌面复核地质代号的 LaTeX 重读与规则候选
+- `2026-12-26` `01764e9` docs: 记录等高线单端追踪、遮挡恢复和 02 图验证结果
+- `2026-12-28` `f4f0801` feat: 支持生成和对照文字净化底图，记录 02 图核查结果
+- `2026-12-31` `5cafdfa` feat: 结合文字像素、公式排版和本图图例增强地质代号重读
+
 ### `knowledge_cli`
 
-- 提交数：`59`，区间：`2026-06-11` 至 `2026-12-30`
+- 提交数：`61`，区间：`2026-06-11` 至 `2026-12-31`
 - `2026-06-11` `4096016` feat: refine knowledge graph g6 rendering
 - `2026-06-14` `6e6c364` chore: sync workspace changes
 - `2026-06-14` `1fa1675` chore: sync workspace changes
@@ -114,10 +188,12 @@
 - `2026-12-24` `d6ae1be` feat(knowledge): 按文档复用分片会话，保留规则回退及检索结果原始格式
 - `2026-12-24` `9bf55a0` test(knowledge): 运行时验证加载部署包的知识源配置
 - `2026-12-30` `3c016fb` feat(knowledge): 合并国土资料，按年度和页码索引法规与变更调查原文
+- `2026-12-31` `f033064` feat(knowledge): 合并自然资源与国土知识库，补充法规原文及业务问答
+- `2026-12-31` `e2b0ed4` feat(knowledge): 扩充国土调查、用地审批与生态修复资料及繁简体检索测试
 
 ### `postgis_service_cli`
 
-- 提交数：`88`，区间：`2026-06-10` 至 `2026-12-29`
+- 提交数：`90`，区间：`2026-06-10` 至 `2026-12-31`
 - `2026-06-10` `61b5899` env:fix docker var
 - `2026-06-11` `f235ec9` Refine MapLibre gateway style guidance
 - `2026-06-11` `5b774a4` docs: update postgis service skill sprite path
@@ -206,6 +282,8 @@
 - `2026-12-29` `8c30dec` feat(ogc): 在主站支持 WMS 和 OGC API Maps 多图层叠加
 - `2026-12-29` `04d9020` feat(ogc): 增加服务目录分页、图层定位、SLD 样式编辑和全量巡检
 - `2026-12-29` `9538a40` perf(features): 优化大型 PostGIS 要素分页与 WFS 计数
+- `2026-12-31` `7bc222d` fix(ogc): 修复空间查询坐标系并优化大图层首查与栅格金字塔
+- `2026-12-31` `c9e2cbe` fix(ogc): 改善大图层取样、海图缩放和跨服务地图预览
 
 ### `geoscan_cli`
 
@@ -422,79 +500,6 @@
 - `2026-12-26` `cd74dc1` feat: 沿原图棕墨追踪等高线末段并恢复遮挡处接缝
 - `2026-12-28` `b858267` feat: 分割地质图文字笔画并保护线条和符号，另存净化底图
 
-### `geoscan_desktop`
-
-- 提交数：`69`，区间：`2026-08-07` 至 `2026-12-28`
-- `2026-08-07` `b7a30a5` Initial import of GeoScan Desktop 0.7
-- `2026-08-11` `6619f1a` fix: align agent workflow and desktop processing
-- `2026-08-12` `d9be7d9` fix: harden desktop agent recognition pipeline
-- `2026-09-09` `50ef881` feat: improve desktop map editing and processing workflow
-- `2026-09-26` `aaa49e1` doc: add openspec & pdf
-- `2026-09-27` `5ab9ce1` feat:add user pdf
-- `2026-09-27` `9668200` build: package licence assets and cover them with unit tests
-- `2026-09-27` `d82ddd1` docs: brand the manual pages with MapGIS
-- `2026-09-27` `0124e81` build: stop tracking the rendered manual PDF
-- `2026-09-28` `aa331f4` doc: add user manuer html
-- `2026-09-28` `c721c58` feat:add new lic mech for offline
-- `2026-09-28` `1110ef9` Merge remote-tracking branch 'origin/main'
-- `2026-11-09` `ef7a0a9` chore: sync current GeoScan source from geoscan_grok_v2
-- `2026-11-09` `9732d8d` feat:update README
-- `2026-11-10` `0d41b73` feat: package foliation CNN and add new-workspace flow
-- `2026-11-10` `c6ed18a` chore: bundle the upright foliation T-scan ONNX in the desktop spec
-- `2026-11-10` `fc349e2` feat: draw _ATTITUDE as a T aligned to dip direction
-- `2026-11-10` `cf2a307` fix: draw attitude T in black
-- `2026-11-10` `3b86107` feat: always list and centre _ATTITUDE_Anno dip numerals
-- `2026-11-10` `a37ae8e` fix: keep dip-angle numerals readable at full-map zoom
-- `2026-11-10` `6b50c34` fix: draw dip-angle numerals in plain black
-- `2026-11-10` `57dd04d` feat: copy GSL1 license code in issuer and Desktop
-- `2026-11-11` `35a1bd6` chore: collect cu_fe hardneg ONNX in the desktop spec
-- `2026-11-11` `d47b93d` feat: render MapGIS annotation subscripts on the canvas
-- `2026-11-11` `1761cd4` feat: draw copper, iron and gold point symbols at screen size
-- `2026-11-11` `ef93d66` fix: draw mineral marks as stock ellipses so Desktop does not fall back to blue dots
-- `2026-11-11` `dca3e6d` feat: draw 金(铜) as a yellow-green split disc, not a gold cross
-- `2026-11-11` `1b939ef` fix: draw Cu/Fe/Au in the view foreground, never as default blue dots
-- `2026-11-11` `5981f13` fix: log mineral-mark counts so a stale Desktop binary is obvious
-- `2026-11-11` `c5bda42` feat: add Agent review panel for post-recognition legend fixes
-- `2026-11-11` `a1253ea` merge: keep MapGIS annotation scripts on the review-agent canvas
-- `2026-11-11` `bcb56f4` fix: draw attitude symbols in black
-- `2026-11-12` `506fa0c` test: export MapCanvas for 02 area red-diff
-- `2026-11-12` `b19a329` fix: edit legend codes with @ subscript and $ superscript
-- `2026-11-13` `fbc902e` fix: log the aligned MapGIS 10 basemap path after export
-- `2026-11-15` `528b16e` feat: write the basemap into the MapGIS 10 HDB from the export dialog
-- `2026-11-16` `9313dfe` build: package GeoScanDesktopV2 as a single-file executable
-- `2026-11-16` `1dd89a1` chore(license): rotate the Ed25519 public key
-- `2026-11-16` `9d7b4cb` feat: log georef status when a workspace is opened or finished
-- `2026-11-16` `b93389a` build: package the fault-type theme templates
-- `2026-11-17` `f328fb2` feat: harden protected release tree
-- `2026-11-17` `a368ec9` docs: refine release hardening proposal and design
-- `2026-11-17` `0d233d1` docs: update release hardening specs and tasks
-- `2026-11-17` `151c052` feat: keep frozen releases machine-bound
-- `2026-11-20` `d257a9b` feat: raise frozen-release copy cost through REA hardening
-- `2026-11-24` `090990e` feat: hide kine_ribbon and license protocol constants in frozen builds
-- `2026-12-07` `87dd6e1` feat: interactive review UI for the Xinjiang bug list
-- `2026-12-08` `0d01a3c` feat: fangli grid from control points and annotation rule apply
-- `2026-12-09` `bafbb17` feat: inline OCR code editor that does not cover the map
-- `2026-12-10` `cd2d95c` fix: bundle PySide6 in protected build and close OCR editor review
-- `2026-12-10` `1e6b02f` feat: confirm legend text before locking map-label candidates
-- `2026-12-10` `f2d33a8` feat: save and confirm legend rows with map-attribute linkage
-- `2026-12-10` `5391d51` feat: mark saved legend layers trusted and improve GCP editing
-- `2026-12-10` `e404a1c` docs: mark review.html issues as closed, pending, or deferred
-- `2026-12-10` `655f3a7` feat: check and confirm geology lines before the units are cut
-- `2026-12-16` `9a975d3` feat: run button with a chain menu: CPU (default), CPU lines first, GPU
-- `2026-12-10` `5aeb7b6` feat: preview and switch the printed layers taken off the map
-- `2026-12-16` `01fa0b7` docs: openspec for contour rebuild, contour heights and the DEM
-- `2026-12-16` `336d9a1` feat: review spot heights, contours and the interval; trusted tags and a DEM layer
-- `2026-12-16` `a9c3e9e` ci: test the desktop with geoscan_cli checked out beside it
-- `2026-12-21` `258e13f` feat:add contour module
-- `2026-12-21` `30586da` Merge remote-tracking branch 'origin/feat/confirm-lines-before-watershed-2'
-- `2026-12-22` `ea7a5c1` feat: the geology line table shows the layer that was opened
-- `2026-12-22` `e76313e` feat: review contour joins and faint ink against the scan in the desktop queue
-- `2026-12-22` `e757732` feat: benchmark PP-OCRv6 and Pix2Text on geological map codes
-- `2026-12-23` `f8e8235` feat: 还原高程点原图样式并支持手动定位和等高线注记显隐
-- `2026-12-23` `ba0053c` feat: 在桌面复核地质代号的 LaTeX 重读与规则候选
-- `2026-12-26` `01764e9` docs: 记录等高线单端追踪、遮挡恢复和 02 图验证结果
-- `2026-12-28` `f4f0801` feat: 支持生成和对照文字净化底图，记录 02 图核查结果
-
 ### `postgiscli`
 
 - 提交数：`38`，区间：`2026-06-29` 至 `2026-12-15`
@@ -613,9 +618,9 @@
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/gisagent` Git log
-- 统计区间：2026-06-10 至 2026-12-30
-- 本轮累计 `610` 条提交
-- 最近更新日期：`2026-12-30`
+- 统计区间：2026-06-10 至 2026-12-31
+- 本轮累计 `619` 条提交
+- 最近更新日期：`2026-12-31`
 
 ### 提交列表
 
@@ -1229,6 +1234,15 @@
 - `2026-12-30` `1d0d550` chore(release): 发布 1.8.7
 - `2026-12-30` `8d8a161` feat:add e2e test for offline test
 - `2026-12-30` `450c7e2` chore(release): 发布 1.8.9
+- `2026-12-30` `7f2b62a` feat(release): 自动提交并推送版本与文档更新
+- `2026-12-31` `277b07a` gis-home: 商圈案例改为 POI 三维热力图，首屏突出彩色热力峰
+- `2026-12-31` `5edce04` gis-home: 精简应用案例、精选作品和备用首页的提示词
+- `2026-12-31` `53139ac` gis-home: 突出三维通勤等时圈，精简杭州武林广场案例提示词
+- `2026-12-31` `88bfeab` gis-home: 三维通勤等时圈提示词改为 5、10、15 分钟三档
+- `2026-12-31` `9f41a6f` gis-home: 新增中国历史时空地图案例，以秦朝时间轴联动疆域与战役推演
+- `2026-12-31` `2c582b2` feat(atlas): 发布 1.0.0 混淆包，更新双端材质、山地路网、桥隧通行和单轨支撑
+- `2026-12-31` `75b5004` gis-home: 用饼图、堆叠柱和三维专题图展示统计案例，精简两条提示词
+- `2026-12-31` `e189215` chore(release): 发布 1.8.10
 
 
 ## skills/
@@ -1236,25 +1250,64 @@
 ### 本轮状态
 
 - 来源：`/home/maptex/Code/xcsmartdatabase/skills` 下各技能独立仓库 Git log（GitLab `xcsmartdatabase/skills` subgroup 清单：`known-skills.manifest`）
-- 统计区间：2026-06-10 至 2026-12-30
-- 本轮共有 `98` 个技能仓库发生更新，累计 `1385` 条提交
-- subgroup 清单共 `98` 个技能，其余 `0` 个在区间内无提交
-- 最近更新日期：`2026-12-30`
+- 统计区间：2026-06-10 至 2026-12-31
+- 本轮共有 `99` 个技能仓库发生更新，累计 `1458` 条提交
+- subgroup 清单共 `99` 个技能，其余 `0` 个在区间内无提交
+- 最近更新日期：`2026-12-31`
 - 重点仓库：`maplibre-common、tianditu-1m-atlas、gaussian-earth`
 - 不在 subgroup 清单内的本地缓存目录（不计入统计，不参与 `skillpacks/mapviz-skills/` 提升）：`agent-orchestration-improve-agent`、`evolution`、`mapgis10-java-skills`、`postgis-3dtiles`、`ui-ux-pro-max-skill`
 
 ### 全部技能更新索引
 
-- subgroup 清单共 `98` 个技能，以下全部列出；逐提交明细见各技能小节。
+- subgroup 清单共 `99` 个技能，以下全部列出；逐提交明细见各技能小节。
 
 | 技能 | 本轮提交 | 最近更新 | 更新日志 |
 | --- | ---: | --- | --- |
+| `3d-building-map` | 28 | 2026-12-31 | 见下文 |
+| `air-quality-map` | 4 | 2026-12-31 | 见下文 |
+| `atlas-earth` | 32 | 2026-12-31 | 见下文 |
+| `atlas-roam` | 7 | 2026-12-31 | 见下文 |
+| `biodiversity-map` | 19 | 2026-12-31 | 见下文 |
+| `cesium-common` | 22 | 2026-12-31 | 见下文 |
+| `change-detection-map` | 20 | 2026-12-31 | 见下文 |
+| `china-historical-map` | 15 | 2026-12-31 | 见下文 |
+| `chinese-history-atlas` | 1 | 2026-12-31 | 见下文 |
+| `chinese-painting-map` | 32 | 2026-12-31 | 见下文 |
+| `city-isochrone-map` | 20 | 2026-12-31 | 见下文 |
+| `classic-hiking-route-map` | 25 | 2026-12-31 | 见下文 |
+| `community-life-circle-map` | 6 | 2026-12-31 | 见下文 |
+| `disaster-event-brief-map` | 4 | 2026-12-31 | 见下文 |
+| `earthquake-realtime-map` | 20 | 2026-12-31 | 见下文 |
+| `emergency-coverage-map` | 7 | 2026-12-31 | 见下文 |
+| `eonet-event-map` | 23 | 2026-12-31 | 见下文 |
+| `flight-tracker-map` | 24 | 2026-12-31 | 见下文 |
+| `geohazard-susceptibility-map` | 4 | 2026-12-31 | 见下文 |
+| `maplibre-common` | 77 | 2026-12-31 | 见下文 |
+| `nightlight-map` | 17 | 2026-12-31 | 见下文 |
+| `nowcasting-map` | 16 | 2026-12-31 | 见下文 |
+| `openmeteo-contour-forecast-map` | 29 | 2026-12-31 | 见下文 |
+| `osint-command-dashboard` | 17 | 2026-12-31 | 见下文 |
+| `poi-heatmap-map` | 19 | 2026-12-31 | 见下文 |
+| `protected-area-map` | 26 | 2026-12-31 | 见下文 |
+| `retail-site-selection-map` | 8 | 2026-12-31 | 见下文 |
+| `route-navigation` | 17 | 2026-12-31 | 见下文 |
+| `satellite-tracker-map` | 13 | 2026-12-31 | 见下文 |
+| `sea-level-rise-map` | 12 | 2026-12-31 | 见下文 |
+| `self-driving-escape-map` | 17 | 2026-12-31 | 见下文 |
+| `shipping-ais-map` | 20 | 2026-12-31 | 见下文 |
+| `space-weather-aurora-map` | 12 | 2026-12-31 | 见下文 |
+| `stac-browser-map` | 21 | 2026-12-31 | 见下文 |
+| `statistical-thematic-map` | 25 | 2026-12-31 | 见下文 |
+| `storymap-template` | 18 | 2026-12-31 | 见下文 |
+| `tide-gauge-map` | 22 | 2026-12-31 | 见下文 |
+| `tourist-attraction-map` | 21 | 2026-12-31 | 见下文 |
+| `typhoon-track-map` | 18 | 2026-12-31 | 见下文 |
+| `urban-flood-map` | 5 | 2026-12-31 | 见下文 |
+| `watershed-hydrology-map` | 5 | 2026-12-31 | 见下文 |
+| `weather-visualization-map` | 15 | 2026-12-31 | 见下文 |
 | `urban-spatial-monitoring` | 1 | 2026-12-30 | 见下文 |
 | `bdc-registration-tables` | 8 | 2026-12-29 | 见下文 |
-| `cesium-common` | 21 | 2026-12-29 | 见下文 |
-| `city-isochrone-map` | 15 | 2026-12-29 | 见下文 |
 | `mapgis-land-change-batch` | 37 | 2026-12-29 | 见下文 |
-| `maplibre-common` | 75 | 2026-12-29 | 见下文 |
 | `sld-admin-boundary` | 2 | 2026-12-29 | 见下文 |
 | `sld-dem-terrain` | 3 | 2026-12-29 | 见下文 |
 | `sld-municipal-facilities` | 14 | 2026-12-29 | 见下文 |
@@ -1268,11 +1321,7 @@
 | `zongditu-image-check` | 8 | 2026-12-29 | 见下文 |
 | `zongditu-ownership-map` | 18 | 2026-12-29 | 见下文 |
 | `atlas-cinema` | 2 | 2026-12-27 | 见下文 |
-| `atlas-earth` | 30 | 2026-12-27 | 见下文 |
-| `atlas-roam` | 6 | 2026-12-27 | 见下文 |
 | `city-sandbox-map` | 5 | 2026-12-27 | 见下文 |
-| `change-detection-map` | 17 | 2026-12-26 | 见下文 |
-| `chinese-painting-map` | 31 | 2026-12-25 | 见下文 |
 | `citywalk-route-map` | 9 | 2026-12-25 | 见下文 |
 | `map-poster-maker` | 23 | 2026-12-25 | 见下文 |
 | `stylized-3d-city-map` | 23 | 2026-12-25 | 见下文 |
@@ -1280,94 +1329,153 @@
 | `tianditu-geocoder` | 18 | 2026-12-25 | 见下文 |
 | `vector-map-designer` | 2 | 2026-12-25 | 见下文 |
 | `cobalt-mine-map` | 31 | 2026-12-24 | 见下文 |
-| `community-life-circle-map` | 5 | 2026-12-24 | 见下文 |
-| `emergency-coverage-map` | 5 | 2026-12-24 | 见下文 |
-| `statistical-thematic-map` | 23 | 2026-12-24 | 见下文 |
-| `tide-gauge-map` | 20 | 2026-12-24 | 见下文 |
 | `transit-road-coverage-map` | 3 | 2026-12-24 | 见下文 |
-| `storymap-template` | 15 | 2026-12-23 | 见下文 |
 | `carbon-storage-map` | 1 | 2026-12-22 | 见下文 |
 | `drought-monitor-map` | 1 | 2026-12-22 | 见下文 |
-| `tourist-attraction-map` | 20 | 2026-12-22 | 见下文 |
 | `wind-solar-siting-map` | 1 | 2026-12-22 | 见下文 |
-| `disaster-event-brief-map` | 3 | 2026-12-18 | 见下文 |
 | `figure-trajectory-map` | 3 | 2026-12-17 | 见下文 |
-| `3d-building-map` | 25 | 2026-12-16 | 见下文 |
-| `classic-hiking-route-map` | 23 | 2026-12-16 | 见下文 |
 | `diorama-city-map` | 25 | 2026-12-16 | 见下文 |
-| `flight-tracker-map` | 23 | 2026-12-16 | 见下文 |
-| `poi-heatmap-map` | 17 | 2026-12-16 | 见下文 |
 | `population-hex-3d-map` | 4 | 2026-12-16 | 见下文 |
-| `protected-area-map` | 23 | 2026-12-16 | 见下文 |
 | `arnis-earth` | 18 | 2026-12-15 | 见下文 |
 | `dual-evaluation-map` | 2 | 2026-12-15 | 见下文 |
 | `earth-embedding-search` | 1 | 2026-12-15 | 见下文 |
 | `water-change-map` | 1 | 2026-12-15 | 见下文 |
 | `3d-terrain-map` | 21 | 2026-12-14 | 见下文 |
-| `china-historical-map` | 13 | 2026-12-14 | 见下文 |
-| `earthquake-realtime-map` | 19 | 2026-12-14 | 见下文 |
-| `eonet-event-map` | 21 | 2026-12-14 | 见下文 |
 | `ndvi-vegetation-map` | 16 | 2026-12-14 | 见下文 |
-| `nightlight-map` | 16 | 2026-12-14 | 见下文 |
-| `nowcasting-map` | 15 | 2026-12-14 | 见下文 |
-| `openmeteo-contour-forecast-map` | 27 | 2026-12-14 | 见下文 |
 | `postgis-poi-address` | 10 | 2026-12-14 | 见下文 |
-| `route-navigation` | 16 | 2026-12-14 | 见下文 |
-| `shipping-ais-map` | 18 | 2026-12-14 | 见下文 |
-| `stac-browser-map` | 20 | 2026-12-14 | 见下文 |
-| `biodiversity-map` | 18 | 2026-12-13 | 见下文 |
 | `china-airport-map` | 15 | 2026-12-13 | 见下文 |
 | `china-metro-map` | 14 | 2026-12-13 | 见下文 |
 | `coral-reef-map` | 19 | 2026-12-13 | 见下文 |
 | `energy-facility-map` | 12 | 2026-12-13 | 见下文 |
 | `fishing-zone-map` | 19 | 2026-12-13 | 见下文 |
 | `ocean-current-map` | 18 | 2026-12-13 | 见下文 |
-| `osint-command-dashboard` | 14 | 2026-12-13 | 见下文 |
 | `personal-footprint-map` | 19 | 2026-12-13 | 见下文 |
-| `satellite-tracker-map` | 12 | 2026-12-13 | 见下文 |
-| `self-driving-escape-map` | 16 | 2026-12-13 | 见下文 |
-| `space-weather-aurora-map` | 11 | 2026-12-13 | 见下文 |
 | `submarine-cable-map` | 10 | 2026-12-13 | 见下文 |
 | `tourism-heatmap` | 17 | 2026-12-13 | 见下文 |
-| `typhoon-track-map` | 17 | 2026-12-13 | 见下文 |
-| `weather-visualization-map` | 13 | 2026-12-13 | 见下文 |
 | `soil-erosion-map` | 3 | 2026-12-11 | 见下文 |
-| `air-quality-map` | 2 | 2026-12-10 | 见下文 |
 | `gaussian-earth` | 56 | 2026-12-10 | 见下文 |
-| `geohazard-susceptibility-map` | 2 | 2026-12-10 | 见下文 |
-| `retail-site-selection-map` | 5 | 2026-12-10 | 见下文 |
 | `rooftop-pv-map` | 2 | 2026-12-10 | 见下文 |
-| `sea-level-rise-map` | 11 | 2026-12-10 | 见下文 |
 | `space-syntax-map` | 3 | 2026-12-10 | 见下文 |
 | `sunlight-shadow-map` | 3 | 2026-12-10 | 见下文 |
 | `tod-station-map` | 4 | 2026-12-10 | 见下文 |
 | `urban-expansion-map` | 2 | 2026-12-10 | 见下文 |
-| `urban-flood-map` | 4 | 2026-12-10 | 见下文 |
 | `urban-heat-island-map` | 3 | 2026-12-10 | 见下文 |
-| `watershed-hydrology-map` | 3 | 2026-12-10 | 见下文 |
 | `self-improving-agent` | 1 | 2026-12-04 | 见下文 |
 | `spatial-analysis` | 3 | 2026-12-04 | 见下文 |
 
-### `urban-spatial-monitoring`
+### `3d-building-map`
 
-- 提交数：`1`，区间：`2026-12-30` 至 `2026-12-30`
-- `2026-12-30` `a14dddc` feat: 新增城市国土空间监测质检与三维漫游技能
+- 提交数：`28`，区间：`2026-06-17` 至 `2026-12-31`
+- `2026-06-17` `076a97f` 避免路径错误
+- `2026-06-17` `474cd4c` Merge branch 'main' of http://code.maptex.top/xcsmartdatabase/skills/3d-building-map
+- `2026-06-18` `45de01a` 从maplibre-common获取脚本
+- `2026-09-22` `12ed03b` feat: load map engines from GIS Agent /lib
+- `2026-10-21` `5f12df1` Improve building parts and roof rendering
+- `2026-10-22` `1b35724` feat: sculpt WFC landmark and color/query by parent building
+- `2026-10-26` `412c810` chore: use MapLibre 5.24.0
+- `2026-10-27` `5aa3dc6` Match Atlas building shapes with real roof meshes
+- `2026-10-27` `6a7c4a2` Merge origin/main: adopt MapLibre 5.24.0, keep Atlas-aligned modeling
+- `2026-10-30` `d7ec4d0` fix: harden network, escaping
+- `2026-11-20` `df18219` sync: unify Tianditu tk source and docs for 3d-building-map
+- `2026-12-04` `e151ca2` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `6a9540f` chore: align with the skill authoring standard
+- `2026-12-04` `a44b719` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `8281e15` Overpass 全部失败时自动改用 Overture 建筑；去掉嵌套重试
+- `2026-12-05` `0376ebd` 改用 maplibre-common 的 overpassQuery 与 Overture 转换
+- `2026-12-05` `bf9323f` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `8ca5e12` 压缩 description 到 420 字节内
+- `2026-12-06` `249c0d6` 3d-building-map：--place 一步完成定位、取建筑、出页
+- `2026-12-06` `5cc656a` fix(offline): no empty page on 0 buildings; Overpass snapshot via net.mjs
+- `2026-12-10` `a100206` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-11` `be20767` 离线优先从库内 overture_cn_city.buildings 取建筑
+- `2026-12-13` `0a76fa2` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `fdd454a` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-16` `a4d21b6` --source auto 改为先 Overture 建筑，取不到再 Overpass
+- `2026-12-31` `3a9e3eb` feat(offline): resolve building footprints locally and label height estimates
+- `2026-12-31` `31ce5f6` feat(offline): use graded building heights for Shenzhen Futian and label estimates
+- `2026-12-31` `0a5cd8a` feat(offline): validate building archive pairs and label Shenzhen floor estimates
 
-### `bdc-registration-tables`
+### `air-quality-map`
 
-- 提交数：`8`，区间：`2026-12-24` 至 `2026-12-29`
-- `2026-12-24` `771c9fd` feat: add BDC registration table validation and multi-village merge for GISAgent Docker sessions
-- `2026-12-24` `962c8b8` feat: generate and validate five BDC registration sheets from template rules in GISAgent V2.0
-- `2026-12-24` `02a474f` feat: support Simplified and Traditional Chinese in BDC extraction, merge and reports (V2.1)
-- `2026-12-24` `5bd4a47` test: compare Chinese report modes across check, merge and extraction in isolated sessions
-- `2026-12-25` `e27b6eb` feat: 更新不动产入库表自动生成与核查的简繁名称与分类
-- `2026-12-29` `ea5d9a3` feat: 提供标准五表模板、缺房屋提示及实测面积格式检查
-- `2026-12-29` `21f234b` ci: 自动触发国土五技能跨仓回归并等待验收结果
-- `2026-12-29` `4cda893` ci: 隔离上游默认变量，仅传入技能名与提交 SHA
+- 提交数：`4`，区间：`2026-12-07` 至 `2026-12-31`
+- `2026-12-07` `825ceb9` feat: 空气质量实时与预报地图（CAMS / Open-Meteo，按 HJ 633—2026 实时报算 AQI）
+- `2026-12-10` `53f9707` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-31` `9bf8dbb` fix(offline): use matching CAMS snapshots and local administrative boundaries
+- `2026-12-31` `e1586e5` fix(offline): select a complete CAMS batch and label its time window
+
+### `atlas-earth`
+
+- 提交数：`32`，区间：`2026-10-21` 至 `2026-12-31`
+- `2026-10-21` `9e8765f` Initial commit
+- `2026-10-21` `ebf8438` Add atlas-earth skill
+- `2026-10-22` `131db87` Simplify atlas-earth skill wording.
+- `2026-10-22` `5c87c5c` Add polygon clip support for atlas-earth skill.
+- `2026-10-23` `467dde7` Add building replacement, atlas-style GLB notes, and clip vendor.
+- `2026-10-28` `0bb4106` fix: refresh explorer bundle with corrected Tiananmen Square coordinates
+- `2026-11-20` `3f917a6` sync: unify Tianditu tk source and docs for atlas-earth
+- `2026-11-30` `67f54ae` fix: resolve Overture release at runtime instead of hardcoding 2026-09-23.1
+- `2026-11-30` `a21bd00` fix: let the atlas engine resolve the Overture release, drop page-level workarounds
+- `2026-12-04` `b7c88eb` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-05` `f714f04` 探索页会自动加载广州塔城市场景：未指定城市时只交付 atlas.html，不自选城市、不读打包 JS
+- `2026-12-05` `fb30bb0` publish-explorer 经软链接调用时也能识别为主程序
+- `2026-12-06` `3e76431` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `791a10a` 新增 --place：内置城市表（含中文别名）优先，再用天地图定位；城市表移到 place.mjs 供两个脚本共用
+- `2026-12-07` `9ced54a` atlas-render：--place 与 --bbox 同给时相机不再落到陆家嘴
+- `2026-12-08` `ad5f1ea` api.md：补充 atlas 图层接口（data.* 真实数据建模 / effect.* 附加效果）与 setSeason
+- `2026-12-08` `0928911` Explorer: replace scene card images with haze-free shots
+- `2026-12-10` `7da6ebb` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `d36dd1a` feat: GISAGENT_OFFLINE_DATA 时走网关河北 Overture PMTiles
+- `2026-12-14` `68b8366` docs: 离线河北 PMTiles，内置石家庄城市点
+- `2026-12-15` `018bef4` fix(offline): 离线锁（/proc/1 兜底），子进程改 env 仍走 local:hebei
+- `2026-12-15` `f28a0c0` feat(offline): Cesium 底图离线走网关 gaode_vec
+- `2026-12-25` `fda2dfe` feat: 接入 Atlas 1.0.0 双后端与离线城市数据，保留区域网关和地球探索
+- `2026-12-25` `a559da4` feat(ui): 统一 Atlas 环境面板与昼夜演示，优化地球多尺度浏览和城市工具
+- `2026-12-26` `429cb24` feat(atlas-earth): 更新八城地标探索卡片实景截图
+- `2026-12-26` `8cc8a7d` feat(atlas-earth): 全球探索起步，重整环境、图层、镜头工具及分档加载诊断
+- `2026-12-26` `b20d6d2` feat(atlas-earth): 接入 23.8 实时探索页，更新天地图配置和自适应加载诊断
+- `2026-12-27` `c483c08` chore(atlas-earth): 更新广州塔与海心桥夕照探索卡片
+- `2026-12-27` `d9da214` feat(atlas-earth): 适配 23.9 探索页，校准广州塔全景并增加海心桥与海心沙搜索镜头
+- `2026-12-27` `94d902b` feat(atlas-earth): 支持电影画质与离线街区 DEM 平滑插值
+- `2026-12-31` `d7bcb11` fix(offline): select Atlas city archives by shared PMTiles coverage
+- `2026-12-31` `82bdd65` feat(atlas-earth): 离线街区合并 Overture 商户与 OSM 补充数据，保留网关选包
+
+### `atlas-roam`
+
+- 提交数：`7`，区间：`2026-12-15` 至 `2026-12-31`
+- `2026-12-15` `c14895d` 新增 atlas-roam 技能：真实城市自由漫游
+- `2026-12-15` `9240bcc` 灯光秀文字从用户提示词里取，支持中文；修正页面配置的 < 转义
+- `2026-12-25` `ae93480` feat: 使用 Atlas 1.0.0 统一离线漫游、驾驶、飞行与灯光秀
+- `2026-12-25` `a8a70e8` feat(ui): 优化漫游模式切换、驾驶仪表、高架高度提示和操作指南
+- `2026-12-26` `5492aea` feat(roam): 城市总览与道路落点、步行双视角、二维导航及单次无人机灯光秀
+- `2026-12-27` `1aa7cea` feat(atlas-roam): 接入驾驶舱、漫游模式快捷切换与楼梯定位
+- `2026-12-31` `377b6dc` feat(roam): 更新驾驶导航、动态车道导引和立交隧道高程提示
+
+### `biodiversity-map`
+
+- 提交数：`19`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `85acdd3` 从maplibre-common获取脚本
+- `2026-09-22` `413822e` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `1a5bfb3` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `743c232` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `150f661` chore: use MapLibre 5.24.0
+- `2026-10-27` `c91d8df` sync: update biodiversity-map from local skills
+- `2026-10-27` `fb8205a` Revert "sync: update biodiversity-map from local skills"
+- `2026-10-27` `a4bf6aa` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `1a80bf9` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `0ef6fe9` fix: harden network, startup, escaping; use MapLibre 5.24.0
+- `2026-11-20` `94ef948` sync: unify Tianditu tk source and docs for biodiversity-map
+- `2026-12-04` `44175b2` chore: align with the skill authoring standard
+- `2026-12-04` `a3b28ca` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `bdc913b` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-06` `03a3281` biodiversity-map：中文名直查、自动标题视角、修复 3D、打印摘要
+- `2026-12-10` `53eee80` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `194d173` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `d996773` merge: 合并离线底图与 GBIF 快照（offline-r4-20261213）
+- `2026-12-31` `5d7bbb6` feat(offline): add species from paired GBIF snapshot records
 
 ### `cesium-common`
 
-- 提交数：`21`，区间：`2026-06-24` 至 `2026-12-29`
+- 提交数：`22`，区间：`2026-06-24` 至 `2026-12-31`
 - `2026-06-24` `2ce08a7` Add cesium common skill
 - `2026-06-24` `e9735ae` Fix Cesium Tianditu subdomain guidance
 - `2026-06-24` `e903288` Refine Tianditu guidance wording
@@ -1389,10 +1497,95 @@
 - `2026-12-10` `31bc9b7` SKILL.md：补样式表达式踩坑（color() 只收 CSS 字符串、rgba 用 0–255、比较只能 ===、conditions 要兜底）
 - `2026-12-10` `c28478c` 技能文档去掉开发 / 测试 / 决策时间的日期
 - `2026-12-29` `7591e94` feat: 为 SLD 专题提供 Cesium 联动场景、政区浮雕与动态泛光
+- `2026-12-31` `8ca16e9` feat(offline): provide Cesium imagery from the configured GIS gateway
+
+### `change-detection-map`
+
+- 提交数：`20`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `43b8a38` 从maplibre-common获取脚本
+- `2026-09-22` `db6ec1b` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `00448e1` chore: use MapLibre 5.24.0
+- `2026-10-27` `7528703` sync: update change-detection-map from local skills
+- `2026-10-30` `857e77b` fix: harden startup; use MapLibre 5.24.0
+- `2026-11-20` `0a9b586` sync: unify Tianditu tk source and docs for change-detection-map
+- `2026-12-04` `5ef35b5` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `a4d5783` chore: align with the skill authoring standard
+- `2026-12-04` `fd710cd` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `59aae3f` feat: 内置 Esri Wayback 期次，按当地拍摄日期选两期影像
+- `2026-12-05` `5bfaf1f` 压缩 description 到 420 字节内
+- `2026-12-06` `d006a55` 补“已找到的数据来源”小节（skills-lint G3）
+- `2026-12-07` `edf6849` fix: 期次目录移出 assets/data，缺失时联网读 Esri 配置兜底
+- `2026-12-10` `03aa5a8` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `46a53ab` feat(offline): 双时相影像改走网关 Wayback 河北快照
+- `2026-12-26` `d7fc44e` 支持 Sentinel-2、NASA GIBS 免密钥双时相对比及国内影像源配置
+- `2026-12-26` `a2e3664` 默认使用 Sentinel-2 对比两期影像，仅显式选择时使用 Wayback
+- `2026-12-31` `0fb967f` feat(offline): render matching Sentinel-2 clips for two-date comparisons
+- `2026-12-31` `7e49f99` fix(offline): pair Shijiazhuang Sentinel-2 clips and mask invalid pixels across dates
+- `2026-12-31` `070c977` feat(offline): pair Sentinel clips by data root and add Shijiazhuang Landsat indices
+
+### `china-historical-map`
+
+- 提交数：`15`，区间：`2026-08-07` 至 `2026-12-31`
+- `2026-08-07` `4eceb0d` Initial china historical map skill
+- `2026-09-22` `36fa7db` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `860c8db` chore: use MapLibre 5.24.0
+- `2026-10-27` `f8a6f0f` sync: update china-historical-map from local skills
+- `2026-10-30` `5d33d15` fix: harden network, startup; use MapLibre 5.24.0
+- `2026-12-04` `993e41e` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `f43c150` chore: align with the skill authoring standard
+- `2026-12-04` `7fce507` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `e2898a2` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `c2e6b8e` 多个朝代按“或”匹配，支持明清/唐宋连写，省份+朝代退回全国图；摘要与规则
+- `2026-12-06` `26fa893` 补“已找到的数据来源”小节（skills-lint G3）
+- `2026-12-10` `9ece0d6` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `0b41317` feat(offline): 历史地图改走网关 hist_* 朝代瓦片，不再请求复旦/中研院
+- `2026-12-31` `3e4f7fd` fix(offline): resolve historical map layers and detail zooms from installed tiles
+- `2026-12-31` `a8c63c0` feat(offline): expose dated historical boundaries and searchable place aliases
+
+### `chinese-history-atlas`
+
+- 提交数：`1`，区间：`2026-12-31` 至 `2026-12-31`
+- `2026-12-31` `63d7780` feat(atlas): 新增中国历史时空地图技能，联动历代疆域、地名、纪事与战役推演
+
+### `chinese-painting-map`
+
+- 提交数：`32`，区间：`2026-10-28` 至 `2026-12-31`
+- `2026-10-28` `367a3c6` feat: 新增国画长卷地图技能 chinese-painting-map
+- `2026-10-29` `4dbfacb` fix: 补建建筑与原画对应，只落在原画房屋区
+- `2026-10-29` `150442c` feat: 对照原画逐棵补种树木
+- `2026-10-29` `d8f55e6` feat: 补种城内、城门与城外街市的树木
+- `2026-10-29` `87001dd` feat: 逐段细看原画补齐漏标树木
+- `2026-10-29` `7c97594` feat: 补齐郊野树木，柳枝收拢并加干皴
+- `2026-10-29` `212eccc` feat: 树木扩成树丛，新增杏花、槐榆、竹
+- `2026-10-29` `bcf7b3f` docs: 校正树木总数为 251 棵
+- `2026-10-29` `756ff92` feat: 新增坡岸、块石、立石、烟霭与元素映射表
+- `2026-10-29` `74b711d` feat: 画卷上缘外加一道可开关的远山
+- `2026-10-29` `271fa03` feat: 立石按山水画石法精细化
+- `2026-10-29` `b2b6e28` feat: 立石再精细化，近看不糊
+- `2026-10-29` `3eec634` feat: 坡岸、块石精细化，立石旁配树石小景
+- `2026-10-29` `99d408a` feat: 国画长卷地图通用化，任意画卷可复现完整效果
+- `2026-10-29` `4b6bcbd` feat: 新增 ambientScale、--source 署名与水域掩膜脚本
+- `2026-10-29` `f529f8c` feat: 据八幅传世长卷验证补齐通用能力
+- `2026-10-29` `5465bcd` feat: 模型画风协调与标注校验
+- `2026-10-29` `fb7415d` fix: 元素模型按元素框铺放，水墨调色跟随绢色
+- `2026-10-29` `21401d0` feat: 远山重画为峰头簇聚的叠嶂并随画风配色
+- `2026-10-29` `73c4946` docs: 通用能力收尾：能力边界、截图自检脚本与脚本一览
+- `2026-10-29` `dd94699` fix: 内置示范通过标注校验；zones 与元素重叠降为提示
+- `2026-10-29` `6671128` fix: 内置示范汴河南岸路径移到岸上，全部通过标注校验
+- `2026-10-29` `841f95b` fix: 删去落在河面上的汴河南岸路径，内置示范通过标注校验
+- `2026-12-04` `aa01acd` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `6b90f8e` chore: align with the skill authoring standard
+- `2026-12-04` `b79412d` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `390b10c` 压缩 description 到 420 字节内
+- `2026-12-06` `8cb8615` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `8fca595` 新增 --place/--city：预设别名优先，再用天地图定位锚点
+- `2026-12-10` `fc784f1` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-25` `e12cd1a` docs: 明确专用制图请求与二维矢量地图设计的触发边界
+- `2026-12-31` `a2c4382` fix(offline): skip basemap and terrain preloading in painting mode
 
 ### `city-isochrone-map`
 
-- 提交数：`15`，区间：`2026-06-15` 至 `2026-12-29`
+- 提交数：`20`，区间：`2026-06-15` 至 `2026-12-31`
 - `2026-06-15` `7ef55d7` 换会Valhalla接口
 - `2026-06-18` `bf6b719` 从maplibre-common获取脚本
 - `2026-09-22` `d359f7f` feat: load map engines from GIS Agent /lib
@@ -1408,51 +1601,160 @@
 - `2026-12-11` `2e5e757` 离线跳过 Valhalla，等时圈改走本机网关采样
 - `2026-12-14` `a6fe974` feat(offline): 等时圈走网关 /isochrone + gaode 底图
 - `2026-12-29` `9f03496` feat: 重设计等时圈地图，新增暖色 3D 夜景与飞越演示
+- `2026-12-31` `393b166` feat: 内置街网计算等时圈，取消路由失败时自动画圆
+- `2026-12-31` `18545ca` feat: 支持通勤等时圈二三维切换、Gateway 设施和人口统计及多起点对比
+- `2026-12-31` `156e6f3` merge: 整合三维通勤分析与街网夜景，兼容离线网关和原有 GeoJSON 导入
+- `2026-12-31` `22bbd49` docs: 三维通勤等时圈示例改为 5、10、15 分钟三档
+- `2026-12-31` `52c99fb` fix: 多档三维通勤分析默认显示等时台阶
 
-### `mapgis-land-change-batch`
+### `classic-hiking-route-map`
 
-- 提交数：`37`，区间：`2026-12-23` 至 `2026-12-29`
-- `2026-12-23` `cad552f` chore: import existing land-change batch skill v1.3
-- `2026-12-23` `79ae61d` feat: add confirmed code imports and live vertex topology checks in v1.4
-- `2026-12-24` `40d7504` 使用离线 GIS 依赖和当前 Python 解释器生成、复核并重算国土变更成果
-- `2026-12-24` `359fe3c` feat: add v1.5 land-change diagnostics, ranked repairs and reviewed workbench proposals
-- `2026-12-24` `11434ec` feat: add shared boundaries, snapping and audited parcel editing in v1.6
-- `2026-12-24` `e5c1543` feat: add v1.7 topology repair, linked rebuilding and transactional GIS editing
-- `2026-12-24` `e345f39` feat: release V1.8 intelligent land survey assistant and verified review packages
-- `2026-12-24` `3989b0b` feat: release V1.9 intelligent GIS production and autonomous workflows
-- `2026-12-24` `d6bbd74` feat: release V2.0 enterprise GIS Agent platform for land change surveys
-- `2026-12-26` `6617b1e` feat: enforce traced PLBGFW geometry, parcel balance and 47-field SHP round trips
-- `2026-12-26` `61360f2` feat: improve V2.1 PLBGFW production, topology checks and verified SHP export
-- `2026-12-26` `1be6e26` Merge PLBGFW production, geometry checks and SHP verification into the shared build workflow
-- `2026-12-26` `08b22e8` feat: add V2.2 precision governance, guarded repairs and PLBGFW acceptance workbench
-- `2026-12-26` `9f9ecb8` feat: trace exterior gaps and internal DLTB seams without changing PLBGFW geometry
-- `2026-12-26` `7cf7d89` fix: stabilize projected overlays and track unsigned PLBGFW review decisions
-- `2026-12-26` `8c1dd72` fix: reuse exact DLTB archive members during audit and clarify GISAgent handoff
-- `2026-12-26` `1624c80` feat: reconcile PLBGFW production and independent QC by source and report both coverage scopes
-- `2026-12-26` `c7b49ea` feat: trace zero-area fragments, verify individual merges and plan DLTB supplements (2.3.1)
-- `2026-12-26` `4c79cd7` feat: deliver V2.3.2 case review, topology trials and verifiable PLBGFW acceptance
-- `2026-12-26` `d2bd19c` fix: verify masked residuals and protect last-source and precision-node decisions (2.3.3)
-- `2026-12-26` `f70bc31` feat: add source-level snap and coverage evidence to verified PLBGFW builds (2.4.0)
-- `2026-12-26` `fe42792` feat: verify last-component coverage against native sources and preserve zero-area holds (2.4.1)
-- `2026-12-26` `98861cb` feat: deliver V2.4.2 geometry reconstruction and controlled case resolution
-- `2026-12-28` `4f9621f` feat: deliver V2.5 pre-change topology checks and bounded boundary reconstruction
-- `2026-12-28` `c19eda2` feat: add illustrated GIS business rules and scenario management
-- `2026-12-28` `0f9ecd3` ci: run PLBGFW offline integration checks against the updated engine
-- `2026-12-28` `6736d8a` ci: verify PLBGFW cross-skill checks on mapgis-land-change-batch main push
-- `2026-12-28` `ed541f4` feat(ui): align batch review, map workbench and rule guides with parcel publishing
-- `2026-12-28` `4709df2` feat(deploy): package Simplified Chinese PLBGFW views and local Docker SaaS review
-- `2026-12-28` `ce43b79` fix: V2.5.1 复核擦除重复残面，增加写零联合试算和签发阻断处置清单
-- `2026-12-29` `f926022` feat: V2.6 逐面核准归并、只读补库匹配、面积副本与版本化复检
-- `2026-12-29` `9438d60` feat: V2.6.1 核对异位同名面、导出索图范围和写零末件缺口，复测面积口径
-- `2026-12-29` `dbc2507` feat: route in-preview land change uploads and reruns to the session scene
-- `2026-12-29` `15f1f75` docs: 明确变更场景与离线包的简体交付链接
-- `2026-12-29` `d4111ae` ci: 自动触发国土五技能跨仓回归并等待验收结果
-- `2026-12-29` `ac42399` ci: 隔离上游默认变量，仅传入技能名与提交 SHA
-- `2026-12-29` `74645ad` feat: 整合批量变更地图、原始质检与成果验收工作台
+- 提交数：`25`，区间：`2026-06-15` 至 `2026-12-31`
+- `2026-06-15` `a7d4d94` Initial classic hiking route map skill
+- `2026-06-18` `31f96b0` 从maplibre-common获取脚本
+- `2026-09-22` `d71dc57` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `7d56838` chore: use MapLibre 5.24.0
+- `2026-10-27` `df2a0e8` sync: update classic-hiking-route-map from local skills
+- `2026-10-27` `cc1d326` Revert "sync: update classic-hiking-route-map from local skills"
+- `2026-10-27` `58b99e4` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-30` `e2083d9` feat: rewrite hiking route map v2 (OSM points, BRouter trails, 3D flythrough)
+- `2026-11-20` `266ed41` sync: unify Tianditu tk source and docs for classic-hiking-route-map
+- `2026-12-04` `8aefb7c` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `c771af0` chore: align with the skill authoring standard
+- `2026-12-04` `f8c6e48` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `c90d75b` 改用 maplibre-common 的 overpassQuery（节点轮换、坏镜像跳过）
+- `2026-12-05` `2f46f85` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `4d8412f` --route 黄山 内置路线，修正鳌鱼峰关键词；未知参数退出；压缩 description
+- `2026-12-06` `85d4887` 写明调用目标；摘要提示不需要再读或修改（skills-lint G1/G2/G5）
+- `2026-12-06` `40a0ee4` 徒步路线图加等高线开关（dem-contour.js）
+- `2026-12-06` `49c528d` Load net.mjs so offline runs use the skill-data snapshots
+- `2026-12-10` `36e3b87` Overpass 不可用时改用 Overture 中的 OSM 命名要素定点
+- `2026-12-10` `3e78a47` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-11` `b88e45a` 离线路线走网关 /route/v1/foot，不打 BRouter 和高程补全
+- `2026-12-13` `0dfe658` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
+- `2026-12-16` `c6e79fd` 命名要素先读 Overture，取不到再 Overpass
+- `2026-12-31` `64de97b` fix(offline): sample local trail elevations and hide incomplete profile estimates
+- `2026-12-31` `c1cde6e` fix(offline): match Huangshan trail legs in route order and preserve elevations
+
+### `community-life-circle-map`
+
+- 提交数：`6`，区间：`2026-12-06` 至 `2026-12-31`
+- `2026-12-06` `a3d70a2` 新增 community-life-circle-map：15 分钟社区生活圈评估（GB 50180-2018，路网步行距离，天地图 POI 补充，地名经天地图纠偏）
+- `2026-12-06` `0fc0bef` docs: 空间库说明改为通用表述，不写本机只有哪些城市
+- `2026-12-09` `e3a7e45` community-life-circle-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
+- `2026-12-10` `6cbdbe6` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-24` `8c72daf` 将标注入口和步行路网边界交点接入离线生活圈分析
+- `2026-12-31` `f860d97` feat(offline): merge verified POI shards and separate inventories from life-circle assessments
+
+### `disaster-event-brief-map`
+
+- 提交数：`4`，区间：`2026-12-17` 至 `2026-12-31`
+- `2026-12-17` `bbd436a` 新增 disaster-event-brief-map：灾害事件速报图
+- `2026-12-17` `ed409b0` 取稿脚本、地形选项、来源链接弹窗
+- `2026-12-18` `040620a` 取稿补位、非地震示例与三维等高线
+- `2026-12-31` `4b9026b` feat(offline): build disaster briefs from local events, boundaries and map layers
+
+### `earthquake-realtime-map`
+
+- 提交数：`20`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `f43d598` 从maplibre-common获取脚本
+- `2026-09-22` `ce9ffdc` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `ae8b53a` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `9988553` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `de26928` chore: use MapLibre 5.24.0
+- `2026-10-27` `6e1dd7f` sync: update earthquake-realtime-map from local skills
+- `2026-10-27` `1adf56b` Revert "sync: update earthquake-realtime-map from local skills"
+- `2026-10-27` `c9b1dd1` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `3b16c53` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `de66a92` fix: harden network, startup, escaping; use MapLibre 5.24.0
+- `2026-11-20` `b222588` sync: unify Tianditu tk source and docs for earthquake-realtime-map
+- `2026-12-04` `098a7fb` chore: align with the skill authoring standard
+- `2026-12-04` `57344e2` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `b9be820` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-06` `d87b288` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-10` `c4b1a15` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `f5a1637` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `5900cae` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-14` `79d2362` 修复三维模式报错 VEC is not defined
+- `2026-12-31` `dc50eb5` fix(offline): select USGS snapshots by magnitude and time window
+
+### `emergency-coverage-map`
+
+- 提交数：`7`，区间：`2026-12-06` 至 `2026-12-31`
+- `2026-12-06` `2eab634` 新增应急设施覆盖与选址技能：消防站 5 分钟 / 急救站 5 公里路网覆盖，人口覆盖率与最大覆盖选址
+- `2026-12-06` `6276d18` docs: 空间库说明改为通用表述，不写本机只有哪些城市
+- `2026-12-09` `05314fd` emergency-coverage-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
+- `2026-12-10` `7ace295` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-24` `f0eb787` 在离线覆盖分析中关联消防调派案例与院前急救统计
+- `2026-12-31` `9ea44e9` feat(offline): filter local emergency station candidates by service type
+- `2026-12-31` `2f6adf8` feat(offline): distinguish Wuchang fire and EMS candidates from medical facilities
+
+### `eonet-event-map`
+
+- 提交数：`23`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `3891999` 从maplibre-common获取脚本
+- `2026-09-22` `e9cfab9` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `182fe76` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `492e802` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `b0e4951` chore: use MapLibre 5.24.0
+- `2026-10-27` `d0e6873` sync: update eonet-event-map from local skills
+- `2026-10-27` `529b831` Revert "sync: update eonet-event-map from local skills"
+- `2026-10-27` `2f4ce84` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `fea1156` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `9bf3e19` fix: harden network, startup, escaping; use MapLibre 5.24.0
+- `2026-11-20` `c2348b4` sync: unify Tianditu tk source and docs for eonet-event-map
+- `2026-12-04` `ae0edc3` chore: align with the skill authoring standard
+- `2026-12-04` `024ff17` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `5c3defb` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `6127a46` fix: 修复 import 语法错误（tianditu import 被插进了 fs import 的花括号里，脚本无法运行）
+- `2026-12-05` `032d230` 结尾打印事件清单；未知参数退出；记录数据来源
+- `2026-12-06` `3a9afe0` fix: repair import and skip auto NASA fetch when offline snapshot missing
+- `2026-12-10` `013cafc` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `dc9966e` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `a58420f` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-14` `2c84fc3` 修复三维模式报错 VEC is not defined
+- `2026-12-31` `e056993` feat(offline): deduplicate EONET and local hazard feeds with source filters
+- `2026-12-31` `271e812` fix(offline): deduplicate GDACS bulletins and retain their validity and status
+
+### `flight-tracker-map`
+
+- 提交数：`24`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `158e107` 从maplibre-common获取脚本
+- `2026-09-22` `3fb7de7` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `16f8b8a` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `71bd4bb` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `2c50dcc` chore: use MapLibre 5.24.0
+- `2026-10-27` `2c90056` sync: update flight-tracker-map from local skills
+- `2026-10-27` `6b989a0` Revert "sync: update flight-tracker-map from local skills"
+- `2026-10-27` `9537252` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `ea5afb4` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `ef643df` fix: harden network, startup, glyphs, escaping; use MapLibre 5.24.0
+- `2026-11-20` `d94465d` sync: unify Tianditu tk source and docs for flight-tracker-map
+- `2026-12-04` `5219c5e` chore: align with the skill authoring standard
+- `2026-12-04` `c4022f1` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `c6eeb3d` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `b5945ad` 压缩 description 到 420 字节内
+- `2026-12-06` `7f77a2c` 删掉未实现的单航班焦点模式与 --icao24/--callsign；补 skills-lint G1–G5
+- `2026-12-06` `ed06729` OpenSky 覆盖按区域实测写入；“全球”请求默认用美国本土框，内陆城市如实说明可能为空
+- `2026-12-06` `f49b915` fix: do not auto-fetch OpenSky when local snapshot is missing
+- `2026-12-10` `928a8f7` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `5d00948` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `bd692f4` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-14` `d770155` 修复三维模式报错 VEC is not defined
+- `2026-12-16` `0ad6143` 三维飞机图标 SVG 补宽高并整串编码，同色复用
+- `2026-12-31` `0078a8d` feat(offline): normalize flight snapshots and use local imagery without live polling
+
+### `geohazard-susceptibility-map`
+
+- 提交数：`4`，区间：`2026-12-07` 至 `2026-12-31`
+- `2026-12-07` `557c897` feat: 地质灾害易发性分区地图技能
+- `2026-12-10` `56b0db7` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-31` `662bcea` feat(offline): read hazard inputs from local terrain and recorded datasets
+- `2026-12-31` `80bbddb` feat(offline): use local terrain and Wuhan land cover for hazard screening
 
 ### `maplibre-common`
 
-- 提交数：`75`，区间：`2026-06-18` 至 `2026-12-29`
+- 提交数：`77`，区间：`2026-06-18` 至 `2026-12-31`
 - `2026-06-18` `7c31a2c` Add maplibre common skill
 - `2026-06-24` `16159b2` 更新
 - `2026-07-09` `08270cf` feat:fix tiantitu submains bug
@@ -1528,6 +1830,527 @@
 - `2026-12-29` `e74ef53` fix: forward filtered parcel review JSON through the preview host and test unsigned exports
 - `2026-12-29` `7e09344` feat: 统一 SLD 生成校验、行业图例和二三维交互分析
 - `2026-12-29` `7225e14` feat: 在 PLBGFW 上传重算地图内集成质检与验收
+- `2026-12-31` `58456b0` feat(offline): separate basemap sources and share local terrain, places and PMTiles readers
+- `2026-12-31` `a6df68c` feat(offline): resolve local data across primary and supplemental roots
+
+### `nightlight-map`
+
+- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `fd8e205` 从maplibre-common获取脚本
+- `2026-09-22` `b86d508` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `f6b9df4` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `bd1142f` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `80e9596` chore: use MapLibre 5.24.0
+- `2026-10-27` `cf72bd1` sync: update nightlight-map from local skills
+- `2026-10-27` `6e369b3` Revert "sync: update nightlight-map from local skills"
+- `2026-10-27` `48c2d30` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `15b8444` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-11-20` `2918eda` sync: unify Tianditu tk source and docs for nightlight-map
+- `2026-12-04` `bba523d` chore: align with the skill authoring standard
+- `2026-12-04` `dd1bd05` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `57fafed` feat: 夜光对比一次出图——双时相卷帘、标题参数、可用日期检查
+- `2026-12-06` `22a0cef` 补“已找到的数据来源”小节（skills-lint G3）
+- `2026-12-10` `82ced62` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `2c10550` feat(offline): 夜光影像改走网关预抓（Black Marble 2012/2016、VIIRS N20 两期）
+- `2026-12-31` `3eddc3f` fix(offline): select available Black Marble and NOAA-20 layers by date and extent
+
+### `nowcasting-map`
+
+- 提交数：`16`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `0c3ce4a` 从maplibre-common获取脚本
+- `2026-09-22` `2bf031b` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `d1980ea` chore: use MapLibre 5.24.0
+- `2026-10-27` `7632f84` sync: update nowcasting-map from local skills
+- `2026-10-30` `527acbf` fix: harden network, startup; use MapLibre 5.24.0
+- `2026-11-20` `5a94c3c` sync: unify Tianditu tk source and docs for nowcasting-map
+- `2026-12-04` `9c0a43f` chore: align with the skill authoring standard
+- `2026-12-04` `ea480d5` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `2e0cf0a` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-06` `0227228` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `4e60057` fix: prefer local weather-maps.json before RainViewer
+- `2026-12-10` `8e67c46` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `d034c4e` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `72e45c2` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-14` `44c31bf` feat(offline): 雷达 13 帧改走网关 rainviewer_00..12，不再打 RainViewer
+- `2026-12-31` `2a02aca` fix(offline): match radar tiles by observation time and limit replay to valid zooms
+
+### `openmeteo-contour-forecast-map`
+
+- 提交数：`29`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `f2319e5` 从maplibre-common获取脚本
+- `2026-09-22` `fefd5ba` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `b722bb2` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `41fa57a` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `617ba76` chore: use MapLibre 5.24.0
+- `2026-10-27` `9fcc42d` sync: update openmeteo-contour-forecast-map from local skills
+- `2026-10-27` `4d447bc` Revert "sync: update openmeteo-contour-forecast-map from local skills"
+- `2026-10-27` `7c286e4` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `6c2dd44` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `7cc6ae1` fix: harden network, startup, glyphs; use MapLibre 5.24.0
+- `2026-11-20` `772a971` sync: unify Tianditu tk source and docs for openmeteo-contour-forecast-map
+- `2026-12-04` `29589b1` chore: align with the skill authoring standard
+- `2026-12-04` `2244db6` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `d3917e0` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `1618854` fix: 修复 import 语法错误；多要素一次抓取、按配额分批、限流自动重试
+- `2026-12-06` `522bdd7` 补“已找到的数据来源”小节（skills-lint G3）
+- `2026-12-06` `95b423e` fix: repair import; skip live grid fetch without a local snapshot
+- `2026-12-06` `5fe95d8` 等值线先在网格上平滑加密（高斯 + 双三次，同 MetPy zoom_xarray）再画，去掉边框线；Cesium 点 3D 才加载，数据时间轴只存一份
+- `2026-12-06` `facaf09` 配额用完立即停并说明原因（不经 net.mjs 的 429 重试，避免误报超时），全部失败退出码 3；抓取失败的点保留占位，不再错位
+- `2026-12-06` `dec3b34` 海洋要素按有无数据划平滑海岸线，陆地不着色不画线；海洋要素和风场默认 22×22（一分钟配额内抓完，海温 65 s → 4 s）
+- `2026-12-06` `39c9445` 填色默认连续渐变、矢量要素加流动粒子；海流方向按“流向”换算，浪高 / 海流按自身量级着色
+- `2026-12-06` `869c4b4` offline: 无预取快照时页面提示「无离线数据」；SKILL.md 说明覆盖区域并要求停止
+- `2026-12-06` `3205562` SKILL.md：预抓覆盖按现在的默认网格写（风场与海洋要素 22×22）
+- `2026-12-10` `af9a55d` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `62308e8` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `90dba1f` merge: 合并离线河北快照（offline-r4-20261213）
+- `2026-12-14` `295c41f` 修复三维模式报错 VEC is not defined
+- `2026-12-31` `623d2c3` feat(offline): load available Hebei temperature grids and their original time steps
+- `2026-12-31` `4a1bb40` fix(offline): resolve Hebei temperature grids within a single forecast batch
+
+### `osint-command-dashboard`
+
+- 提交数：`17`，区间：`2026-10-29` 至 `2026-12-31`
+- `2026-10-29` `126506e` feat: add OSINT command dashboard skill
+- `2026-11-20` `25a3db5` sync: unify Tianditu tk source and docs for osint-command-dashboard
+- `2026-11-30` `71f42ca` feat: fall back to satvisor-data mirror for satellite ephemeris
+- `2026-12-04` `65ea047` chore: align with the skill authoring standard
+- `2026-12-04` `56b7ad9` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `86dc6aa` 核电站图层改用 maplibre-common 的 overpassQuery
+- `2026-12-05` `61b6111` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `745299b` 压缩 description 到 420 字节内
+- `2026-12-06` `49b5536` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `2cad193` 按实测修正 OpenSky 国内覆盖说明
+- `2026-12-06` `ea3ca99` Load net.mjs so offline runs use the skill-data snapshots
+- `2026-12-10` `4c29b4f` 前台运行构建并加总时限 --deadline，避免回复里没有地图
+- `2026-12-10` `1b73af4` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `c01f8cd` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
+- `2026-12-31` `2b6fc04` feat(offline): load dashboard snapshots and disable unavailable live layers
+- `2026-12-31` `1c23bfe` feat(offline): use OSM nuclear facility snapshots with a WRI fallback
+- `2026-12-31` `c443bbd` feat(offline): select dashboard snapshots by source time and normalize flight data
+
+### `poi-heatmap-map`
+
+- 提交数：`19`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `6e28cec` 从maplibre-common获取脚本
+- `2026-09-22` `e357a30` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `1c964c9` chore: use MapLibre 5.24.0
+- `2026-10-27` `082bcc8` sync: update poi-heatmap-map from local skills
+- `2026-10-30` `aa51e1c` fix: harden network, startup, glyphs, escaping; use MapLibre 5.24.0
+- `2026-11-20` `670e4f3` sync: unify Tianditu tk source and docs for poi-heatmap-map
+- `2026-12-04` `61a0f66` chore: align with the skill authoring standard
+- `2026-12-04` `c570abe` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `ac38c8b` Overpass 不可用时改用 Overture places；全部失败退出码 3，不生成空页面
+- `2026-12-05` `cb6a4db` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `42cb183` 范围按地名走天地图：新增 --place/--city/--radius/--geo-bbox/--title
+- `2026-12-05` `bb99b86` --no-fetch 时沿用工作空间 data/poi.json 的范围，不访问天地图
+- `2026-12-06` `b3a98d6` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-10` `8a13328` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `9094cea` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `a49b3ed` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-16` `19f9d49` 先读 Overture places，类型对不上或取不到时再查 Overpass
+- `2026-12-31` `795a7ce` feat(offline): filter local facilities by extent and improve heatmap context
+- `2026-12-31` `aad3989` feat(poi): 接入 Gateway，增加三维热力峰、蜂窝柱与建筑热力视图
+
+### `protected-area-map`
+
+- 提交数：`26`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `be74026` 从maplibre-common获取脚本
+- `2026-09-22` `1dd8f82` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `6c0b596` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `a43ba46` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `33e91da` chore: use MapLibre 5.24.0
+- `2026-10-27` `0e49004` sync: update protected-area-map from local skills
+- `2026-10-27` `4607086` Revert "sync: update protected-area-map from local skills"
+- `2026-10-27` `cdabea8` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `1acf85e` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `9fa5b6f` fix: harden network, startup, escaping; use MapLibre 5.24.0
+- `2026-11-20` `33296db` sync: unify Tianditu tk source and docs for protected-area-map
+- `2026-12-04` `895e83d` chore: align with the skill authoring standard
+- `2026-12-04` `9c8d826` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `ee315e2` Overpass 全部节点失败时退出码 3，不再生成空地图；改用共用节点轮换
+- `2026-12-05` `debe14c` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `ac8f7cc` 压缩 description 到 420 字节内
+- `2026-12-06` `e14fac3` protected-area-map：--region/--adcode 取 DataV 边界并裁剪、打印摘要
+- `2026-12-06` `453debe` 保护区地图：Overpass 不可用时改用 Overture 兜底
+- `2026-12-10` `25030fd` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `a7e3ed8` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `cffa2c3` merge: 合并离线快照支持（offline-r4-20261213）
+- `2026-12-14` `c55f6aa` 修复三维模式报错 VEC is not defined
+- `2026-12-16` `5adf3d8` 省市范围先读 Overture 保护区，取不到再查 Overpass
+- `2026-12-31` `d4d79c2` feat(offline): read regional protected areas from indexed GeoPackages
+- `2026-12-31` `5ad828d` feat(offline): combine protected area packages and report missing coverage
+- `2026-12-31` `9c7598d` feat(offline): distinguish protected area reference points from boundaries
+
+### `retail-site-selection-map`
+
+- 提交数：`8`，区间：`2026-12-06` 至 `2026-12-31`
+- `2026-12-06` `f7271bd` 新增 retail-site-selection-map：零售选址与商圈分析（步行商圈、WorldPop 2020 人口、Huff 模型、竞品 / 交通 / 配套打分，天地图 POI 补充，地名经天地图纠偏）
+- `2026-12-06` `84c140b` SKILL.md：回复要点去掉开发时的竞品数，并说明不要预估天地图补充数量
+- `2026-12-06` `9413400` docs: 空间库说明改为通用表述，不写本机只有哪些城市
+- `2026-12-09` `d05ddd6` retail-site-selection-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
+- `2026-12-10` `72cc342` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-31` `3e2e210` feat(offline): use local competitor, amenity and population data for site selection
+- `2026-12-31` `0bb0a33` feat(offline): deduplicate Jianghan convenience stores and flag walking data limits
+- `2026-12-31` `dcf96d7` feat(offline): map Jianghan walking reach and WorldPop population grids
+
+### `route-navigation`
+
+- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `d6b632c` 从maplibre-common获取脚本
+- `2026-09-22` `70db3ae` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `cd7cac8` chore: use MapLibre 5.24.0
+- `2026-10-27` `a19ea91` sync: update route-navigation from local skills
+- `2026-10-30` `32a7e35` fix: harden startup, escaping; use MapLibre 5.24.0
+- `2026-11-20` `f0fe2f5` sync: unify Tianditu tk source and docs for route-navigation
+- `2026-12-04` `bf45a8e` chore: align with the skill authoring standard
+- `2026-12-04` `515ffe2` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `f01718b` 压缩 description 到 420 字节内
+- `2026-12-06` `62db1f1` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `0b53013` 新增 --city/--place/--from/--to/--via 起终点经天地图定位并预置路线；页面搜索先在视野附近搜天地图 POI；fitBounds 内边距按地图尺寸自适应
+- `2026-12-10` `4fd07ff` 默认在线走公网 OSRM，GISAGENT_OFFLINE_DATA=1 才用库内 pgRouting
+- `2026-12-10` `bb15f1f` 路径失败提示中文化；只采用最后一次路径请求的结果；安全写入路由地址
+- `2026-12-10` `ecb1fe2` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-11` `af936bb` 离线路由地址改走公共 offline.mjs / 网关 pgRouting
+- `2026-12-14` `9cccd56` feat(offline): 路由页底图走网关 gaode_vec，路由走内网 pgRouting
+- `2026-12-31` `ce0c84d` fix(offline): preserve route tile helpers and search the local place index
+
+### `satellite-tracker-map`
+
+- 提交数：`13`，区间：`2026-10-29` 至 `2026-12-31`
+- `2026-10-29` `6bf2de0` feat: add satellite tracker skill (CelesTrak GP + SGP4, globe, passes)
+- `2026-11-20` `5424938` sync: unify Tianditu tk source and docs for satellite-tracker-map
+- `2026-11-30` `683a86d` feat: fall back to satvisor-data mirror when CelesTrak fails
+- `2026-12-04` `9c25aaa` chore: align with the skill authoring standard
+- `2026-12-04` `9eebbed` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `7e340ef` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `00ef8b0` 压缩 description 到 420 字节内
+- `2026-12-06` `f11b431` satellite-tracker-map：--focus 支持多颗，摘要直接列过境预报
+- `2026-12-06` `f552455` 新增 --observer-place：观测点经天地图定位，国外地名退出 3
+- `2026-12-06` `8328e7b` Load net.mjs so offline runs use the skill-data snapshots
+- `2026-12-10` `401e4a8` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `18a7c63` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
+- `2026-12-31` `91a170c` feat(offline): select local orbit groups by epoch and deduplicate NORAD IDs
+
+### `sea-level-rise-map`
+
+- 提交数：`12`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `bcf7224` 从maplibre-common获取脚本
+- `2026-09-22` `33cfa5d` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `b38c910` chore: use MapLibre 5.24.0
+- `2026-10-27` `c3515d9` sync: update sea-level-rise-map from local skills
+- `2026-10-30` `3c6f701` fix: harden network, startup; use MapLibre 5.24.0
+- `2026-11-20` `aebc47f` sync: unify Tianditu tk source and docs for sea-level-rise-map
+- `2026-12-04` `e877c95` fix: name per-grid GeoJSON after the resolved output path
+- `2026-12-04` `c79796a` chore: align with the skill authoring standard
+- `2026-12-04` `90e798f` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `a3821e5` --region 内置 13 个沿海区域、--adcode 取 DataV 外包框；GeoJSON 写 data/；打印淹没比例
+- `2026-12-10` `93febcb` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-31` `112f8d6` feat(offline): load coastal DSM grids and separate terrain reference cells
+
+### `self-driving-escape-map`
+
+- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `0f6ab92` 从maplibre-common获取脚本
+- `2026-09-22` `62f36cc` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `289b9d7` chore: use MapLibre 5.24.0
+- `2026-10-27` `8f91503` sync: update self-driving-escape-map from local skills
+- `2026-10-30` `76b0b5a` fix: harden network, glyphs, escaping; use MapLibre 5.24.0
+- `2026-11-20` `331ac35` sync: unify Tianditu tk source and docs for self-driving-escape-map
+- `2026-12-04` `4bec777` chore: align with the skill authoring standard
+- `2026-12-04` `e21c17b` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `33ca7ce` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `6266394` 压缩 description 到 420 字节内
+- `2026-12-06` `d65a09b` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `e93b061` 新增 --place/--city：出发地经天地图定位，不再需要 agent 填 --center
+- `2026-12-10` `247fc07` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-11` `44eba38` 离线路线走网关 pgRouting，兼容 MultiLineString
+- `2026-12-13` `98130da` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `d2e98be` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-31` `ce4b91a` feat(offline): match directional driving routes to verified endpoint pairs
+
+### `shipping-ais-map`
+
+- 提交数：`20`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `be17c9e` 从maplibre-common获取脚本
+- `2026-09-22` `6257e2a` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `bf8011d` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `70c66a0` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `3383d62` chore: use MapLibre 5.24.0
+- `2026-10-27` `f12a1e4` sync: update shipping-ais-map from local skills
+- `2026-10-27` `5360060` Revert "sync: update shipping-ais-map from local skills"
+- `2026-10-27` `082793d` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `22f76a4` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `2d661af` fix: harden startup, glyphs, escaping; use MapLibre 5.24.0
+- `2026-11-20` `b2b440d` sync: unify Tianditu tk source and docs for shipping-ais-map
+- `2026-12-04` `2e8feb6` chore: align with the skill authoring standard
+- `2026-12-04` `626aa44` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `a369b38` 压缩 description 到 420 字节内
+- `2026-12-06` `23d6e70` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `4e01138` 船舶 AIS 改为示意图：去掉“实时”，页面注明样本数据非实时；记录 Digitraffic 免 key 来源
+- `2026-12-10` `c4e6908` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-14` `34ab66e` 修复三维模式报错 VEC is not defined
+- `2026-12-31` `1cdc01e` fix(offline): use local shipping basemaps and identify simulated AIS positions
+- `2026-12-31` `e7e07f0` feat(offline): overlay local ocean currents separately from simulated AIS positions
+
+### `space-weather-aurora-map`
+
+- 提交数：`12`，区间：`2026-10-29` 至 `2026-12-31`
+- `2026-10-29` `a98bb7b` feat: add space weather and aurora skill
+- `2026-11-20` `7207455` sync: unify Tianditu tk source and docs for space-weather-aurora-map
+- `2026-12-04` `15c5102` chore: align with the skill authoring standard
+- `2026-12-04` `b917a00` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `d54c955` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `99f908d` 压缩 description 到 420 字节内
+- `2026-12-06` `746627d` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-06` `2117220` 新增 --observer-place：观测点经天地图定位，排在观测点列表最前
+- `2026-12-06` `21bbbd1` Load net.mjs so offline runs use the skill-data snapshots
+- `2026-12-10` `953edc5` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `83ed815` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
+- `2026-12-31` `c1b9ca9` feat(offline): assemble SWPC snapshots with per-product timestamps
+
+### `stac-browser-map`
+
+- 提交数：`21`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `894200d` 从maplibre-common获取脚本
+- `2026-09-22` `ef1bc36` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `18639ea` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `45ac968` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `6dd0a7f` chore: use MapLibre 5.24.0
+- `2026-10-27` `19e1511` sync: update stac-browser-map from local skills
+- `2026-10-27` `41abc41` Revert "sync: update stac-browser-map from local skills"
+- `2026-10-27` `cc31e43` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `91c9cda` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `e0d86bc` fix: harden network, startup; use MapLibre 5.24.0
+- `2026-11-20` `abb0547` sync: unify Tianditu tk source and docs for stac-browser-map
+- `2026-12-04` `0c37ac6` chore: align with the skill authoring standard
+- `2026-12-04` `df64ed6` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `fd9edd8` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `3ae4480` 压缩 description 到 420 字节内
+- `2026-12-06` `316c7a8` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-10` `f6284b4` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `e92c1d8` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `49af985` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-14` `460045c` 修复三维模式报错 VEC is not defined
+- `2026-12-31` `f3aa5ae` feat(offline): search local Sentinel-2 items and bundle previews and clips
+
+### `statistical-thematic-map`
+
+- 提交数：`25`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `df3e46b` 从maplibre-common获取脚本
+- `2026-09-22` `c50b962` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `f853f73` chore: use MapLibre 5.24.0
+- `2026-10-27` `8b50d0e` sync: update statistical-thematic-map from local skills
+- `2026-10-30` `12558c3` docs: add GB/T 18317 basis and 17797 erratum
+- `2026-10-30` `3e83185` Revert "docs: add GB/T 18317 basis and 17797 erratum"
+- `2026-10-30` `db4f6f0` fix: harden network, startup, escaping; use MapLibre 5.24.0
+- `2026-11-20` `547cd95` sync: unify Tianditu tk source and docs for statistical-thematic-map
+- `2026-12-04` `d06bd8f` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `6aab89b` chore: align with the skill authoring standard
+- `2026-12-04` `e8c0be4` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `4fbf73a` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `1a0e696` statistical-thematic-map: 内置官方统计快照，一次调用出图
+- `2026-12-05` `054403e` docs: 数据缺失时按官方来源联网取数，写清来源、搜索词和预算
+- `2026-12-06` `be6246f` 补数据来源小节；摘要提示不需要再读或修改 HTML（skills-lint G3/G5）
+- `2026-12-07` `0e24e79` fix: 内置统计数据移出 assets/data；离线 seed 说明只在离线部署时适用
+- `2026-12-07` `96815c2` merge: 合并 statistical-thematic-map 分支（离线说明已按在线/离线限定改写进 main）
+- `2026-12-07` `73f6b66` docs: route place/brand counts to postgis-cli before web scraping
+- `2026-12-09` `2e8ee7c` fetch-boundary: 内置表查不到时用 DataV 全国区划清单查编码
+- `2026-12-10` `733cf20` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `1b300a4` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `41019ae` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-24` `e473b19` 离线湖北统计图使用完整省级边界并校验 17 个地区
+- `2026-12-31` `ad77259` feat: 统计专题图支持分区图表、三维堆叠柱、多期联动和 A4 报告导出
+- `2026-12-31` `a43d00b` merge: 保留湖北离线全量边界校验，关联首页多图表和三维堆叠柱示例
+
+### `storymap-template`
+
+- 提交数：`18`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `b1b4068` 从maplibre-common获取脚本
+- `2026-09-22` `8db9909` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `e3d530a` chore: use MapLibre 5.24.0
+- `2026-10-27` `cedbf01` sync: update storymap-template from local skills
+- `2026-10-30` `2bfc9df` fix: harden network, glyphs, escaping; use MapLibre 5.24.0
+- `2026-11-20` `883ac1c` sync: unify Tianditu tk source and docs for storymap-template
+- `2026-12-04` `bc2faa8` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `cadfb42` chore: align with the skill authoring standard
+- `2026-12-04` `601f4a6` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `05aa714` feat: 地图故事一次出图——内置示例固化坐标、编码越界自动重试、去掉抓图流程
+- `2026-12-05` `69ad9ac` 江汉关改用江汉关大楼坐标
+- `2026-12-06` `0b7c7f5` 补“已找到的数据来源”小节（skills-lint G3）
+- `2026-12-06` `82552f8` 地名定位改用 resolve-place（含 POI 兜底和 bound 校验），去掉伪装 User-Agent 的直连代码
+- `2026-12-10` `53dc713` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-23` `06febe7` 升级故事地图的卡片演示、地形地物动画和飞行底图预加载
+- `2026-12-31` `6dda00e` fix(offline): keep story chapters and local media without external image requests
+- `2026-12-31` `bedf531` feat(offline): load Chongqing story layers from local Atlas and metro data
+- `2026-12-31` `c12c3f0` feat(offline): select matching Chongqing Atlas layers for each story location
+
+### `tide-gauge-map`
+
+- 提交数：`22`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `cdb80b3` 从maplibre-common获取脚本
+- `2026-09-22` `2c6b7f4` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `544fcfa` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `bca992c` fix: keep Cesium logo and imagery credits visible
+- `2026-10-26` `97fac79` chore: use MapLibre 5.24.0
+- `2026-10-27` `9b040d6` sync: update tide-gauge-map from local skills
+- `2026-10-27` `3d71c5e` Revert "sync: update tide-gauge-map from local skills"
+- `2026-10-27` `63925f4` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
+- `2026-10-27` `f0f98f8` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `d37d32d` fix: harden network, startup, escaping; use MapLibre 5.24.0
+- `2026-11-20` `f9400ab` sync: unify Tianditu tk source and docs for tide-gauge-map
+- `2026-12-04` `a74d827` chore: align with the skill authoring standard
+- `2026-12-04` `7ffbf3e` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `9da78bb` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-06` `bccf898` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
+- `2026-12-10` `ef4587d` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `b74dd5d` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `31fdcea` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-14` `577d515` 修复三维模式报错 VEC is not defined
+- `2026-12-24` `48826f1` 展示离线潮位、基准面及历史观测的邻站参考
+- `2026-12-31` `14c6ee0` fix(offline): join tide gauges to observations and distinguish archived values
+- `2026-12-31` `96f1259` feat(offline): merge tide snapshots by station and flag stale readings
+
+### `tourist-attraction-map`
+
+- 提交数：`21`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `e03d847` 从maplibre-common获取脚本
+- `2026-09-22` `0936344` feat: load map engines from GIS Agent /lib
+- `2026-10-26` `3aefc1b` chore: use MapLibre 5.24.0
+- `2026-10-27` `92d5335` sync: update tourist-attraction-map from local skills
+- `2026-10-30` `aa400a8` fix: harden network, startup, escaping; use MapLibre 5.24.0
+- `2026-12-04` `5bfd16a` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
+- `2026-12-04` `8965ad2` chore: align with the skill authoring standard
+- `2026-12-04` `f3db104` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `4868e4c` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `300d104` 内置杭州 26 个景点；--places 脚本编码；未知参数退出；摘要
+- `2026-12-06` `b05d3d7` 规则补“不要改 HTML”（skills-lint G2）
+- `2026-12-10` `8890ffb` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `1dd7da9` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
+- `2026-12-16` `160f975` 景点分布图：五套风格、真实水系路网底图、浮雕沙盘、地标插画
+- `2026-12-16` `328f99d` 景点分布图：知名景点专属插画，重点景点缺图时提示检索或生成
+- `2026-12-16` `7397b4a` 景点分布图：插画按清单顺序占位；坐标待核实的提示写明原因和处理办法
+- `2026-12-16` `a878669` SKILL.md：说明脚本会核对天地图匹配结果，带“?”的点怎么处理
+- `2026-12-16` `c288c79` 景点分布图：外缘投影改用错开叠放的面，去掉毛刺；数据文件名带风格
+- `2026-12-16` `eec2fae` 景点分布图：景点按区县均衡分布，内置杭州清单补齐 13 个区县
+- `2026-12-22` `219829b` 区分景点分布总览与 CityWalk 步行路线规划的适用场景
+- `2026-12-31` `418a9e8` feat(offline): match Hubei attraction listings to local place candidates
+
+### `typhoon-track-map`
+
+- 提交数：`18`，区间：`2026-09-22` 至 `2026-12-31`
+- `2026-09-22` `6d22d3c` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `895a496` feat: switch Cesium product lib to 1.122
+- `2026-09-24` `cf94fd7` fix: keep Cesium logo and imagery credits visible
+- `2026-10-27` `2e25795` sync: update typhoon-track-map from local skills
+- `2026-10-27` `4a27875` fix: restore GitLab Cesium logo and imagery credits visibility
+- `2026-10-30` `6a662d3` fix: harden escaping
+- `2026-11-20` `a05d8e1` sync: unify Tianditu tk source and docs for typhoon-track-map
+- `2026-12-04` `e752765` chore: align with the skill authoring standard
+- `2026-12-04` `b784e63` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `02d85d2` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `370a428` 压缩 description 到 420 字节内
+- `2026-12-06` `abe6c53` typhoon-track-map：自动预选最新台风、视角对准路径、打印摘要
+- `2026-12-06` `c6be230` feat: copy prefetch Typhoon JSON next to HTML and prefer local files
+- `2026-12-06` `39d0d66` Import the fs/path helpers the offline copy uses
+- `2026-12-10` `a5705db` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `6d589a1` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `8609bcb` merge: 合并离线底图与快照支持（offline-r4-20261213）
+- `2026-12-31` `ad94dcc` feat(offline): load local typhoon tracks and distinguish missing and empty lists
+
+### `urban-flood-map`
+
+- 提交数：`5`，区间：`2026-12-06` 至 `2026-12-31`
+- `2026-12-06` `497fc1c` feat: 新增 urban-flood-map 内涝淹没模拟技能（二维 / 三维）
+- `2026-12-06` `cf50bd5` docs: 空间库说明改为通用表述，不写本机只有哪些城市
+- `2026-12-09` `a004598` urban-flood-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
+- `2026-12-10` `5aa21bd` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-31` `14f954c` feat(offline): use local terrain and population grids for flood scenarios
+
+### `watershed-hydrology-map`
+
+- 提交数：`5`，区间：`2026-12-06` 至 `2026-12-31`
+- `2026-12-06` `0d6e54e` 新增流域水文分析技能：填洼、D8 流向、汇流累积、Strahler 河网、流域划分，页面单击提取集水区
+- `2026-12-10` `4f68991` 数据文件按页面文件名命名，同一工作区生成多张流域图不再互相覆盖
+- `2026-12-10` `71c4ac0` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-31` `70e1517` feat(offline): use local terrain tiles for watershed analysis and display
+- `2026-12-31` `975f985` feat(offline): preview Mulan Mountain terrain and water features when fine DEM coverage is incomplete
+
+### `weather-visualization-map`
+
+- 提交数：`15`，区间：`2026-06-18` 至 `2026-12-31`
+- `2026-06-18` `8d85ce7` 从maplibre-common获取脚本
+- `2026-09-22` `498b2e6` feat: load map engines from GIS Agent /lib
+- `2026-09-22` `886ebd9` feat: switch Cesium product lib to 1.122
+- `2026-10-30` `554fa2f` fix: harden escaping
+- `2026-11-20` `e236b09` sync: unify Tianditu tk source and docs for weather-visualization-map
+- `2026-12-04` `f693a8f` chore: align with the skill authoring standard
+- `2026-12-04` `23c6601` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
+- `2026-12-05` `e59cd54` Document the offline seed/restore path for air-gapped mapviz runs.
+- `2026-12-05` `cf008f2` --region 浙江 内置视角和 11 个地市快速定位，--places 编码；雷达缺象限/过期时提示不报错
+- `2026-12-06` `c522b57` feat: copy radar/cloud/rain snapshots next to HTML and prefer local files
+- `2026-12-10` `05cceed` 技能文档去掉开发 / 测试 / 决策时间的日期
+- `2026-12-13` `214acea` feat(offline): 离线底图改写与 skill-data 快照支持
+- `2026-12-13` `d18f530` merge: 合并离线天气快照（offline-r4-20261213）
+- `2026-12-31` `5d3e52f` feat(offline): distinguish Zhejiang radar mosaics and Hangzhou station observations
+- `2026-12-31` `7c184c7` feat(offline): expose Zhejiang station radar archives and flag rainfall timestamps
+
+### `urban-spatial-monitoring`
+
+- 提交数：`1`，区间：`2026-12-30` 至 `2026-12-30`
+- `2026-12-30` `a14dddc` feat: 新增城市国土空间监测质检与三维漫游技能
+
+### `bdc-registration-tables`
+
+- 提交数：`8`，区间：`2026-12-24` 至 `2026-12-29`
+- `2026-12-24` `771c9fd` feat: add BDC registration table validation and multi-village merge for GISAgent Docker sessions
+- `2026-12-24` `962c8b8` feat: generate and validate five BDC registration sheets from template rules in GISAgent V2.0
+- `2026-12-24` `02a474f` feat: support Simplified and Traditional Chinese in BDC extraction, merge and reports (V2.1)
+- `2026-12-24` `5bd4a47` test: compare Chinese report modes across check, merge and extraction in isolated sessions
+- `2026-12-25` `e27b6eb` feat: 更新不动产入库表自动生成与核查的简繁名称与分类
+- `2026-12-29` `ea5d9a3` feat: 提供标准五表模板、缺房屋提示及实测面积格式检查
+- `2026-12-29` `21f234b` ci: 自动触发国土五技能跨仓回归并等待验收结果
+- `2026-12-29` `4cda893` ci: 隔离上游默认变量，仅传入技能名与提交 SHA
+
+### `mapgis-land-change-batch`
+
+- 提交数：`37`，区间：`2026-12-23` 至 `2026-12-29`
+- `2026-12-23` `cad552f` chore: import existing land-change batch skill v1.3
+- `2026-12-23` `79ae61d` feat: add confirmed code imports and live vertex topology checks in v1.4
+- `2026-12-24` `40d7504` 使用离线 GIS 依赖和当前 Python 解释器生成、复核并重算国土变更成果
+- `2026-12-24` `359fe3c` feat: add v1.5 land-change diagnostics, ranked repairs and reviewed workbench proposals
+- `2026-12-24` `11434ec` feat: add shared boundaries, snapping and audited parcel editing in v1.6
+- `2026-12-24` `e5c1543` feat: add v1.7 topology repair, linked rebuilding and transactional GIS editing
+- `2026-12-24` `e345f39` feat: release V1.8 intelligent land survey assistant and verified review packages
+- `2026-12-24` `3989b0b` feat: release V1.9 intelligent GIS production and autonomous workflows
+- `2026-12-24` `d6bbd74` feat: release V2.0 enterprise GIS Agent platform for land change surveys
+- `2026-12-26` `6617b1e` feat: enforce traced PLBGFW geometry, parcel balance and 47-field SHP round trips
+- `2026-12-26` `61360f2` feat: improve V2.1 PLBGFW production, topology checks and verified SHP export
+- `2026-12-26` `1be6e26` Merge PLBGFW production, geometry checks and SHP verification into the shared build workflow
+- `2026-12-26` `08b22e8` feat: add V2.2 precision governance, guarded repairs and PLBGFW acceptance workbench
+- `2026-12-26` `9f9ecb8` feat: trace exterior gaps and internal DLTB seams without changing PLBGFW geometry
+- `2026-12-26` `7cf7d89` fix: stabilize projected overlays and track unsigned PLBGFW review decisions
+- `2026-12-26` `8c1dd72` fix: reuse exact DLTB archive members during audit and clarify GISAgent handoff
+- `2026-12-26` `1624c80` feat: reconcile PLBGFW production and independent QC by source and report both coverage scopes
+- `2026-12-26` `c7b49ea` feat: trace zero-area fragments, verify individual merges and plan DLTB supplements (2.3.1)
+- `2026-12-26` `4c79cd7` feat: deliver V2.3.2 case review, topology trials and verifiable PLBGFW acceptance
+- `2026-12-26` `d2bd19c` fix: verify masked residuals and protect last-source and precision-node decisions (2.3.3)
+- `2026-12-26` `f70bc31` feat: add source-level snap and coverage evidence to verified PLBGFW builds (2.4.0)
+- `2026-12-26` `fe42792` feat: verify last-component coverage against native sources and preserve zero-area holds (2.4.1)
+- `2026-12-26` `98861cb` feat: deliver V2.4.2 geometry reconstruction and controlled case resolution
+- `2026-12-28` `4f9621f` feat: deliver V2.5 pre-change topology checks and bounded boundary reconstruction
+- `2026-12-28` `c19eda2` feat: add illustrated GIS business rules and scenario management
+- `2026-12-28` `0f9ecd3` ci: run PLBGFW offline integration checks against the updated engine
+- `2026-12-28` `6736d8a` ci: verify PLBGFW cross-skill checks on mapgis-land-change-batch main push
+- `2026-12-28` `ed541f4` feat(ui): align batch review, map workbench and rule guides with parcel publishing
+- `2026-12-28` `4709df2` feat(deploy): package Simplified Chinese PLBGFW views and local Docker SaaS review
+- `2026-12-28` `ce43b79` fix: V2.5.1 复核擦除重复残面，增加写零联合试算和签发阻断处置清单
+- `2026-12-29` `f926022` feat: V2.6 逐面核准归并、只读补库匹配、面积副本与版本化复检
+- `2026-12-29` `9438d60` feat: V2.6.1 核对异位同名面、导出索图范围和写零末件缺口，复测面积口径
+- `2026-12-29` `dbc2507` feat: route in-preview land change uploads and reruns to the session scene
+- `2026-12-29` `15f1f75` docs: 明确变更场景与离线包的简体交付链接
+- `2026-12-29` `d4111ae` ci: 自动触发国土五技能跨仓回归并等待验收结果
+- `2026-12-29` `ac42399` ci: 隔离上游默认变量，仅传入技能名与提交 SHA
+- `2026-12-29` `74645ad` feat: 整合批量变更地图、原始质检与成果验收工作台
 
 ### `sld-admin-boundary`
 
@@ -1723,50 +2546,6 @@
 - `2026-12-26` `082bc35` feat(atlas-cinema): 新增三维城市分镜、实时预览与逐帧导出，提供武汉 90 秒样例
 - `2026-12-27` `5f09ace` feat(atlas-cinema): 支持电影画质预览与逐帧导出
 
-### `atlas-earth`
-
-- 提交数：`30`，区间：`2026-10-21` 至 `2026-12-27`
-- `2026-10-21` `9e8765f` Initial commit
-- `2026-10-21` `ebf8438` Add atlas-earth skill
-- `2026-10-22` `131db87` Simplify atlas-earth skill wording.
-- `2026-10-22` `5c87c5c` Add polygon clip support for atlas-earth skill.
-- `2026-10-23` `467dde7` Add building replacement, atlas-style GLB notes, and clip vendor.
-- `2026-10-28` `0bb4106` fix: refresh explorer bundle with corrected Tiananmen Square coordinates
-- `2026-11-20` `3f917a6` sync: unify Tianditu tk source and docs for atlas-earth
-- `2026-11-30` `67f54ae` fix: resolve Overture release at runtime instead of hardcoding 2026-09-23.1
-- `2026-11-30` `a21bd00` fix: let the atlas engine resolve the Overture release, drop page-level workarounds
-- `2026-12-04` `b7c88eb` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-05` `f714f04` 探索页会自动加载广州塔城市场景：未指定城市时只交付 atlas.html，不自选城市、不读打包 JS
-- `2026-12-05` `fb30bb0` publish-explorer 经软链接调用时也能识别为主程序
-- `2026-12-06` `3e76431` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `791a10a` 新增 --place：内置城市表（含中文别名）优先，再用天地图定位；城市表移到 place.mjs 供两个脚本共用
-- `2026-12-07` `9ced54a` atlas-render：--place 与 --bbox 同给时相机不再落到陆家嘴
-- `2026-12-08` `ad5f1ea` api.md：补充 atlas 图层接口（data.* 真实数据建模 / effect.* 附加效果）与 setSeason
-- `2026-12-08` `0928911` Explorer: replace scene card images with haze-free shots
-- `2026-12-10` `7da6ebb` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `d36dd1a` feat: GISAGENT_OFFLINE_DATA 时走网关河北 Overture PMTiles
-- `2026-12-14` `68b8366` docs: 离线河北 PMTiles，内置石家庄城市点
-- `2026-12-15` `018bef4` fix(offline): 离线锁（/proc/1 兜底），子进程改 env 仍走 local:hebei
-- `2026-12-15` `f28a0c0` feat(offline): Cesium 底图离线走网关 gaode_vec
-- `2026-12-25` `fda2dfe` feat: 接入 Atlas 1.0.0 双后端与离线城市数据，保留区域网关和地球探索
-- `2026-12-25` `a559da4` feat(ui): 统一 Atlas 环境面板与昼夜演示，优化地球多尺度浏览和城市工具
-- `2026-12-26` `429cb24` feat(atlas-earth): 更新八城地标探索卡片实景截图
-- `2026-12-26` `8cc8a7d` feat(atlas-earth): 全球探索起步，重整环境、图层、镜头工具及分档加载诊断
-- `2026-12-26` `b20d6d2` feat(atlas-earth): 接入 23.8 实时探索页，更新天地图配置和自适应加载诊断
-- `2026-12-27` `c483c08` chore(atlas-earth): 更新广州塔与海心桥夕照探索卡片
-- `2026-12-27` `d9da214` feat(atlas-earth): 适配 23.9 探索页，校准广州塔全景并增加海心桥与海心沙搜索镜头
-- `2026-12-27` `94d902b` feat(atlas-earth): 支持电影画质与离线街区 DEM 平滑插值
-
-### `atlas-roam`
-
-- 提交数：`6`，区间：`2026-12-15` 至 `2026-12-27`
-- `2026-12-15` `c14895d` 新增 atlas-roam 技能：真实城市自由漫游
-- `2026-12-15` `9240bcc` 灯光秀文字从用户提示词里取，支持中文；修正页面配置的 < 转义
-- `2026-12-25` `ae93480` feat: 使用 Atlas 1.0.0 统一离线漫游、驾驶、飞行与灯光秀
-- `2026-12-25` `a8a70e8` feat(ui): 优化漫游模式切换、驾驶仪表、高架高度提示和操作指南
-- `2026-12-26` `5492aea` feat(roam): 城市总览与道路落点、步行双视角、二维导航及单次无人机灯光秀
-- `2026-12-27` `1aa7cea` feat(atlas-roam): 接入驾驶舱、漫游模式快捷切换与楼梯定位
-
 ### `city-sandbox-map`
 
 - 提交数：`5`，区间：`2026-12-18` 至 `2026-12-27`
@@ -1775,62 +2554,6 @@
 - `2026-12-25` `95ce746` feat(ui): 优化沙盘布局，新增地标直达栏并接入共享环境面板
 - `2026-12-25` `57bc41b` feat(landmarks): 补齐京渝西安成都 37 个地标，优化广州塔和东方明珠
 - `2026-12-27` `16f7252` feat(landmarks): 重建广州海心桥曲线桥面和海心沙看台风帆，更新 Blender 工程与模型清单
-
-### `change-detection-map`
-
-- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-26`
-- `2026-06-18` `43b8a38` 从maplibre-common获取脚本
-- `2026-09-22` `db6ec1b` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `00448e1` chore: use MapLibre 5.24.0
-- `2026-10-27` `7528703` sync: update change-detection-map from local skills
-- `2026-10-30` `857e77b` fix: harden startup; use MapLibre 5.24.0
-- `2026-11-20` `0a9b586` sync: unify Tianditu tk source and docs for change-detection-map
-- `2026-12-04` `5ef35b5` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `a4d5783` chore: align with the skill authoring standard
-- `2026-12-04` `fd710cd` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `59aae3f` feat: 内置 Esri Wayback 期次，按当地拍摄日期选两期影像
-- `2026-12-05` `5bfaf1f` 压缩 description 到 420 字节内
-- `2026-12-06` `d006a55` 补“已找到的数据来源”小节（skills-lint G3）
-- `2026-12-07` `edf6849` fix: 期次目录移出 assets/data，缺失时联网读 Esri 配置兜底
-- `2026-12-10` `03aa5a8` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `46a53ab` feat(offline): 双时相影像改走网关 Wayback 河北快照
-- `2026-12-26` `d7fc44e` 支持 Sentinel-2、NASA GIBS 免密钥双时相对比及国内影像源配置
-- `2026-12-26` `a2e3664` 默认使用 Sentinel-2 对比两期影像，仅显式选择时使用 Wayback
-
-### `chinese-painting-map`
-
-- 提交数：`31`，区间：`2026-10-28` 至 `2026-12-25`
-- `2026-10-28` `367a3c6` feat: 新增国画长卷地图技能 chinese-painting-map
-- `2026-10-29` `4dbfacb` fix: 补建建筑与原画对应，只落在原画房屋区
-- `2026-10-29` `150442c` feat: 对照原画逐棵补种树木
-- `2026-10-29` `d8f55e6` feat: 补种城内、城门与城外街市的树木
-- `2026-10-29` `87001dd` feat: 逐段细看原画补齐漏标树木
-- `2026-10-29` `7c97594` feat: 补齐郊野树木，柳枝收拢并加干皴
-- `2026-10-29` `212eccc` feat: 树木扩成树丛，新增杏花、槐榆、竹
-- `2026-10-29` `bcf7b3f` docs: 校正树木总数为 251 棵
-- `2026-10-29` `756ff92` feat: 新增坡岸、块石、立石、烟霭与元素映射表
-- `2026-10-29` `74b711d` feat: 画卷上缘外加一道可开关的远山
-- `2026-10-29` `271fa03` feat: 立石按山水画石法精细化
-- `2026-10-29` `b2b6e28` feat: 立石再精细化，近看不糊
-- `2026-10-29` `3eec634` feat: 坡岸、块石精细化，立石旁配树石小景
-- `2026-10-29` `99d408a` feat: 国画长卷地图通用化，任意画卷可复现完整效果
-- `2026-10-29` `4b6bcbd` feat: 新增 ambientScale、--source 署名与水域掩膜脚本
-- `2026-10-29` `f529f8c` feat: 据八幅传世长卷验证补齐通用能力
-- `2026-10-29` `5465bcd` feat: 模型画风协调与标注校验
-- `2026-10-29` `fb7415d` fix: 元素模型按元素框铺放，水墨调色跟随绢色
-- `2026-10-29` `21401d0` feat: 远山重画为峰头簇聚的叠嶂并随画风配色
-- `2026-10-29` `73c4946` docs: 通用能力收尾：能力边界、截图自检脚本与脚本一览
-- `2026-10-29` `dd94699` fix: 内置示范通过标注校验；zones 与元素重叠降为提示
-- `2026-10-29` `6671128` fix: 内置示范汴河南岸路径移到岸上，全部通过标注校验
-- `2026-10-29` `841f95b` fix: 删去落在河面上的汴河南岸路径，内置示范通过标注校验
-- `2026-12-04` `aa01acd` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `6b90f8e` chore: align with the skill authoring standard
-- `2026-12-04` `b79412d` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `390b10c` 压缩 description 到 420 字节内
-- `2026-12-06` `8cb8615` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `8fca595` 新增 --place/--city：预设别名优先，再用天地图定位锚点
-- `2026-12-10` `fc784f1` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-25` `e12cd1a` docs: 明确专用制图请求与二维矢量地图设计的触发边界
 
 ### `citywalk-route-map`
 
@@ -2032,100 +2755,12 @@
 - `2026-12-24` `f021b0b` 在钴矿图中分厂展示园区运营商、入驻企业和地方政府的核查依据
 - `2026-12-24` `660303d` 区分华飞股东披露、海关申报与矿业产量，保留未填报空值
 
-### `community-life-circle-map`
-
-- 提交数：`5`，区间：`2026-12-06` 至 `2026-12-24`
-- `2026-12-06` `a3d70a2` 新增 community-life-circle-map：15 分钟社区生活圈评估（GB 50180-2018，路网步行距离，天地图 POI 补充，地名经天地图纠偏）
-- `2026-12-06` `0fc0bef` docs: 空间库说明改为通用表述，不写本机只有哪些城市
-- `2026-12-09` `e3a7e45` community-life-circle-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
-- `2026-12-10` `6cbdbe6` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-24` `8c72daf` 将标注入口和步行路网边界交点接入离线生活圈分析
-
-### `emergency-coverage-map`
-
-- 提交数：`5`，区间：`2026-12-06` 至 `2026-12-24`
-- `2026-12-06` `2eab634` 新增应急设施覆盖与选址技能：消防站 5 分钟 / 急救站 5 公里路网覆盖，人口覆盖率与最大覆盖选址
-- `2026-12-06` `6276d18` docs: 空间库说明改为通用表述，不写本机只有哪些城市
-- `2026-12-09` `05314fd` emergency-coverage-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
-- `2026-12-10` `7ace295` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-24` `f0eb787` 在离线覆盖分析中关联消防调派案例与院前急救统计
-
-### `statistical-thematic-map`
-
-- 提交数：`23`，区间：`2026-06-18` 至 `2026-12-24`
-- `2026-06-18` `df3e46b` 从maplibre-common获取脚本
-- `2026-09-22` `c50b962` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `f853f73` chore: use MapLibre 5.24.0
-- `2026-10-27` `8b50d0e` sync: update statistical-thematic-map from local skills
-- `2026-10-30` `12558c3` docs: add GB/T 18317 basis and 17797 erratum
-- `2026-10-30` `3e83185` Revert "docs: add GB/T 18317 basis and 17797 erratum"
-- `2026-10-30` `db4f6f0` fix: harden network, startup, escaping; use MapLibre 5.24.0
-- `2026-11-20` `547cd95` sync: unify Tianditu tk source and docs for statistical-thematic-map
-- `2026-12-04` `d06bd8f` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `6aab89b` chore: align with the skill authoring standard
-- `2026-12-04` `e8c0be4` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `4fbf73a` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `1a0e696` statistical-thematic-map: 内置官方统计快照，一次调用出图
-- `2026-12-05` `054403e` docs: 数据缺失时按官方来源联网取数，写清来源、搜索词和预算
-- `2026-12-06` `be6246f` 补数据来源小节；摘要提示不需要再读或修改 HTML（skills-lint G3/G5）
-- `2026-12-07` `0e24e79` fix: 内置统计数据移出 assets/data；离线 seed 说明只在离线部署时适用
-- `2026-12-07` `96815c2` merge: 合并 statistical-thematic-map 分支（离线说明已按在线/离线限定改写进 main）
-- `2026-12-07` `73f6b66` docs: route place/brand counts to postgis-cli before web scraping
-- `2026-12-09` `2e8ee7c` fetch-boundary: 内置表查不到时用 DataV 全国区划清单查编码
-- `2026-12-10` `733cf20` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `1b300a4` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `41019ae` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-24` `e473b19` 离线湖北统计图使用完整省级边界并校验 17 个地区
-
-### `tide-gauge-map`
-
-- 提交数：`20`，区间：`2026-06-18` 至 `2026-12-24`
-- `2026-06-18` `cdb80b3` 从maplibre-common获取脚本
-- `2026-09-22` `2c6b7f4` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `544fcfa` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `bca992c` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `97fac79` chore: use MapLibre 5.24.0
-- `2026-10-27` `9b040d6` sync: update tide-gauge-map from local skills
-- `2026-10-27` `3d71c5e` Revert "sync: update tide-gauge-map from local skills"
-- `2026-10-27` `63925f4` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `f0f98f8` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `d37d32d` fix: harden network, startup, escaping; use MapLibre 5.24.0
-- `2026-11-20` `f9400ab` sync: unify Tianditu tk source and docs for tide-gauge-map
-- `2026-12-04` `a74d827` chore: align with the skill authoring standard
-- `2026-12-04` `7ffbf3e` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `9da78bb` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-06` `bccf898` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-10` `ef4587d` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `b74dd5d` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `31fdcea` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-14` `577d515` 修复三维模式报错 VEC is not defined
-- `2026-12-24` `48826f1` 展示离线潮位、基准面及历史观测的邻站参考
-
 ### `transit-road-coverage-map`
 
 - 提交数：`3`，区间：`2026-12-09` 至 `2026-12-24`
 - `2026-12-09` `eb42307` Add transit-road-coverage-map skill: bus stop coverage and road network density
 - `2026-12-10` `8645172` 技能文档去掉开发 / 测试 / 决策时间的日期
 - `2026-12-24` `8eb5663` 按站点和线路查询离线公交站序、起点班次与服务时段
-
-### `storymap-template`
-
-- 提交数：`15`，区间：`2026-06-18` 至 `2026-12-23`
-- `2026-06-18` `b1b4068` 从maplibre-common获取脚本
-- `2026-09-22` `8db9909` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `e3d530a` chore: use MapLibre 5.24.0
-- `2026-10-27` `cedbf01` sync: update storymap-template from local skills
-- `2026-10-30` `2bfc9df` fix: harden network, glyphs, escaping; use MapLibre 5.24.0
-- `2026-11-20` `883ac1c` sync: unify Tianditu tk source and docs for storymap-template
-- `2026-12-04` `bc2faa8` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `cadfb42` chore: align with the skill authoring standard
-- `2026-12-04` `601f4a6` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `05aa714` feat: 地图故事一次出图——内置示例固化坐标、编码越界自动重试、去掉抓图流程
-- `2026-12-05` `69ad9ac` 江汉关改用江汉关大楼坐标
-- `2026-12-06` `0b7c7f5` 补“已找到的数据来源”小节（skills-lint G3）
-- `2026-12-06` `82552f8` 地名定位改用 resolve-place（含 POI 兜底和 bound 校验），去掉伪装 User-Agent 的直连代码
-- `2026-12-10` `53dc713` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-23` `06febe7` 升级故事地图的卡片演示、地形地物动画和飞行底图预加载
 
 ### `carbon-storage-map`
 
@@ -2137,41 +2772,10 @@
 - 提交数：`1`，区间：`2026-12-22` 至 `2026-12-22`
 - `2026-12-22` `f27ebcc` feat: 新增干旱监测（SPI / SPEI）交互地图技能
 
-### `tourist-attraction-map`
-
-- 提交数：`20`，区间：`2026-06-18` 至 `2026-12-22`
-- `2026-06-18` `e03d847` 从maplibre-common获取脚本
-- `2026-09-22` `0936344` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `3aefc1b` chore: use MapLibre 5.24.0
-- `2026-10-27` `92d5335` sync: update tourist-attraction-map from local skills
-- `2026-10-30` `aa400a8` fix: harden network, startup, escaping; use MapLibre 5.24.0
-- `2026-12-04` `5bfd16a` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `8965ad2` chore: align with the skill authoring standard
-- `2026-12-04` `f3db104` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `4868e4c` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `300d104` 内置杭州 26 个景点；--places 脚本编码；未知参数退出；摘要
-- `2026-12-06` `b05d3d7` 规则补“不要改 HTML”（skills-lint G2）
-- `2026-12-10` `8890ffb` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `1dd7da9` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
-- `2026-12-16` `160f975` 景点分布图：五套风格、真实水系路网底图、浮雕沙盘、地标插画
-- `2026-12-16` `328f99d` 景点分布图：知名景点专属插画，重点景点缺图时提示检索或生成
-- `2026-12-16` `7397b4a` 景点分布图：插画按清单顺序占位；坐标待核实的提示写明原因和处理办法
-- `2026-12-16` `a878669` SKILL.md：说明脚本会核对天地图匹配结果，带“?”的点怎么处理
-- `2026-12-16` `c288c79` 景点分布图：外缘投影改用错开叠放的面，去掉毛刺；数据文件名带风格
-- `2026-12-16` `eec2fae` 景点分布图：景点按区县均衡分布，内置杭州清单补齐 13 个区县
-- `2026-12-22` `219829b` 区分景点分布总览与 CityWalk 步行路线规划的适用场景
-
 ### `wind-solar-siting-map`
 
 - 提交数：`1`，区间：`2026-12-22` 至 `2026-12-22`
 - `2026-12-22` `89c94a9` feat: 新增风光资源评估与电站选址交互地图技能
-
-### `disaster-event-brief-map`
-
-- 提交数：`3`，区间：`2026-12-17` 至 `2026-12-18`
-- `2026-12-17` `bbd436a` 新增 disaster-event-brief-map：灾害事件速报图
-- `2026-12-17` `ed409b0` 取稿脚本、地形选项、来源链接弹窗
-- `2026-12-18` `040620a` 取稿补位、非地震示例与三维等高线
 
 ### `figure-trajectory-map`
 
@@ -2179,62 +2783,6 @@
 - `2026-12-17` `293f15a` 新增 figure-trajectory-map：路线叙事（行迹长卷）
 - `2026-12-17` `43309d1` 内置郑和下西洋示例（丝路主题，三段航线 19 站）
 - `2026-12-17` `1434c13` 时间轴阶段标签只显示阶段名，路线名放到悬停提示
-
-### `3d-building-map`
-
-- 提交数：`25`，区间：`2026-06-17` 至 `2026-12-16`
-- `2026-06-17` `076a97f` 避免路径错误
-- `2026-06-17` `474cd4c` Merge branch 'main' of http://code.maptex.top/xcsmartdatabase/skills/3d-building-map
-- `2026-06-18` `45de01a` 从maplibre-common获取脚本
-- `2026-09-22` `12ed03b` feat: load map engines from GIS Agent /lib
-- `2026-10-21` `5f12df1` Improve building parts and roof rendering
-- `2026-10-22` `1b35724` feat: sculpt WFC landmark and color/query by parent building
-- `2026-10-26` `412c810` chore: use MapLibre 5.24.0
-- `2026-10-27` `5aa3dc6` Match Atlas building shapes with real roof meshes
-- `2026-10-27` `6a7c4a2` Merge origin/main: adopt MapLibre 5.24.0, keep Atlas-aligned modeling
-- `2026-10-30` `d7ec4d0` fix: harden network, escaping
-- `2026-11-20` `df18219` sync: unify Tianditu tk source and docs for 3d-building-map
-- `2026-12-04` `e151ca2` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `6a9540f` chore: align with the skill authoring standard
-- `2026-12-04` `a44b719` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `8281e15` Overpass 全部失败时自动改用 Overture 建筑；去掉嵌套重试
-- `2026-12-05` `0376ebd` 改用 maplibre-common 的 overpassQuery 与 Overture 转换
-- `2026-12-05` `bf9323f` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `8ca5e12` 压缩 description 到 420 字节内
-- `2026-12-06` `249c0d6` 3d-building-map：--place 一步完成定位、取建筑、出页
-- `2026-12-06` `5cc656a` fix(offline): no empty page on 0 buildings; Overpass snapshot via net.mjs
-- `2026-12-10` `a100206` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-11` `be20767` 离线优先从库内 overture_cn_city.buildings 取建筑
-- `2026-12-13` `0a76fa2` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `fdd454a` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-16` `a4d21b6` --source auto 改为先 Overture 建筑，取不到再 Overpass
-
-### `classic-hiking-route-map`
-
-- 提交数：`23`，区间：`2026-06-15` 至 `2026-12-16`
-- `2026-06-15` `a7d4d94` Initial classic hiking route map skill
-- `2026-06-18` `31f96b0` 从maplibre-common获取脚本
-- `2026-09-22` `d71dc57` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `7d56838` chore: use MapLibre 5.24.0
-- `2026-10-27` `df2a0e8` sync: update classic-hiking-route-map from local skills
-- `2026-10-27` `cc1d326` Revert "sync: update classic-hiking-route-map from local skills"
-- `2026-10-27` `58b99e4` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-30` `e2083d9` feat: rewrite hiking route map v2 (OSM points, BRouter trails, 3D flythrough)
-- `2026-11-20` `266ed41` sync: unify Tianditu tk source and docs for classic-hiking-route-map
-- `2026-12-04` `8aefb7c` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `c771af0` chore: align with the skill authoring standard
-- `2026-12-04` `f8c6e48` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `c90d75b` 改用 maplibre-common 的 overpassQuery（节点轮换、坏镜像跳过）
-- `2026-12-05` `2f46f85` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `4d8412f` --route 黄山 内置路线，修正鳌鱼峰关键词；未知参数退出；压缩 description
-- `2026-12-06` `85d4887` 写明调用目标；摘要提示不需要再读或修改（skills-lint G1/G2/G5）
-- `2026-12-06` `40a0ee4` 徒步路线图加等高线开关（dem-contour.js）
-- `2026-12-06` `49c528d` Load net.mjs so offline runs use the skill-data snapshots
-- `2026-12-10` `36e3b87` Overpass 不可用时改用 Overture 中的 OSM 命名要素定点
-- `2026-12-10` `3e78a47` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-11` `b88e45a` 离线路线走网关 /route/v1/foot，不打 BRouter 和高程补全
-- `2026-12-13` `0dfe658` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
-- `2026-12-16` `c6e79fd` 命名要素先读 Overture，取不到再 Overpass
 
 ### `diorama-city-map`
 
@@ -2265,54 +2813,6 @@
 - `2026-12-10` `636566c` Overture base 缺失时照常出图；台湾定位失败时打印地理编码的建议
 - `2026-12-16` `aa62ed0` 道路、水系、绿地先读 Overture，取不到再 Overpass
 
-### `flight-tracker-map`
-
-- 提交数：`23`，区间：`2026-06-18` 至 `2026-12-16`
-- `2026-06-18` `158e107` 从maplibre-common获取脚本
-- `2026-09-22` `3fb7de7` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `16f8b8a` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `71bd4bb` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `2c50dcc` chore: use MapLibre 5.24.0
-- `2026-10-27` `2c90056` sync: update flight-tracker-map from local skills
-- `2026-10-27` `6b989a0` Revert "sync: update flight-tracker-map from local skills"
-- `2026-10-27` `9537252` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `ea5afb4` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `ef643df` fix: harden network, startup, glyphs, escaping; use MapLibre 5.24.0
-- `2026-11-20` `d94465d` sync: unify Tianditu tk source and docs for flight-tracker-map
-- `2026-12-04` `5219c5e` chore: align with the skill authoring standard
-- `2026-12-04` `c4022f1` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `c6eeb3d` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `b5945ad` 压缩 description 到 420 字节内
-- `2026-12-06` `7f77a2c` 删掉未实现的单航班焦点模式与 --icao24/--callsign；补 skills-lint G1–G5
-- `2026-12-06` `ed06729` OpenSky 覆盖按区域实测写入；“全球”请求默认用美国本土框，内陆城市如实说明可能为空
-- `2026-12-06` `f49b915` fix: do not auto-fetch OpenSky when local snapshot is missing
-- `2026-12-10` `928a8f7` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `5d00948` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `bd692f4` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-14` `d770155` 修复三维模式报错 VEC is not defined
-- `2026-12-16` `0ad6143` 三维飞机图标 SVG 补宽高并整串编码，同色复用
-
-### `poi-heatmap-map`
-
-- 提交数：`17`，区间：`2026-06-18` 至 `2026-12-16`
-- `2026-06-18` `6e28cec` 从maplibre-common获取脚本
-- `2026-09-22` `e357a30` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `1c964c9` chore: use MapLibre 5.24.0
-- `2026-10-27` `082bcc8` sync: update poi-heatmap-map from local skills
-- `2026-10-30` `aa51e1c` fix: harden network, startup, glyphs, escaping; use MapLibre 5.24.0
-- `2026-11-20` `670e4f3` sync: unify Tianditu tk source and docs for poi-heatmap-map
-- `2026-12-04` `61a0f66` chore: align with the skill authoring standard
-- `2026-12-04` `c570abe` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `ac38c8b` Overpass 不可用时改用 Overture places；全部失败退出码 3，不生成空页面
-- `2026-12-05` `cb6a4db` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `42cb183` 范围按地名走天地图：新增 --place/--city/--radius/--geo-bbox/--title
-- `2026-12-05` `bb99b86` --no-fetch 时沿用工作空间 data/poi.json 的范围，不访问天地图
-- `2026-12-06` `b3a98d6` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-10` `8a13328` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `9094cea` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `a49b3ed` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-16` `19f9d49` 先读 Overture places，类型对不上或取不到时再查 Overpass
-
 ### `population-hex-3d-map`
 
 - 提交数：`4`，区间：`2026-12-07` 至 `2026-12-16`
@@ -2320,33 +2820,6 @@
 - `2026-12-09` `d0a72e2` population-hex-3d-map: 不再写死空间库表名和城市名单，支持 --schema / --prefix
 - `2026-12-10` `3d46607` 技能文档去掉开发 / 测试 / 决策时间的日期
 - `2026-12-16` `0f75d99` 修正“生成一个天门市人口分布图”识别成“天门市图”；WorldPop 改 1000 像元小块 6 路并发
-
-### `protected-area-map`
-
-- 提交数：`23`，区间：`2026-06-18` 至 `2026-12-16`
-- `2026-06-18` `be74026` 从maplibre-common获取脚本
-- `2026-09-22` `1dd8f82` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `6c0b596` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `a43ba46` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `33e91da` chore: use MapLibre 5.24.0
-- `2026-10-27` `0e49004` sync: update protected-area-map from local skills
-- `2026-10-27` `4607086` Revert "sync: update protected-area-map from local skills"
-- `2026-10-27` `cdabea8` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `1acf85e` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `9fa5b6f` fix: harden network, startup, escaping; use MapLibre 5.24.0
-- `2026-11-20` `33296db` sync: unify Tianditu tk source and docs for protected-area-map
-- `2026-12-04` `895e83d` chore: align with the skill authoring standard
-- `2026-12-04` `9c8d826` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `ee315e2` Overpass 全部节点失败时退出码 3，不再生成空地图；改用共用节点轮换
-- `2026-12-05` `debe14c` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `ac8f7cc` 压缩 description 到 420 字节内
-- `2026-12-06` `e14fac3` protected-area-map：--region/--adcode 取 DataV 边界并裁剪、打印摘要
-- `2026-12-06` `453debe` 保护区地图：Overpass 不可用时改用 Overture 兜底
-- `2026-12-10` `25030fd` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `a7e3ed8` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `cffa2c3` merge: 合并离线快照支持（offline-r4-20261213）
-- `2026-12-14` `c55f6aa` 修复三维模式报错 VEC is not defined
-- `2026-12-16` `5adf3d8` 省市范围先读 Overture 保护区，取不到再查 Overpass
 
 ### `arnis-earth`
 
@@ -2411,71 +2884,6 @@
 - `2026-12-14` `262cbe6` feat(offline): 地形 DEM 走网关 terrarium 瓦片，底图走 gaode_vec
 - `2026-12-14` `db3d447` chore: 提交离线接线相关的 SKILL.md / 标注与分析资源
 
-### `china-historical-map`
-
-- 提交数：`13`，区间：`2026-08-07` 至 `2026-12-14`
-- `2026-08-07` `4eceb0d` Initial china historical map skill
-- `2026-09-22` `36fa7db` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `860c8db` chore: use MapLibre 5.24.0
-- `2026-10-27` `f8a6f0f` sync: update china-historical-map from local skills
-- `2026-10-30` `5d33d15` fix: harden network, startup; use MapLibre 5.24.0
-- `2026-12-04` `993e41e` fix: strip a UTF-8 BOM from user-supplied JSON before parsing
-- `2026-12-04` `f43c150` chore: align with the skill authoring standard
-- `2026-12-04` `7fce507` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `e2898a2` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `c2e6b8e` 多个朝代按“或”匹配，支持明清/唐宋连写，省份+朝代退回全国图；摘要与规则
-- `2026-12-06` `26fa893` 补“已找到的数据来源”小节（skills-lint G3）
-- `2026-12-10` `9ece0d6` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `0b41317` feat(offline): 历史地图改走网关 hist_* 朝代瓦片，不再请求复旦/中研院
-
-### `earthquake-realtime-map`
-
-- 提交数：`19`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `f43d598` 从maplibre-common获取脚本
-- `2026-09-22` `ce9ffdc` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `ae8b53a` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `9988553` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `de26928` chore: use MapLibre 5.24.0
-- `2026-10-27` `6e1dd7f` sync: update earthquake-realtime-map from local skills
-- `2026-10-27` `1adf56b` Revert "sync: update earthquake-realtime-map from local skills"
-- `2026-10-27` `c9b1dd1` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `3b16c53` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `de66a92` fix: harden network, startup, escaping; use MapLibre 5.24.0
-- `2026-11-20` `b222588` sync: unify Tianditu tk source and docs for earthquake-realtime-map
-- `2026-12-04` `098a7fb` chore: align with the skill authoring standard
-- `2026-12-04` `57344e2` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `b9be820` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-06` `d87b288` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-10` `c4b1a15` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `f5a1637` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `5900cae` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-14` `79d2362` 修复三维模式报错 VEC is not defined
-
-### `eonet-event-map`
-
-- 提交数：`21`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `3891999` 从maplibre-common获取脚本
-- `2026-09-22` `e9cfab9` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `182fe76` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `492e802` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `b0e4951` chore: use MapLibre 5.24.0
-- `2026-10-27` `d0e6873` sync: update eonet-event-map from local skills
-- `2026-10-27` `529b831` Revert "sync: update eonet-event-map from local skills"
-- `2026-10-27` `2f4ce84` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `fea1156` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `9bf3e19` fix: harden network, startup, escaping; use MapLibre 5.24.0
-- `2026-11-20` `c2348b4` sync: unify Tianditu tk source and docs for eonet-event-map
-- `2026-12-04` `ae0edc3` chore: align with the skill authoring standard
-- `2026-12-04` `024ff17` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `5c3defb` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `6127a46` fix: 修复 import 语法错误（tianditu import 被插进了 fs import 的花括号里，脚本无法运行）
-- `2026-12-05` `032d230` 结尾打印事件清单；未知参数退出；记录数据来源
-- `2026-12-06` `3a9afe0` fix: repair import and skip auto NASA fetch when offline snapshot missing
-- `2026-12-10` `013cafc` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `dc9966e` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `a58420f` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-14` `2c84fc3` 修复三维模式报错 VEC is not defined
-
 ### `ndvi-vegetation-map`
 
 - 提交数：`16`，区间：`2026-06-18` 至 `2026-12-14`
@@ -2496,76 +2904,6 @@
 - `2026-12-14` `d727aab` 修复三维模式报错 VEC is not defined
 - `2026-12-14` `686dae2` feat(offline): NDVI 影像改走网关预抓（Terra 三个时次，按日期就近映射）
 
-### `nightlight-map`
-
-- 提交数：`16`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `fd8e205` 从maplibre-common获取脚本
-- `2026-09-22` `b86d508` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `f6b9df4` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `bd1142f` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `80e9596` chore: use MapLibre 5.24.0
-- `2026-10-27` `cf72bd1` sync: update nightlight-map from local skills
-- `2026-10-27` `6e369b3` Revert "sync: update nightlight-map from local skills"
-- `2026-10-27` `48c2d30` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `15b8444` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-11-20` `2918eda` sync: unify Tianditu tk source and docs for nightlight-map
-- `2026-12-04` `bba523d` chore: align with the skill authoring standard
-- `2026-12-04` `dd1bd05` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `57fafed` feat: 夜光对比一次出图——双时相卷帘、标题参数、可用日期检查
-- `2026-12-06` `22a0cef` 补“已找到的数据来源”小节（skills-lint G3）
-- `2026-12-10` `82ced62` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `2c10550` feat(offline): 夜光影像改走网关预抓（Black Marble 2012/2016、VIIRS N20 两期）
-
-### `nowcasting-map`
-
-- 提交数：`15`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `0c3ce4a` 从maplibre-common获取脚本
-- `2026-09-22` `2bf031b` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `d1980ea` chore: use MapLibre 5.24.0
-- `2026-10-27` `7632f84` sync: update nowcasting-map from local skills
-- `2026-10-30` `527acbf` fix: harden network, startup; use MapLibre 5.24.0
-- `2026-11-20` `5a94c3c` sync: unify Tianditu tk source and docs for nowcasting-map
-- `2026-12-04` `9c0a43f` chore: align with the skill authoring standard
-- `2026-12-04` `ea480d5` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `2e0cf0a` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-06` `0227228` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `4e60057` fix: prefer local weather-maps.json before RainViewer
-- `2026-12-10` `8e67c46` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `d034c4e` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `72e45c2` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-14` `44c31bf` feat(offline): 雷达 13 帧改走网关 rainviewer_00..12，不再打 RainViewer
-
-### `openmeteo-contour-forecast-map`
-
-- 提交数：`27`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `f2319e5` 从maplibre-common获取脚本
-- `2026-09-22` `fefd5ba` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `b722bb2` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `41fa57a` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `617ba76` chore: use MapLibre 5.24.0
-- `2026-10-27` `9fcc42d` sync: update openmeteo-contour-forecast-map from local skills
-- `2026-10-27` `4d447bc` Revert "sync: update openmeteo-contour-forecast-map from local skills"
-- `2026-10-27` `7c286e4` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `6c2dd44` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `7cc6ae1` fix: harden network, startup, glyphs; use MapLibre 5.24.0
-- `2026-11-20` `772a971` sync: unify Tianditu tk source and docs for openmeteo-contour-forecast-map
-- `2026-12-04` `29589b1` chore: align with the skill authoring standard
-- `2026-12-04` `2244db6` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `d3917e0` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `1618854` fix: 修复 import 语法错误；多要素一次抓取、按配额分批、限流自动重试
-- `2026-12-06` `522bdd7` 补“已找到的数据来源”小节（skills-lint G3）
-- `2026-12-06` `95b423e` fix: repair import; skip live grid fetch without a local snapshot
-- `2026-12-06` `5fe95d8` 等值线先在网格上平滑加密（高斯 + 双三次，同 MetPy zoom_xarray）再画，去掉边框线；Cesium 点 3D 才加载，数据时间轴只存一份
-- `2026-12-06` `facaf09` 配额用完立即停并说明原因（不经 net.mjs 的 429 重试，避免误报超时），全部失败退出码 3；抓取失败的点保留占位，不再错位
-- `2026-12-06` `dec3b34` 海洋要素按有无数据划平滑海岸线，陆地不着色不画线；海洋要素和风场默认 22×22（一分钟配额内抓完，海温 65 s → 4 s）
-- `2026-12-06` `39c9445` 填色默认连续渐变、矢量要素加流动粒子；海流方向按“流向”换算，浪高 / 海流按自身量级着色
-- `2026-12-06` `869c4b4` offline: 无预取快照时页面提示「无离线数据」；SKILL.md 说明覆盖区域并要求停止
-- `2026-12-06` `3205562` SKILL.md：预抓覆盖按现在的默认网格写（风场与海洋要素 22×22）
-- `2026-12-10` `af9a55d` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `62308e8` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `90dba1f` merge: 合并离线河北快照（offline-r4-20261213）
-- `2026-12-14` `295c41f` 修复三维模式报错 VEC is not defined
-
 ### `postgis-poi-address`
 
 - 提交数：`10`，区间：`2026-10-10` 至 `2026-12-14`
@@ -2579,94 +2917,6 @@
 - `2026-12-06` `f81e8ed` 写明不要启动、注册或修改本机服务和数据库（skills-lint G6）
 - `2026-12-06` `1d17be8` search_poi.py: fix redact_text import
 - `2026-12-14` `08ec63e` fix(poi-address): 补回丢失的 preview.html 预览模板
-
-### `route-navigation`
-
-- 提交数：`16`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `d6b632c` 从maplibre-common获取脚本
-- `2026-09-22` `70db3ae` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `cd7cac8` chore: use MapLibre 5.24.0
-- `2026-10-27` `a19ea91` sync: update route-navigation from local skills
-- `2026-10-30` `32a7e35` fix: harden startup, escaping; use MapLibre 5.24.0
-- `2026-11-20` `f0fe2f5` sync: unify Tianditu tk source and docs for route-navigation
-- `2026-12-04` `bf45a8e` chore: align with the skill authoring standard
-- `2026-12-04` `515ffe2` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `f01718b` 压缩 description 到 420 字节内
-- `2026-12-06` `62db1f1` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `0b53013` 新增 --city/--place/--from/--to/--via 起终点经天地图定位并预置路线；页面搜索先在视野附近搜天地图 POI；fitBounds 内边距按地图尺寸自适应
-- `2026-12-10` `4fd07ff` 默认在线走公网 OSRM，GISAGENT_OFFLINE_DATA=1 才用库内 pgRouting
-- `2026-12-10` `bb15f1f` 路径失败提示中文化；只采用最后一次路径请求的结果；安全写入路由地址
-- `2026-12-10` `ecb1fe2` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-11` `af936bb` 离线路由地址改走公共 offline.mjs / 网关 pgRouting
-- `2026-12-14` `9cccd56` feat(offline): 路由页底图走网关 gaode_vec，路由走内网 pgRouting
-
-### `shipping-ais-map`
-
-- 提交数：`18`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `be17c9e` 从maplibre-common获取脚本
-- `2026-09-22` `6257e2a` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `bf8011d` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `70c66a0` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `3383d62` chore: use MapLibre 5.24.0
-- `2026-10-27` `f12a1e4` sync: update shipping-ais-map from local skills
-- `2026-10-27` `5360060` Revert "sync: update shipping-ais-map from local skills"
-- `2026-10-27` `082793d` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `22f76a4` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `2d661af` fix: harden startup, glyphs, escaping; use MapLibre 5.24.0
-- `2026-11-20` `b2b440d` sync: unify Tianditu tk source and docs for shipping-ais-map
-- `2026-12-04` `2e8feb6` chore: align with the skill authoring standard
-- `2026-12-04` `626aa44` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `a369b38` 压缩 description 到 420 字节内
-- `2026-12-06` `23d6e70` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `4e01138` 船舶 AIS 改为示意图：去掉“实时”，页面注明样本数据非实时；记录 Digitraffic 免 key 来源
-- `2026-12-10` `c4e6908` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-14` `34ab66e` 修复三维模式报错 VEC is not defined
-
-### `stac-browser-map`
-
-- 提交数：`20`，区间：`2026-06-18` 至 `2026-12-14`
-- `2026-06-18` `894200d` 从maplibre-common获取脚本
-- `2026-09-22` `ef1bc36` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `18639ea` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `45ac968` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `6dd0a7f` chore: use MapLibre 5.24.0
-- `2026-10-27` `19e1511` sync: update stac-browser-map from local skills
-- `2026-10-27` `41abc41` Revert "sync: update stac-browser-map from local skills"
-- `2026-10-27` `cc31e43` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `91c9cda` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `e0d86bc` fix: harden network, startup; use MapLibre 5.24.0
-- `2026-11-20` `abb0547` sync: unify Tianditu tk source and docs for stac-browser-map
-- `2026-12-04` `0c37ac6` chore: align with the skill authoring standard
-- `2026-12-04` `df64ed6` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `fd9edd8` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `3ae4480` 压缩 description 到 420 字节内
-- `2026-12-06` `316c7a8` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-10` `f6284b4` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `e92c1d8` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `49af985` merge: 合并离线底图与快照支持（offline-r4-20261213）
-- `2026-12-14` `460045c` 修复三维模式报错 VEC is not defined
-
-### `biodiversity-map`
-
-- 提交数：`18`，区间：`2026-06-18` 至 `2026-12-13`
-- `2026-06-18` `85acdd3` 从maplibre-common获取脚本
-- `2026-09-22` `413822e` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `1a5bfb3` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `743c232` fix: keep Cesium logo and imagery credits visible
-- `2026-10-26` `150f661` chore: use MapLibre 5.24.0
-- `2026-10-27` `c91d8df` sync: update biodiversity-map from local skills
-- `2026-10-27` `fb8205a` Revert "sync: update biodiversity-map from local skills"
-- `2026-10-27` `a4bf6aa` merge: keep GitLab MapLibre 5.24.0 and remaining local updates
-- `2026-10-27` `1a80bf9` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `0ef6fe9` fix: harden network, startup, escaping; use MapLibre 5.24.0
-- `2026-11-20` `94ef948` sync: unify Tianditu tk source and docs for biodiversity-map
-- `2026-12-04` `44175b2` chore: align with the skill authoring standard
-- `2026-12-04` `a3b28ca` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `bdc913b` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-06` `03a3281` biodiversity-map：中文名直查、自动标题视角、修复 3D、打印摘要
-- `2026-12-10` `53eee80` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `194d173` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `d996773` merge: 合并离线底图与 GBIF 快照（offline-r4-20261213）
 
 ### `china-airport-map`
 
@@ -2789,24 +3039,6 @@
 - `2026-12-13` `2900b6e` feat(offline): 离线底图改写与 skill-data 快照支持
 - `2026-12-13` `a2aef11` merge: 合并离线底图与全球海流网格（offline-r4-20261213）
 
-### `osint-command-dashboard`
-
-- 提交数：`14`，区间：`2026-10-29` 至 `2026-12-13`
-- `2026-10-29` `126506e` feat: add OSINT command dashboard skill
-- `2026-11-20` `25a3db5` sync: unify Tianditu tk source and docs for osint-command-dashboard
-- `2026-11-30` `71f42ca` feat: fall back to satvisor-data mirror for satellite ephemeris
-- `2026-12-04` `65ea047` chore: align with the skill authoring standard
-- `2026-12-04` `56b7ad9` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `86dc6aa` 核电站图层改用 maplibre-common 的 overpassQuery
-- `2026-12-05` `61b6111` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `745299b` 压缩 description 到 420 字节内
-- `2026-12-06` `49b5536` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `2cad193` 按实测修正 OpenSky 国内覆盖说明
-- `2026-12-06` `ea3ca99` Load net.mjs so offline runs use the skill-data snapshots
-- `2026-12-10` `4c29b4f` 前台运行构建并加总时限 --deadline，避免回复里没有地图
-- `2026-12-10` `1b73af4` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `c01f8cd` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
-
 ### `personal-footprint-map`
 
 - 提交数：`19`，区间：`2026-08-26` 至 `2026-12-13`
@@ -2829,57 +3061,6 @@
 - `2026-12-10` `a13d3ab` 面板可收起、窄屏默认收起，导航/概览限高滚动，县区条目可定位
 - `2026-12-10` `4b2717c` 技能文档去掉开发 / 测试 / 决策时间的日期
 - `2026-12-13` `8130deb` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
-
-### `satellite-tracker-map`
-
-- 提交数：`12`，区间：`2026-10-29` 至 `2026-12-13`
-- `2026-10-29` `6bf2de0` feat: add satellite tracker skill (CelesTrak GP + SGP4, globe, passes)
-- `2026-11-20` `5424938` sync: unify Tianditu tk source and docs for satellite-tracker-map
-- `2026-11-30` `683a86d` feat: fall back to satvisor-data mirror when CelesTrak fails
-- `2026-12-04` `9c25aaa` chore: align with the skill authoring standard
-- `2026-12-04` `9eebbed` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `7e340ef` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `00ef8b0` 压缩 description 到 420 字节内
-- `2026-12-06` `f11b431` satellite-tracker-map：--focus 支持多颗，摘要直接列过境预报
-- `2026-12-06` `f552455` 新增 --observer-place：观测点经天地图定位，国外地名退出 3
-- `2026-12-06` `8328e7b` Load net.mjs so offline runs use the skill-data snapshots
-- `2026-12-10` `401e4a8` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `18a7c63` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
-
-### `self-driving-escape-map`
-
-- 提交数：`16`，区间：`2026-06-18` 至 `2026-12-13`
-- `2026-06-18` `0f6ab92` 从maplibre-common获取脚本
-- `2026-09-22` `62f36cc` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `289b9d7` chore: use MapLibre 5.24.0
-- `2026-10-27` `8f91503` sync: update self-driving-escape-map from local skills
-- `2026-10-30` `76b0b5a` fix: harden network, glyphs, escaping; use MapLibre 5.24.0
-- `2026-11-20` `331ac35` sync: unify Tianditu tk source and docs for self-driving-escape-map
-- `2026-12-04` `4bec777` chore: align with the skill authoring standard
-- `2026-12-04` `e21c17b` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `33ca7ce` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `6266394` 压缩 description 到 420 字节内
-- `2026-12-06` `d65a09b` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `e93b061` 新增 --place/--city：出发地经天地图定位，不再需要 agent 填 --center
-- `2026-12-10` `247fc07` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-11` `44eba38` 离线路线走网关 pgRouting，兼容 MultiLineString
-- `2026-12-13` `98130da` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `d2e98be` merge: 合并离线底图与快照支持（offline-r4-20261213）
-
-### `space-weather-aurora-map`
-
-- 提交数：`11`，区间：`2026-10-29` 至 `2026-12-13`
-- `2026-10-29` `a98bb7b` feat: add space weather and aurora skill
-- `2026-11-20` `7207455` sync: unify Tianditu tk source and docs for space-weather-aurora-map
-- `2026-12-04` `15c5102` chore: align with the skill authoring standard
-- `2026-12-04` `b917a00` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `d54c955` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `99f908d` 压缩 description 到 420 字节内
-- `2026-12-06` `746627d` 补 skills-lint G 规则：调用目标、以摘要为准、未知参数 exit 2、摘要提示、已找到的数据来源（2026-12-06 实测）
-- `2026-12-06` `2117220` 新增 --observer-place：观测点经天地图定位，排在观测点列表最前
-- `2026-12-06` `21bbbd1` Load net.mjs so offline runs use the skill-data snapshots
-- `2026-12-10` `953edc5` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `83ed815` feat(offline): 离线底图改写与海流/快照支持（r4 实测）
 
 ### `submarine-cable-map`
 
@@ -2916,56 +3097,12 @@
 - `2026-12-13` `c77c832` feat(offline): 离线底图改写与 skill-data 快照支持
 - `2026-12-13` `bcd3ad3` merge: 合并离线底图与快照支持（offline-r4-20261213）
 
-### `typhoon-track-map`
-
-- 提交数：`17`，区间：`2026-09-22` 至 `2026-12-13`
-- `2026-09-22` `6d22d3c` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `895a496` feat: switch Cesium product lib to 1.122
-- `2026-09-24` `cf94fd7` fix: keep Cesium logo and imagery credits visible
-- `2026-10-27` `2e25795` sync: update typhoon-track-map from local skills
-- `2026-10-27` `4a27875` fix: restore GitLab Cesium logo and imagery credits visibility
-- `2026-10-30` `6a662d3` fix: harden escaping
-- `2026-11-20` `a05d8e1` sync: unify Tianditu tk source and docs for typhoon-track-map
-- `2026-12-04` `e752765` chore: align with the skill authoring standard
-- `2026-12-04` `b784e63` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `02d85d2` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `370a428` 压缩 description 到 420 字节内
-- `2026-12-06` `abe6c53` typhoon-track-map：自动预选最新台风、视角对准路径、打印摘要
-- `2026-12-06` `c6be230` feat: copy prefetch Typhoon JSON next to HTML and prefer local files
-- `2026-12-06` `39d0d66` Import the fs/path helpers the offline copy uses
-- `2026-12-10` `a5705db` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `6d589a1` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `8609bcb` merge: 合并离线底图与快照支持（offline-r4-20261213）
-
-### `weather-visualization-map`
-
-- 提交数：`13`，区间：`2026-06-18` 至 `2026-12-13`
-- `2026-06-18` `8d85ce7` 从maplibre-common获取脚本
-- `2026-09-22` `498b2e6` feat: load map engines from GIS Agent /lib
-- `2026-09-22` `886ebd9` feat: switch Cesium product lib to 1.122
-- `2026-10-30` `554fa2f` fix: harden escaping
-- `2026-11-20` `e236b09` sync: unify Tianditu tk source and docs for weather-visualization-map
-- `2026-12-04` `f693a8f` chore: align with the skill authoring standard
-- `2026-12-04` `23c6601` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `e59cd54` Document the offline seed/restore path for air-gapped mapviz runs.
-- `2026-12-05` `cf008f2` --region 浙江 内置视角和 11 个地市快速定位，--places 编码；雷达缺象限/过期时提示不报错
-- `2026-12-06` `c522b57` feat: copy radar/cloud/rain snapshots next to HTML and prefer local files
-- `2026-12-10` `05cceed` 技能文档去掉开发 / 测试 / 决策时间的日期
-- `2026-12-13` `214acea` feat(offline): 离线底图改写与 skill-data 快照支持
-- `2026-12-13` `d18f530` merge: 合并离线天气快照（offline-r4-20261213）
-
 ### `soil-erosion-map`
 
 - 提交数：`3`，区间：`2026-12-10` 至 `2026-12-11`
 - `2026-12-10` `c0158b9` 新增土壤侵蚀估算技能：RUSLE 逐格计算侵蚀模数，按 SL 190-2007 分级
 - `2026-12-10` `574d3cd` 技能文档去掉开发 / 测试 / 决策时间的日期
 - `2026-12-11` `212aff0` 土壤侵蚀：逐年降雨与侵蚀变化，--compare-year 两期土地覆盖对比
-
-### `air-quality-map`
-
-- 提交数：`2`，区间：`2026-12-07` 至 `2026-12-10`
-- `2026-12-07` `825ceb9` feat: 空气质量实时与预报地图（CAMS / Open-Meteo，按 HJ 633—2026 实时报算 AQI）
-- `2026-12-10` `53f9707` 技能文档去掉开发 / 测试 / 决策时间的日期
 
 ### `gaussian-earth`
 
@@ -3027,41 +3164,11 @@
 - `2026-12-06` `f2cbef2` 新增 --place/--city：画廊城市优先，再用天地图定位；--check 也接受地名
 - `2026-12-10` `d6a4039` 技能文档去掉开发 / 测试 / 决策时间的日期
 
-### `geohazard-susceptibility-map`
-
-- 提交数：`2`，区间：`2026-12-07` 至 `2026-12-10`
-- `2026-12-07` `557c897` feat: 地质灾害易发性分区地图技能
-- `2026-12-10` `56b0db7` 技能文档去掉开发 / 测试 / 决策时间的日期
-
-### `retail-site-selection-map`
-
-- 提交数：`5`，区间：`2026-12-06` 至 `2026-12-10`
-- `2026-12-06` `f7271bd` 新增 retail-site-selection-map：零售选址与商圈分析（步行商圈、WorldPop 2020 人口、Huff 模型、竞品 / 交通 / 配套打分，天地图 POI 补充，地名经天地图纠偏）
-- `2026-12-06` `84c140b` SKILL.md：回复要点去掉开发时的竞品数，并说明不要预估天地图补充数量
-- `2026-12-06` `9413400` docs: 空间库说明改为通用表述，不写本机只有哪些城市
-- `2026-12-09` `d05ddd6` retail-site-selection-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
-- `2026-12-10` `72cc342` 技能文档去掉开发 / 测试 / 决策时间的日期
-
 ### `rooftop-pv-map`
 
 - 提交数：`2`，区间：`2026-12-08` 至 `2026-12-10`
 - `2026-12-08` `113ee98` feat: 屋顶光伏潜力技能 rooftop-pv-map
 - `2026-12-10` `aee54db` 技能文档去掉开发 / 测试 / 决策时间的日期
-
-### `sea-level-rise-map`
-
-- 提交数：`11`，区间：`2026-06-18` 至 `2026-12-10`
-- `2026-06-18` `bcf7224` 从maplibre-common获取脚本
-- `2026-09-22` `33cfa5d` feat: load map engines from GIS Agent /lib
-- `2026-10-26` `b38c910` chore: use MapLibre 5.24.0
-- `2026-10-27` `c3515d9` sync: update sea-level-rise-map from local skills
-- `2026-10-30` `3c6f701` fix: harden network, startup; use MapLibre 5.24.0
-- `2026-11-20` `aebc47f` sync: unify Tianditu tk source and docs for sea-level-rise-map
-- `2026-12-04` `e877c95` fix: name per-grid GeoJSON after the resolved output path
-- `2026-12-04` `c79796a` chore: align with the skill authoring standard
-- `2026-12-04` `90e798f` SKILL.md：统一章节顺序与名称、参数表表头、代码块语言
-- `2026-12-05` `a3821e5` --region 内置 13 个沿海区域、--adcode 取 DataV 外包框；GeoJSON 写 data/；打印淹没比例
-- `2026-12-10` `93febcb` 技能文档去掉开发 / 测试 / 决策时间的日期
 
 ### `space-syntax-map`
 
@@ -3091,27 +3198,12 @@
 - `2026-12-09` `1f6943c` Add urban-expansion-map skill: built-up land expansion time series (ESA CCI 1992-2020, IO 10 m 2017-2023)
 - `2026-12-10` `f381ac1` 技能文档去掉开发 / 测试 / 决策时间的日期
 
-### `urban-flood-map`
-
-- 提交数：`4`，区间：`2026-12-06` 至 `2026-12-10`
-- `2026-12-06` `497fc1c` feat: 新增 urban-flood-map 内涝淹没模拟技能（二维 / 三维）
-- `2026-12-06` `cf50bd5` docs: 空间库说明改为通用表述，不写本机只有哪些城市
-- `2026-12-09` `a004598` urban-flood-map: 不再写死 public.<城市>_* 表，支持 --schema / --prefix
-- `2026-12-10` `5aa21bd` 技能文档去掉开发 / 测试 / 决策时间的日期
-
 ### `urban-heat-island-map`
 
 - 提交数：`3`，区间：`2026-12-09` 至 `2026-12-10`
 - `2026-12-09` `dc0f9ad` Add urban-heat-island-map skill: Landsat surface temperature and urban heat island
 - `2026-12-09` `999a899` urban-heat-island-map: 不再写死空间库表名和城市名单，支持 --schema / --prefix；QA 漏标的冷云当云
 - `2026-12-10` `249009c` 技能文档去掉开发 / 测试 / 决策时间的日期
-
-### `watershed-hydrology-map`
-
-- 提交数：`3`，区间：`2026-12-06` 至 `2026-12-10`
-- `2026-12-06` `0d6e54e` 新增流域水文分析技能：填洼、D8 流向、汇流累积、Strahler 河网、流域划分，页面单击提取集水区
-- `2026-12-10` `4f68991` 数据文件按页面文件名命名，同一工作区生成多张流域图不再互相覆盖
-- `2026-12-10` `71c4ac0` 技能文档去掉开发 / 测试 / 决策时间的日期
 
 ### `self-improving-agent`
 

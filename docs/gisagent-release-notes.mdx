@@ -1,12 +1,12 @@
 ---
 title: GISAgent 版本更新记录
-description: "GISAgent 当前版本 1.8.9；由 gisagent/CHANGELOG.md 自动生成。"
+description: "GISAgent 当前版本 1.8.10；由 gisagent/CHANGELOG.md 自动生成。"
 ---
 
 > 本页由 `doc/scripts/generate_skill_update.py` 从 `gisagent/CHANGELOG.md` 自动生成。
 > 每次打包递增版本号时同步刷新；技能侧逐提交记录见 [技能详细更新日志](/docs/skills-detailed-update-log)。
 
-- 当前版本：`1.8.9`
+- 当前版本：`1.8.10`
 - 版本事实源：`/home/maptex/Code/xcsmartdatabase/gisagent/CHANGELOG.md`
 
 GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线里程碑，1.8.0 起按实际打包发布维护。下表保留各版本摘要，各版本详细提交见下方版本小节。
@@ -24,6 +24,23 @@ GISAgent 从 1.0.0 起独立编号。1.0.0 至 1.7.0 为按月份回溯的主线
 | 1.8.0 | 2026-12 | 外部单点登录、公共知识库管理、跨会话记忆（`1ecb7e2`、`cc50142`、`23097f5`） |
 
 后续发布由 `scripts/release_version.py` 维护根目录 `package.json` 的补丁版本、对应锁文件、更新记录与文档站更新日志，构建时间戳由 `scripts/build-version.mjs` 生成。
+
+## 1.8.10
+
+- 发布日期：2026-12-31
+- 版本说明：自动打包递增（上一版本 `1.8.9`）。
+- 本轮提交（9 条）：
+  - `450c7e2` chore(release): 发布 1.8.9
+  - `7f2b62a` feat(release): 自动提交并推送版本与文档更新
+  - `277b07a` gis-home: 商圈案例改为 POI 三维热力图，首屏突出彩色热力峰
+  - `5edce04` gis-home: 精简应用案例、精选作品和备用首页的提示词
+  - `53139ac` gis-home: 突出三维通勤等时圈，精简杭州武林广场案例提示词
+  - `88bfeab` gis-home: 三维通勤等时圈提示词改为 5、10、15 分钟三档
+  - `9f41a6f` gis-home: 新增中国历史时空地图案例，以秦朝时间轴联动疆域与战役推演
+  - `2c582b2` feat(atlas): 发布 1.0.0 混淆包，更新双端材质、山地路网、桥隧通行和单轨支撑
+  - `75b5004` gis-home: 用饼图、堆叠柱和三维专题图展示统计案例，精简两条提示词
+
+<!-- release-head: 75b5004f643ed0dc5fde0d4e487286907d334ed0 -->
 
 ## 1.8.9
 
